@@ -306,6 +306,78 @@
   ],
   "url": "https://commons.wikimedia.org/wiki/File:HMCS_Cayuga_80-G-642748.jpg"
  },
+ "hauser-attack": {
+  "author": "Unknown authorUnknown author",
+  "commons": "File:Attack on Kaspar Hauser.jpg",
+  "from_video": "hauser",
+  "license": "Public domain",
+  "tags": [
+   "гравюра",
+   "19 век",
+   "нюрнберг",
+   "мост",
+   "старый город",
+   "заточение",
+   "нападение",
+   "записка",
+   "загадка"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Attack_on_Kaspar_Hauser.jpg"
+ },
+ "hauser-mirror": {
+  "author": "Kaspar Hauser",
+  "commons": "File:Spiegelschriftzettel von Kaspar Hauser.jpg",
+  "from_video": "hauser",
+  "license": "Public domain",
+  "tags": [
+   "гравюра",
+   "19 век",
+   "нюрнберг",
+   "мост",
+   "старый город",
+   "заточение",
+   "нападение",
+   "записка",
+   "загадка"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Spiegelschriftzettel_von_Kaspar_Hauser.jpg"
+ },
+ "hauser-nbg": {
+  "author": "Photoglob Zürich, reprinted by Detroit Publishing Co.",
+  "commons": "File:Hangman Bridge, Nuremberg, Bavaria, 1890s.jpg",
+  "from_video": "hauser",
+  "license": "Public domain",
+  "tags": [
+   "гравюра",
+   "19 век",
+   "нюрнберг",
+   "мост",
+   "старый город",
+   "заточение",
+   "нападение",
+   "записка",
+   "загадка"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Hangman_Bridge,_Nuremberg,_Bavaria,_1890s.jpg"
+ },
+ "hauser-prison": {
+  "author": "Unknown authorUnknown author",
+  "commons": "File:Kaspar Hauser's incarceration.jpg",
+  "from_video": "hauser",
+  "license": "Public domain",
+  "tags": [
+   "гравюра",
+   "19 век",
+   "нюрнберг",
+   "мост",
+   "старый город",
+   "заточение",
+   "нападение",
+   "записка",
+   "загадка"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Kaspar_Hauser%27s_incarceration.jpg"
+ },
  "hospital-ward-19th-century-1": {
   "author": "Samuel Loxton (artist)",
   "commons": "File:Avonmouth hospital ship ward 1895.jpg",
