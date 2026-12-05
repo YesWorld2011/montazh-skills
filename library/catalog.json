@@ -944,5 +944,85 @@
    "зима"
   ],
   "url": "https://commons.wikimedia.org/wiki/File:WWII,_Europe,_Germany,_%22U.S._Soldiers_in_Geilenmerchen,_Germany_stringing_barbed_wire_in_the_snow%22_-_NARA_-_196305.tif"
+ },
+ "yamaguchi-haerial": {
+  "author": "U.S. Navy (The image is part of a scrapbook assembled by Commander Francis N. Gilreath during his service as Flag Secret",
+  "commons": "File:Hiroshima aerial view after atomic bomb 8-1945.jpeg",
+  "from_video": "yamaguchi",
+  "license": "Public domain",
+  "tags": [
+   "хиросима",
+   "нагасаки",
+   "взрыв",
+   "1945",
+   "руины",
+   "атомная бомба",
+   "япония"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Hiroshima_aerial_view_after_atomic_bomb_8-1945.jpeg"
+ },
+ "yamaguchi-hcloud": {
+  "author": "George R. Caron",
+  "commons": "File:Atomic cloud over Hiroshima.jpg",
+  "from_video": "yamaguchi",
+  "license": "Public domain",
+  "tags": [
+   "хиросима",
+   "нагасаки",
+   "взрыв",
+   "1945",
+   "руины",
+   "атомная бомба",
+   "япония"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Atomic_cloud_over_Hiroshima.jpg"
+ },
+ "yamaguchi-hmuseum": {
+  "author": "Unknown , United States Government",
+  "commons": "File:Blast-damaged ruins of Hiroshima University Museum.jpg",
+  "from_video": "yamaguchi",
+  "license": "Public domain",
+  "tags": [
+   "хиросима",
+   "нагасаки",
+   "взрыв",
+   "1945",
+   "руины",
+   "атомная бомба",
+   "япония"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Blast-damaged_ruins_of_Hiroshima_University_Museum.jpg"
+ },
+ "yamaguchi-ncloud": {
+  "author": "Charles Levy",
+  "commons": "File:Nagasakibomb.jpg",
+  "from_video": "yamaguchi",
+  "license": "Public domain",
+  "tags": [
+   "хиросима",
+   "нагасаки",
+   "взрыв",
+   "1945",
+   "руины",
+   "атомная бомба",
+   "япония"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg"
+ },
+ "yamaguchi-nham": {
+  "author": "Yamahata Yōsuke",
+  "commons": "File:Hamaguchi-machi, Nagasaki - 10 August 1945 around at 1300.png",
+  "from_video": "yamaguchi",
+  "license": "Public domain",
+  "tags": [
+   "хиросима",
+   "нагасаки",
+   "взрыв",
+   "1945",
+   "руины",
+   "атомная бомба",
+   "япония"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Hamaguchi-machi,_Nagasaki_-_10_August_1945_around_at_1300.png"
  }
 }
