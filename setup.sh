@@ -19,7 +19,7 @@ if [ ! -x /usr/bin/google-chrome ]; then
 fi
 
 # 3. Python-пакеты: распознавание речи, лицо, картинки, скачивание с Google Drive
-PIP_PKGS="faster-whisper numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown"
+PIP_PKGS="faster-whisper numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown yt-dlp"
 python3 -m pip install -q $PIP_PKGS || python3 -m pip install -q --break-system-packages $PIP_PKGS
 
 # 4. Node.js — нужен 20+
