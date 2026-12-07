@@ -97,7 +97,7 @@ def main() -> int:
     # Второй замер поправляет потерю громкости на лимитере.
     gain = a.lufs - float(measure(a.src, chain)["input_i"])
     for _ in range(2):
-        full = f"{chain},volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=false"
+        full = f"{chain},volume={gain:.2f}dB,alimiter=limit=0.79:attack=3:release=60:level=false"
         got = float(measure(a.src, full)["input_i"])
         if abs(got - a.lufs) < 0.5:
             break
