@@ -1,14 +1,30 @@
 # Frame-by-frame QA of a rendered vertical short (every frame at 30 fps): specs, loudness, per-frame luma / saturation /
 # motion, black-white-frozen-pop detection (ignoring planned flashes and crossfades), per-shot colour stats and 2 s
 # contact sheets (60 frames each, frame numbers burned in for the reviewer only).
-# Usage: python scripts/short_qa.py <video.mp4> <outdir> [shots.json]
-#   shots.json: [{"id":1,"a":0,"b":130}, ...] plus optional {"flash":[130,134], "xfade":[[1131,1137], ...]}
-import json, os, subprocess, sys
+# Usage: python scripts/short_qa.py out/short.mp4 out/qa --meta out/bridge/shots.json
+#   (the old form `short_qa.py <video.mp4> <outdir> [shots.json]` still works)
+#   shots.json: {"shots": [{"id":1,"a":0,"b":130}, ...]} plus optional "flash": [130,134], "xfade": [[1131,1137], ...]
+import argparse, json, os, subprocess
+
+ap = argparse.ArgumentParser(
+    description="Frame-by-frame QA of a rendered vertical short: specs, loudness, black/white/frozen/pop frames, "
+                "per-shot colour stats and 2 s contact sheets.",
+    epilog="example: python scripts/short_qa.py out/short.mp4 out/qa --meta out/bridge/shots.json")
+ap.add_argument("video", help="rendered video file (e.g. out/short.mp4)")
+ap.add_argument("out", help="folder for report.md, perframe.npz and the contact sheets")
+ap.add_argument("meta_pos", nargs="?", metavar="shots.json", help=argparse.SUPPRESS)
+ap.add_argument("--meta", metavar="shots.json",
+                help='JSON with {"shots": [...]} and optional "flash", "xfade", "planned" frame ranges')
+args = ap.parse_args()
+if args.meta and args.meta_pos:
+    ap.error("give the shots file once: either as the third argument or with --meta")
+meta_path = args.meta or args.meta_pos
+
 import numpy as np
 from PIL import Image, ImageDraw
 
-vid, out = sys.argv[1], sys.argv[2]
-meta = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
+vid, out = args.video, args.out
+meta = json.load(open(meta_path, encoding="utf-8")) if meta_path else {}
 shots = meta.get("shots", [])
 planned = set()
 for a, b in meta.get("xfade", []) + meta.get("planned", []) + ([meta["flash"]] if "flash" in meta else []):

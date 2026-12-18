@@ -1,168 +1,115 @@
 ---
 name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+description: Make a ~55-70 s vertical cartoon story short ("2D characters in a 3D world", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style), Minecraft voxel. Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or "use the cartoon short skill".
 ---
 
 # Cartoon 3D story short (three.js + Remotion)
 
-Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
-- Code: `src/videos/bridge/` of your Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
-- Script, voice and sound: `~/bridge-short/`.
+Proven example: **The Bridge That Fell for a Song** — an original 67 s short about the 1831 Broughton bridge
+and 74 soldiers marching in step.
+- Code: `src/videos/bridge/` of the Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
 - Style research: `references/`.
 
-The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, frames/).
-- Those videos are private study material. Never upload, publish or send them.
-- Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
-- Never say the channel's name in a voice-over or description.
+The style reference is a channel studied privately. **Never upload, publish or send those videos.**
+**Never copy their scripts, characters or shots.** Story, characters and voice are always OUR OWN.
+**Never say the channel's name in a voice-over or description.**
 
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
+## User rules (non-negotiable)
+- No captions, labels or title cards in the video (captions are a separate green-screen clip).
+- Language comes from the script preamble (`Language:` / `Bahasa:`); default English.
+- Voice: one steady tone, flowing without pauses.
 - Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
-- Save after every step.
-- "Just do it" once the script is approved.
+- Standard mix (single standard): music +3 dB, SFX -6 dB, voice unchanged. SFX = free recordings only.
+- Review pass threshold: 8.5 per category. One light round for new projects, max 2 for full review.
+- Nobody is ever frozen: idle at all times, extras included.
+- Characters and mobs stay in the Shorts safe zone (top 8, right 16, bottom 25, left 4 %).
+- Final export 2K vertical: 1440x2560, `--scale 1.3333333333333333`.
+- Save after every step. "Just do it" once the script is approved.
 
-## Pipeline
-1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
-   - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
-   - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
-   - **Setting:** year, place, pride.
-   - **Action:** escalation over three or four beats, each a little bigger.
-   - **Snap:** the moment it breaks.
-   - **Deadpan double line:** "Luckily ... / Unluckily ...".
-   - **Explanation:** one physics idea through an everyday analogy (the kid on a swing).
-   - **Consequence:** the rule it created.
-   - **Callback twist:** the ending.
-   - Never describe on screen what the viewer already sees.
-3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
-   - Put them in the project folder, e.g. `~/bridge-short/voice/`.
-   - Hand-fix the word timings. Everything is timed to words.json.
-   - [RU addition, not by the original author] Free local voice, no API key: run `python templates/audio/voice_kokoro.py <script.txt> <project>/voice --speed 1.3` (Kokoro TTS + faster-whisper). It writes `voice.wav` (48 kHz mono, exactly what `mix.py` asserts) and `words.json` (`[{"w","s","e"}]`). Setup is in the docstring of that file. Use it unless the user supplies their own recording.
-4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
-   - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
-   - `XFADE`: crossfades at place/time changes.
-   - `FLASH_AT`: a white flash after the hook.
-   - `CAMS`: per-shot keys `{f, dur?, cut?, s: f => {pos, look, fov, roll}}`.
-   - `KICKS`: impact flip-shakes.
-   - `DOF`/`dofAt`: lens blur per beat.
-   - `FOREGROUND`: near framing props.
-   - Every visual reaction lands 0-3 frames before its word.
-5. **World.**
-   - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
-   - `shade.ts`: two-tone shading and `untone()`.
-   - `build.ts`: town, houses and Kenney CC0 kit props, recoloured, with sight-line culling of anything blocking a camera.
-   - `paint.ts`: HD Canvas2D painted textures with seams painted in as dark tints.
-   - `world.ts`: sky shader, fog = horizon colour, river, per-frame posing, sun frozen per shot and camera-relative.
-6. **Characters.**
-   - `toon.ts`: the Canvas2D `Pen` drawing API, 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, face library.
-   - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. All billboards go on the `NOINK` layer.
-   - `cardshade.ts`: cards lit by the scene light, no emissive.
-7. **Post** (`Bridge.tsx` + `ink.ts` + `lensblur.ts` + `grade.ts`).
-   - Composer order: ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4).
-   - Every pixel parameter scales with output height / 1920.
-8. **Sound** (`~/bridge-short/audio/`: timeline.py, sfx_gen.py, sfx.py, music.py, instruments.py, dsp.py, mix.py).
-   - Event table → synthesized SFX plus an original score ducked under the voice.
-   - Output: mix.wav (48 kHz, exact length), stems and cues.md.
-   - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
-9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
-   - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
-   - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
-   - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
-10. **Final render.**
-    - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
-    - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
-    - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
-    - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+## Read first (cheap, mandatory, before step 1)
+1. `references/lessons-summary.md` — the silent failures and one-line commands that cost a whole render.
+2. `gold/LESSONS.md` (≤ 60 lines) and `gold/ref_cards/<style>.json` (today: `ink-painted.json`).
+   Start from the gold parameters, never from zero.
+`references/lessons.md` (full log, newest at the bottom) is on demand. When a lesson there disagrees with this file,
+the lesson is new: move it into the file that owns that rule, then follow it. It is on demand: open it only when
+the summary does not cover a problem.
 
-## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
-Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
-story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
-lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (from 5/3/4/5/4/7/4/6 at the start).
-- **Light presets** (`lights.ts`, sun camera-relative and frozen per shot):
-  - day: az 75 / el 48, lit [1.58,1.5,1.33], shade [.30,.29,.36], lift [.05,.06,.11] (cool tint ONLY in shade), sky
-    top #3e7fd2 → horizon #b8d0ec, fog = horizon, 25→300 m, uSat 1.08, ~15 % blue haze past 60 m.
-  - golden: az 6 / el 7 (backlit low sun), key toward #FFB36B ×1.5, violet-blue shade (facade ≈ #444380), sky
-    #ffc47c → #8a6f8a, peach fog only past 50 m, sun disc #ffcf9e + bloom, contact blobs + real card shadows.
-- **Albedos** (`paint.ts`/`build.ts`): muted brick / cream / ochre / terracotta houses with plinth, cornice, sills,
-  hoods, door step, chimney + pot, heights 7 / 8.4 / 9.8 m; warm grey/beige stone (saturation −35 % from "storybook");
-  ochre wood deck C* ~51-58 with near-black seams; iron dark and desaturated. Never lemon, never lavender lit faces.
-- **Ink** (`ink.ts`): #030303, 5.1 px near (6 m) → 3.3 px far (90 m) at 1080x1920, creases ×0.8 from 35°, depth
-  jumps from 1 %, fog tint 0.3 only far; character cards on layer `NOINK` (they carry their own plum ink).
-- **Lens** (`lensblur.ts` + `dofAt` in story.ts): cInf px at 1080: hook/river CU 15-16, close-ups 12-14, MS 10-12,
-  park 7, golden sway 5, wides/aerials 0. Focus on the eyes of the front row.
-- **Post** (`Bridge.tsx`): ink → lens pre → lens main → bloom (thr 1.0, int .5, 6 levels, radius .6) → NEUTRAL tone
-  map → grade; MSAA 4. Film grain exists but is OFF (reference measures no grain; it quadruples the file size).
-- **Characters** (`toon.ts`/`cast.ts`/`cardshade.ts`): bean heads h/w .94, plum ink #241726, eyes .26 W apart, no blush,
-  14 expressions; adults 3.5 head-heights; walk bob 5 %, lean 1-7°, planted 0.8 m stride; blinks 0.5-2.3 s; tight
-  contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
-- **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
-  flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+## Modular references (read only the file for the task)
+| Task | File |
+|------|------|
+| Index of the bible (style, characters, environment, camera, modes) | `bible/README.md` |
+| Director mode, token rules, stages, templates, hard rules | `references/WORKFLOW.md` |
+| Story beats, Formula B, Formula C (evolution ladder), script, thumbnails, colour script | `references/STORYTELLING.md` |
+| toon.ts, cast.ts, cardshade.ts, poses, acting numbers | `bible/characters.md` |
+| Spring rig for leads (rig.ts: overlap, planted feet, weight shift, eyes first) | `bible/characters.md` "Rig layer" |
+| Default face (v3.3 emote, 33 names), wide head v3, bald by default (hair only when the story needs it) | `bible/characters.md` "Face v3.3" |
+| Framing, camera grammar, story.ts data structure, readability traps | `bible/camera.md` |
+| Sets, lighting, world, paint, build, measured targets, assets | `bible/environment.md` |
+| Composer order, effects, QA gate, render scripts, disk, delivery | `references/RENDERING.md` |
+| Voice, SFX, music, mix, sound-off test | `references/AUDIO.md` |
+| Review rounds, script gates, final audit, look-match loop | `references/QUALITY_ASSURANCE.md` |
+| Director plan: script -> validated animation plan, preview.md, gap report | `references/DIRECTOR.md` |
+| PBR look (no world ink, HDRI/IBL, bevelled masonry, lit cards), its traps, the look-match round loop, the diorama style knobs | `bible/modes/pbr.md` |
+| Motion presets (expressions, acting, mob, camera) + review rubric; plans name them instead of inventing motion | `presets/` (+ `bible/modes/minecraft.md`, "Motion presets") |
+| Painted look numbers (ink, lens, bloom, grade) | `bible/modes/painted.md` |
+| Minecraft environment mode: voxel sets from local Minecraft assets, asset extractor + manifest, VoxelSet schema, `mc-validate`, voxel renderer + `mc-preview` stills, 3D mobs + props + 2D cast cards, director plans voxel sets from SCRIPT.md (`World: minecraft`), phase status | `bible/modes/minecraft.md` |
 
-## Look targets (measured from the reference; see references/reports/)
-- **Ink:**
-  - World lines: about 3 px at 1080 wide, near-black #0b0a0c, nearly constant with distance. Silhouettes, depth jumps and normal creases only. No line on wall/floor joins or the horizon. Character cards are never outlined by the world ink.
-  - Character ink: dark plum #201628-#2f1d28, thicker on the bottom/shadow side.
-- **Colour:**
-  - Day median luma ~.57. Non-ink p5 ~.23 (no crushed blacks). Lit chroma C* p90 ~55. Day sky top ~#5e93d9, horizon 1.28x brighter.
-  - Golden: peach horizon #ffd08a, violet-blue shadows (never brown), backlit sun.
-- **Depth:**
-  - DOF on about 1/3 of screen time (CU, MS, inserts), cInf 10-16 px at 1080, focus on the eyes. Establishing and wide shots stay sharp.
-  - Fog = horizon colour, 25→420 m day, 20→360 m golden.
-  - Bloom only on HDR emissives: threshold 1.0.
-- **Camera:**
-  - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
-  - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
-  - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
-- **Characters:**
-  - About 3.5 head-heights tall, legs 1.4 HH.
-  - Stick limbs about 0.055 of head width, ink-dot hands.
-  - Bean head (h/w ~0.93, narrower chin, pointier crown).
-  - No blush or eye highlights. Faces at brightness ~.93.
-  - Walk bob 3-7 %, lean 1-7°, planted feet.
-  - Blinks every 0.5-2.3 s, lasting 4 f.
+## Templates
+- **Rail** (`templates/rail/`) — the default. Newest base; every acting and look upgrade. Use for everything
+  except the special sets below. Port the upgrades into bridge and palace after each short.
+- **Bridge** (`templates/bridge/`) — river bridge, 1831 Broughton setting.
+- **Palace** (`templates/palace/`) — indoor/outdoor intrigue, night scenes, Javanese setting.
+- **Court** (`templates/court/`) — the PBR look: no world ink, HDRI light + shadowing sun, instanced bevelled
+  masonry, dense grass, AO + thin-lens DOF + bloom, lit cards with costume overlays. Castle/gate courtyard set.
+  Read `bible/modes/pbr.md` first. Its toon.ts has hats mop/dome, crest, bigBeard, hbelt, skirt, drill, crouch:
+  port them to rail when a rail short needs them.
+- **Diorama** (`templates/diorama/`) — OUR OWN house style (approved 2026-11-11), built on court:
+  - paper-cutout cards (white margin, cut edge, cast shadow) in a warm toy model;
+  - macro DOF, cameras above looking down, dirt spots under the cast.
+  - Read its README and the diorama section of `bible/modes/pbr.md`.
+  - Use it when the user wants "our style" or the diorama look.
 
-## Look-match loop (how the bridge look was reached; reuse for any "make it look like X" pass)
-1. **Measure the reference first.** One analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md`. Shared brief: `compare/CONTEXT.md`. Reports are the source of truth for every agent after.
-2. **Sandboxes, one owner per file.** Copy the project folder to `src/videos/<name>_{cam,world,mat,char,post}` with entries `src/sandboxes/<n>/index.tsx` (same `index.tsx` as main, only the import path changed). Ownership used for the bridge:
-   - cam: story.ts (camera keys, cuts, kicks, DOF table, foreground props)
-   - world: world.ts, lights.ts, shade.ts, grade.ts (sun, sky, fog, river, colour, grade)
-   - mat: paint.ts, build.ts (painted textures, buildings, props)
-   - char: toon.ts, cast.ts, cardshade.ts (character drawing, posing, card lighting, fx cards)
-   - post: ink.ts, Bridge.tsx, lensblur.ts (outline pass, composer, lens blur, bloom)
-   Agents only edit their own files in their own sandbox and render stills with `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx node scripts/bridge-stills.mjs out/<name>/<n>/x_ <frames> 0.5`.
-3. **Merge** with `python scripts/bridge_merge.py [cam,world,mat,char,post]` (backs main up to `backup/bridge_<time>/`, copies owned files only). Then `npx tsc --noEmit` (filter to the project folder), then **re-sync every sandbox from main** (`cp -f src/videos/<name>/* src/videos/<name>_<n>/`) before the next round.
-4. **Verify** with a fresh Opus max agent: side-by-side sheets (`python scripts/sbs_sheet.py out.jpg --ours a b --ref r1 r2`), score each area out of 10 (colour day / golden, lighting, ink, textures, characters, depth, composition) plus a numbered fix list with frame numbers. Map each fix to the file owner and resume that owner's agent with SendMessage (keeps its context). Bridge scores: round 1 5/3/4/5/4/7/4/6 → round 2 5/4/5/6/4/7/6/6 → round 3 see notes.
-5. Contracts between owners live in exported constants (e.g. `NOINK` layer from ink.ts, `dofAt`/`FOREGROUND` from story.ts, `LIGHTS`/`LOOK` from lights.ts). Changing a contract means telling every owner that reads it.
+## Pipeline (stages, details and numbers are in the modular files)
+1. Topic and facts (one surprising true story with a physical cause and effect). Every claim gets a row in `sources.md`
+   (link the user can open); the user checks sources before the voice (`references/STORYTELLING.md`).
+2. Read first (above).
+3. Script: `SCRIPT.md` + `words.json`, then the director plan, then straight to the build (no thumbnail storyboard:
+   user rule 2026-11-16; the director plan's `review.md` is the per-word picture plan).
+   Director plan: `npm run director -- plan stories/<slug>/SCRIPT.md --lean`; this session writes the draft it asks
+   for, reruns until exit 0, and reads `out/director/<slug>/review.md`. The loop is in `references/DIRECTOR.md`.
+4. Shot plan in `story.ts` (copy the right template to `src/videos/<name>/`, register the composition in `src/Root.tsx`).
+5. World — set density and lighting **from the start**, not as a late pass. Hero shot first (target ≥ 6/10).
+   Hero prop (the story's object) = real 3D build with a 6-angle look sheet first (`bible/environment.md`).
+6. Characters — grow the pose library; key every body change through `hit()`, never `smooth()`.
+   Acting line per shot (thought → eyes first → action on the stressed word → hold) and physics timing for falls
+   (`bible/characters.md`).
+   The director's `gap-report.json` lists the actions this short needs that have no clip yet.
+7. Post — composer order, effects, grade.
+8. Sound — lock picture time constants BEFORE making sound. Cues in frames, SFX peak on the contact frame,
+   music resolves on the final frame (`references/AUDIO.md`).
+9. Look checks — contact sheet, phone test (360 px sheet), side-by-sides, sound-off test, Opus inspection.
+   Every fix = WHERE / PROBLEM / CHANGE / KEEP in frames; fix the 3 worst, re-render only that range.
+10. Final render — **Pre-render QA gate first**, then `render_final.mjs` only. Never plain `npx remotion render`.
+11. Deliver — `ffprobe` check (1440x2560, 30/1, planned duration), then the final mp4 is named with the upload title (`<Video Title>.mp4`, Windows-safe), then `dump_shots.mjs` + `export_extras.py` (captions.srt, shots.edl, stems/).
+    Then the green-screen captions clip (skill `captions`): 10 s test to the user first, full length after OK. Never skip it.
 
-## Gotchas
-- Kenney nature-kit materials are teal: recolour them by material name in build.ts.
-- Cameras end up inside houses: the sight-line culler in build.ts/world.ts removes anything blocking any camera ray.
-- Ink in the same merged effect pass as DOF gets overwritten. Ink must be its own pass before the blur.
-- Pixel-sized post parameters must scale with resolution: stills are at 0.5, the final at 1.333. R3F clamps dpr to ≥ 1, so `--scale 0.5` stills still render a 1080x1920 buffer.
-- **Disk:** every Remotion bundle copies `public/` (~1.3 GB) into `the temp folder\remotion-webpack-bundle-*` and never deletes it. 60+ GB filled the system drive during the bridge passes and a render died with ENOSPC. Always render with `export TEMP='<big drive>/remotion-tmp' TMP='<big drive>/remotion-tmp'` (bridge-stills.mjs sets it itself) and ask the user before deleting old bundle folders in the shared the temp folder (auto mode blocks the sweep). <big drive>/remotion-tmp fills too (~500 folders / 110 GB after the 4 bridge rounds): when a project is finished and nothing is rendering, delete its `remotion-webpack-bundle-*` and `puppeteer_dev_chrome_profile-*` folders there.
-- In JS strings write `"<big drive>/remotion-tmp"`, never `"<big drive>\remotion-tmp"` (`\r` becomes a carriage return).
-- [RU addition] The original repo has no `package.json`, `src/Root.tsx`, `src/index.ts` and no Kenney `.glb` files (they live in the author's private project). Before step 4 scaffold a Remotion project (`npx create-video@latest`), install `three @react-three/fiber @react-three/postprocessing postprocessing @remotion/three`, register one `BridgeShort`-style composition in `src/Root.tsx` (1080x1920, 30 fps), and download the CC0 Kenney Nature Kit + Fantasy Town Kit from kenney.nl into `public/bridge/kenney/<name>.glb` (the 26 names are listed in `templates/bridge/world.ts`, `KENNEY`). `bridge_merge.py` has the placeholder path `your Remotion project`: set `ROOT` to the real folder. On Mac set `CHROME_PATH` only if Chrome is not in /Applications.
-- Remotion writes a silent audio track: mux with `-map 0:v:0 -map 1:a:0`.
-- Sub-agents can't write report files in this harness: ask them for a ≤150-word final message and save it yourself to `out/<name>/<n>/REPORT.md`.
-- Scratch `.ts` files inside `out/` break `tsc`: name them `.txt`.
-- 2K renders run ~4 fps (≈10 min for 67 s). Stills at 0.5 take 3-8 s each after a ~40 s bundle.
-- Film grain at 2.5 % made the 2K file 910 MB instead of ~250 MB and will turn to mush on YouTube; the reference has none. Keep it off.
+Mode branch: `World: minecraft` in the script preamble -> voxel pipeline (`src/minecraft`, `mc-*` commands,
+safe-zone check; `frame_check` does not see mobs; keying uses `scripts/mccheck` (mcq + gate), see "Keying toolkit"): `bible/modes/minecraft.md`. Otherwise pick a template above.
 
-## Readability traps the verifier caught (check every new prop/shot for these)
-- **A swing drawn as one rope that disappears behind the kid reads as a HANGING.** Always two ropes to a wide plank
-  with the kid between them (`swingKid` in toon.ts), and a frame whose legs clear the arc (A-frame at each end).
-- Props or flotsam closer than ~2 m to a lens become huge cut-off blobs at the frame edge. When a camera moves, re-check
-  every prop near its new position (the river cameras moved into the floating hats).
-- A foreground bush cut by the frame edge reads as a "green ball"; a foreground prop must be recognisable or gone.
-- Flags: red + yellow star/diamond reads as Vietnam's. Use a period-correct flag (St George's cross for England 1831).
-- Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
-- Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
-- Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
-- Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+## Learn from the best videos
+- **After SHIP:** save to `gold/videos/<slug>/` (beat sheet, agent scores, key params).
+- **When the user says it is uploaded:** `python scripts/gold/gold_check.py register <slug> <video url> <date> cartoon-3d-short`.
+- **7 days after upload** (`gold_check.py due` at the start of every new video lists what is due): pull the channel's
+  Shorts table (vidIQ channel_analytics, 5 credits, or a free Studio CSV export) and run `gold_check.py ingest <file>`
+  (writes `gold/videos/<slug>/perf.json`). A video is **gold** if it is in the channel's top 20 %
+  OR its average art score is ≥ 9. Write at most 3 new lines to `gold/LESSONS.md` in the form
+  `- [aspect] rule -> proof (slug, frame, metric)`. Keep it ≤ 60 lines. A poor performer gets one line in `gold/ANTI.md`.
+
+## Report to the user at the end of each video
+Final scores, number of review rounds, agents used (with model), estimated token count, new lessons if any.
+## [RU] Добавки для нашего облака (Linux, без видеокарты)
+- Версия скилла обновлена 18.12.2026 с github.com/fahniazz/claude-shorts-skills (MIT). Правила «English only / Windows / Opus max» в тексте — для автора; у нас язык ролика русский, проверяют не Opus.
+- Голос: ElevenLabs API (Prince Nur, `eleven_v4`, см. CLAUDE.md) или бесплатно `templates/audio/voice_kokoro.py`. Субтитры в кадре для нашего канала НУЖНЫ (правило автора «без субтитров» не применять): делай их поверх, в безопасной зоне Shorts (сверху 8 %, справа 16 %, снизу 25 %).
+- Нет видеокарты: Chrome `/usr/bin/google-chrome`, `REMOTION_GL=swangle` (медленно: тест в 540x960, потом 1080x1920; 2K не нужен — YouTube примет 1080x1920).
+- Kenney (kenney.nl) отсюда не скачивается (403): сцены строим из примитивов/красок без .glb — `KENNEY` в world.ts оставить пустым, загрузчик это переживает (`.catch`).
+- Тематика канала — тайны XIX–XX века, разгадку не выдавать до финала, шок-фраза в первой секунде (см. CLAUDE.md).
