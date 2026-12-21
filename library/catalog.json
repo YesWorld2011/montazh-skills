@@ -202,6 +202,20 @@
   ],
   "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Dr._James_Barry_Wellcome_L0022268.jpg"
  },
+ "britannic-hospital": {
+  "author": "State Library of Victoria (по карточке Commons)",
+  "commons": "File:HMHS Britannic.jpg",
+  "from_video": "jessop",
+  "license": "Public domain",
+  "tags": [
+   "британик",
+   "госпитальное судно",
+   "корабль",
+   "1916",
+   "лайнер"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:HMHS_Britannic.jpg"
+ },
  "cave-interior-1": {
   "author": "Szilas",
   "commons": "File:Postojna cave 2008-02-01 interior 01.jpg",
@@ -404,6 +418,21 @@
    "медицина"
   ],
   "url": "https://commons.wikimedia.org/wiki/File:Hospital_of_Medical_Department_U.S.A._-_Ward_no._1._Seen_from_southern_end._LCCN2016646257.jpg"
+ },
+ "jessop-nurse": {
+  "author": "Неизвестный автор",
+  "commons": "File:Violet Jessop in Voluntary Aid Detachment Uniform.jpg",
+  "from_video": "jessop",
+  "license": "Public domain",
+  "tags": [
+   "портрет",
+   "джессоп",
+   "медсестра",
+   "вайолет джессоп",
+   "1916",
+   "форма медсестры"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:Violet_Jessop_in_Voluntary_Aid_Detachment_Uniform.jpg"
  },
  "karina-laika": {
   "author": "unknown",
@@ -766,6 +795,21 @@
    "сообщение"
   ],
   "url": "https://commons.wikimedia.org/wiki/File:Telegram_fr%C3%A5n_Gustav_V.jpg"
+ },
+ "olympic-postcard": {
+  "author": "Detroit Publishing Co. (Library of Congress); цветная открытка White Star Line",
+  "commons": "File:RMS Olympic.jpg",
+  "from_video": "jessop",
+  "license": "Public domain",
+  "tags": [
+   "олимпик",
+   "лайнер",
+   "корабль",
+   "белая звезда",
+   "открытка",
+   "титаник"
+  ],
+  "url": "https://commons.wikimedia.org/wiki/File:RMS_Olympic.jpg"
  },
  "police-1920s-2": {
   "author": "LBPD",
