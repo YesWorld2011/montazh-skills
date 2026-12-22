@@ -1,0 +1,95 @@
+{
+ "out": "../../output/shakarim.mp4",
+ "font": "../../.claude/skills/paper-history/engine/fonts/Montserrat-Black.ttf",
+ "scenes": [
+  {
+   "img": "img/case.jpg",
+   "at": "В этом чемодане",
+   "move": "out",
+   "crop": [
+    0.22,
+    0.4,
+    0.84,
+    0.95
+   ]
+  },
+  {
+   "img": "img/portrait.jpg",
+   "at": "Это Шакарим",
+   "move": "in"
+  },
+  {
+   "img": "img/steppe.jpg",
+   "at": "Осень тысяча",
+   "move": "left"
+  },
+  {
+   "img": "img/well.jpg",
+   "at": "Семье тело",
+   "move": "in"
+  },
+  {
+   "img": "img/night.jpg",
+   "at": "Казалось бы",
+   "move": "out"
+  },
+  {
+   "img": "img/youth.jpg",
+   "at": "Но был свидетель",
+   "move": "in"
+  },
+  {
+   "img": "img/father.jpg",
+   "at": "Отец велел",
+   "move": "up",
+   "crop": [
+    0.47,
+    0.26,
+    1.0,
+    0.74
+   ]
+  },
+  {
+   "img": "img/well.jpg",
+   "at": "И Кабыш запомнил",
+   "move": "right"
+  },
+  {
+   "img": "img/portrait.jpg",
+   "at": "Почему же",
+   "move": "out",
+   "dim": true
+  },
+  {
+   "img": "img/guard.jpg",
+   "at": "Тридцать лет Кабыш",
+   "move": "in"
+  },
+  {
+   "img": "img/youth.jpg",
+   "at": "А потом показал",
+   "move": "out"
+  },
+  {
+   "img": "img/down.jpg",
+   "at": "В июле",
+   "move": "in"
+  },
+  {
+   "img": "img/burial.jpg",
+   "at": "Шакарима похоронили",
+   "move": "up",
+   "crop": [
+    0.48,
+    0.2,
+    1.0,
+    0.73
+   ]
+  },
+  {
+   "img": "img/night.jpg",
+   "at": "Его имя хотели",
+   "move": "in"
+  }
+ ]
+}
