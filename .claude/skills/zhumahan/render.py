@@ -3,6 +3,8 @@
   python3 render.py zhumahan/specs/<имя>.json check   # только проверка цен и текстов
   python3 render.py zhumahan/specs/<имя>.json sheet   # лист кадров (без озвучки)
   python3 render.py zhumahan/specs/<имя>.json         # готовое видео
+  python3 render.py zhumahan/specs/<имя>.json card    # картинки с ценами (до 4 товаров на одной)
+  python3 render.py zhumahan/specs/<имя>.json gif     # гифка: до 6 с без звука
 Пути к фото и клипам — от корня репозитория."""
 import os,sys,json,glob,re,wave,hashlib,datetime,subprocess,urllib.request
 import numpy as np
@@ -33,6 +35,7 @@ def check(s):
         for key in ('kz','ru'):
             if not sc.get(key): err.append(f'сцена {n}: нет надписи {key}')
         texts+=[(n,k,sc.get(k,'')) for k in ('kz','ru','voice')]
+        texts+=[(n,'подпись товара',sh.get(k,'')) for sh in sc.get('shots',[]) for k in ('kz','ru')]
         if not sc.get('shots'): err.append(f'сцена {n}: нет кадров')
         for sh in sc.get('shots',[]):
             if not os.path.isfile(os.path.join(ROOT,sh.get('file',''))): err.append(f'сцена {n}: нет файла {sh.get("file")}')
@@ -215,10 +218,55 @@ class Video:
         with wave.open(path,'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32000).astype(np.int16).tobytes())
 
+    def fit(self,dr,text,weight,size,mw):
+        while size>20 and dr.textlength(text,font=font(weight,size))>mw: size-=2
+        return font(weight,size)
+
+    def card(self,shots,title_kz,title_ru):
+        CW,CH=1080,(1620 if len(shots)>2 else 1350)
+        c=Image.new('RGB',(CW,CH),(120,14,28)); dr=ImageDraw.Draw(c)
+        dr.rounded_rectangle((14,14,CW-14,CH-14),40,outline=(240,200,90),width=5)
+        dr.text((540,70),'«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
+        dr.text((540,150),title_kz,font=self.fit(dr,title_kz,'Black',68,1000),fill=(255,218,90),anchor='mm')
+        dr.text((540,215),title_ru,font=self.fit(dr,title_ru,'SemiBold',38,1000),fill='white',anchor='mm')
+        top,bottom=260,CH-40
+        if self.s.get('until'):
+            day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m'); bottom=CH-130
+            dr.rounded_rectangle((270,CH-115,810,CH-35),40,fill='white',outline=(240,200,90),width=4)
+            dr.text((540,CH-75),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
+        n=len(shots); cols=1 if n<=2 else 2; rows=(n+cols-1)//cols; gap=20
+        cw=(CW-80-gap*(cols-1))//cols; ch=(bottom-top-gap*(rows-1))//rows
+        for i,sh in enumerate(shots):
+            r,col=divmod(i,cols); x=40+col*(cw+gap); y=top+r*(ch+gap)
+            if i==n-1 and n%cols: x=(CW-cw)//2
+            tile=Image.new('RGB',(cw,ch),'white'); td=ImageDraw.Draw(tile)
+            names=[(sh.get('kz'),'Black',38,(40,10,20)),(sh.get('ru'),'SemiBold',26,(110,90,95))]
+            names=[v for v in names if v[0]]
+            price=sh.get('price'); under=sum(v[2]+10 for v in names)+(100 if price else 0)+(16 if names or price else 0)
+            a=ImageOps.contain(self.source(sh,0),(cw-20,ch-under-20),Image.LANCZOS)
+            tile.paste(a,((cw-a.width)//2,10+(ch-under-20-a.height)//2))
+            ty=ch-under
+            for text,w,size,fill in names:
+                td.text((cw/2,ty),text,font=self.fit(td,text,w,size,cw-24),fill=fill,anchor='ma'); ty+=size+10
+            if price:
+                f=self.fit(td,f'{price} ₸','Black',70,cw-80); bw=int(f.getlength(f'{price} ₸'))+60
+                td.rounded_rectangle(((cw-bw)//2,ch-104,(cw+bw)//2,ch-10),46,fill=(255,212,10))
+                td.text((cw/2,ch-57),f'{price} ₸',font=f,fill=(30,10,20),anchor='mm')
+            m=Image.new('L',(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),30,fill=255)
+            c.paste(tile,(x,y),m)
+        return c
+
+def encode(video,out,extra_in,extra_out):
+    p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',*extra_in,
+        *extra_out,'-c:v','libx264','-pix_fmt','yuv420p','-t',str(video.dur),'-movflags','+faststart',out],stdin=subprocess.PIPE)
+    for i in range(int(video.dur*FPS)): p.stdin.write(video.frame(i/FPS).tobytes())
+    p.stdin.close()
+    if p.wait(): sys.exit('ffmpeg не смог собрать видео')
+
 def main():
     if len(sys.argv)<2: sys.exit(__doc__)
     s=load(sys.argv[1]); mode=sys.argv[2] if len(sys.argv)>2 else 'render'
-    if mode not in ('check','sheet','render'): sys.exit(__doc__)
+    if mode not in ('check','sheet','render','card','gif'): sys.exit(__doc__)
     err,warn=check(s)
     for w in warn: print('ВНИМАНИЕ:',w)
     for e in err: print('ОШИБКА:',e)
@@ -226,6 +274,28 @@ def main():
     if mode=='check': print('Проверка пройдена'); return
     work=os.path.join(ROOT,'work','zhumahan-'+s['name']); os.makedirs(work,exist_ok=True)
     video=Video(s,work,with_voice=(mode=='render'))
+    outdir=os.path.join(ROOT,'output/zhumahan')
+    if mode=='card':
+        os.makedirs(outdir,exist_ok=True)
+        shots=[sh for sc in s['scenes'] for sh in sc['shots']]
+        parts=[shots[i:i+4] for i in range(0,len(shots),4)]
+        first=s['scenes'][0]
+        for n,part in enumerate(parts,1):
+            out=os.path.join(outdir,s['name']+(f'-{n}' if len(parts)>1 else '')+'.jpg')
+            video.card(part,first['kz'],first['ru']).save(out,quality=88)
+            print(f'Карточка: {out} — {os.path.getsize(out)/1e3:.0f} КБ')
+        return
+    if mode=='gif':
+        total=sum(len(sc['shots']) for sc in s['scenes'])
+        if total>6: sys.exit(f'В гифке {total} кадров — оставьте не больше 6')
+        per=min(1.5,6/total)
+        video.durs=[len(sc['shots'])*per for sc in s['scenes']]
+        video.starts=np.cumsum([0]+video.durs); video.dur=float(video.starts[-1])
+        os.makedirs(outdir,exist_ok=True)
+        out=os.path.join(outdir,s['name']+'-gif.mp4')
+        encode(video,out,[],['-vf','scale=720:1280','-an','-crf','26'])
+        print(f'Гифка: {out} — {video.dur:.1f} с, {os.path.getsize(out)/1e6:.1f} МБ')
+        return
     if mode=='sheet':
         n=len(video.durs); g=Image.new('RGB',(360*n,640))
         for k in range(n): g.paste(video.frame(float(video.starts[k]+video.durs[k]*.6)).resize((360,640)),(k*360,0))
@@ -236,12 +306,8 @@ def main():
     out=os.path.join(ROOT,'output/zhumahan',s['name']+'.mp4')
     # битрейт с запасом, чтобы файл уложился в 16 МБ (WhatsApp)
     rate=int(min(3500,14*8*1024/video.dur-160))
-    p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-        '-i',f'{work}/mix.wav','-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-c:v','libx264','-crf','24','-maxrate',f'{rate}k',
-        '-bufsize',f'{rate*2}k','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-t',str(video.dur),'-movflags','+faststart',out],stdin=subprocess.PIPE)
-    for i in range(int(video.dur*FPS)): p.stdin.write(video.frame(i/FPS).tobytes())
-    p.stdin.close()
-    if p.wait(): sys.exit('ffmpeg не смог собрать видео')
+    encode(video,out,['-i',f'{work}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','24',
+        '-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
     mb=os.path.getsize(out)/1e6
     print(f'Готово: {out} — {video.dur:.1f} с, {mb:.1f} МБ')
     if mb>16: sys.exit('Файл больше 16 МБ — для WhatsApp надо сжать')
