@@ -1,0 +1,36 @@
+{
+ "name": "test-syilyq",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Балаларға сыйлық",
+   "ru": "Новогодние подарки детям",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/IMG-20261223-WA0090.jpg",
+     "mode": "card",
+     "price": "2 140",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/IMG-20261223-WA0088.jpg",
+     "mode": "card",
+     "price": "2 260",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/IMG-20261223-WA0089.jpg",
+     "mode": "card",
+     "price": "3 990",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/IMG-20261223-WA0087.jpg",
+     "mode": "card",
+     "price": "7 990",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}
