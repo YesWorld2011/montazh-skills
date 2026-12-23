@@ -157,6 +157,7 @@ class Video:
         sc=self.s['scenes'][k]; lt=t-self.starts[k]
         d=self.durs[k]/len(sc['shots']); j=min(int(lt/d),len(sc['shots'])-1); jt=lt-j*d
         shot=sc['shots'][j]
+        if k==0 and j==0: jt+=.35   # первый кадр — обложка в WhatsApp: товар и цена сразу на месте
         c=self.picture(shot,j,jt,d)
         if jt<.1 and self.theme=='bright': c=Image.blend(c,Image.new('RGB',(W,H),'white'),(1-jt/.1)*.45)
         c=c.convert('RGBA'); c.alpha_composite(self.shade); dr=ImageDraw.Draw(c)
@@ -288,13 +289,17 @@ def main():
     if mode=='gif':
         total=sum(len(sc['shots']) for sc in s['scenes'])
         if total>6: sys.exit(f'В гифке {total} кадров — оставьте не больше 6')
-        per=min(1.5,6/total)
+        per=min(1.5,5.5/total)
         video.durs=[len(sc['shots'])*per for sc in s['scenes']]
         video.starts=np.cumsum([0]+video.durs); video.dur=float(video.starts[-1])
         os.makedirs(outdir,exist_ok=True)
         out=os.path.join(outdir,s['name']+'-gif.mp4')
         encode(video,out,[],['-vf','scale=720:1280','-an','-crf','26'])
         print(f'Гифка: {out} — {video.dur:.1f} с, {os.path.getsize(out)/1e6:.1f} МБ')
+        real=out[:-len('-gif.mp4')]+'.gif'   # настоящий .gif: WhatsApp сам отправляет его как гифку
+        subprocess.run(['ffmpeg','-y','-v','error','-i',out,'-vf',
+            'fps=10,scale=480:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',real],check=True)
+        print(f'Файл .gif: {real} — {os.path.getsize(real)/1e6:.1f} МБ')
         return
     if mode=='sheet':
         n=len(video.durs); g=Image.new('RGB',(360*n,640))
