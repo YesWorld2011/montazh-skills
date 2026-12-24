@@ -1,0 +1,84 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Жаңа торттар келді!",
+   "ru": "Поступление новых тортов!",
+   "voice": "[excited] Жаңа торттар келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_143046.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_143143.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Ақ кремді торттар",
+   "ru": "Торты с белым кремом",
+   "voice": "Ақ кремді нәзік торттар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_143042.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142828.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Шоколадты торттар",
+   "ru": "Шоколадные торты",
+   "voice": "[excited] Шоколадты торттар да бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_143157.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_143220.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_143143.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Мерекелік дастарханыңызға",
+   "ru": "К вашему праздничному столу",
+   "voice": "Мерекелік дастарханыңызға дәмді тәттілер.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_143207.mp4",
+     "start": 2.0
+    },
+    {
+     "file": "input/zhumahan-2/cor_143238.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-2/cor_143232.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "kz": "Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "ru": "Ждём вас в супермаркете «Жумахан»!",
+   "voice": "[warmly] Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_143046.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}

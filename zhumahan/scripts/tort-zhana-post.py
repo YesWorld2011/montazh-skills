@@ -1,0 +1,27 @@
+import os
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'))
+W,H=1080,1350
+F=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
+YEL=(255,214,72);RED=(196,22,44);WHITE=(255,255,255);DARK=(28,10,8)
+c=Image.new('RGB',(W,H),DARK);d=ImageDraw.Draw(c)
+def mid(y,text,font,fill): d.text((W/2,y),text,font=font,fill=fill,anchor='mm')
+d.rounded_rectangle((250,18,830,140),34,fill=RED,outline=YEL,width=3)
+mid(63,'«ЖҰМАХАН»',F('Black',54),WHITE); mid(112,'СУПЕРМАРКЕТІ',F('SemiBold',28),YEL)
+mid(188,'ЖАҢА ТОРТТАР КЕЛДІ!',F('Black',64),YEL)
+mid(236,'Поступление новых тортов',F('SemiBold',34),WHITE)
+def tile(t,x,y,w,h,cen=(.5,.5),box=(0,0,1,1)):
+    src=ImageOps.exif_transpose(Image.open(f'input/zhumahan-2/20261224_{t}.jpg'))
+    src=src.crop((int(src.width*box[0]),int(src.height*box[1]),int(src.width*box[2]),int(src.height*box[3])))
+    im=ImageOps.fit(src,(w,h),centering=cen)
+    m=Image.new('L',im.size,0);ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),30,fill=255)
+    c.paste(im,(x,y),m);d.rounded_rectangle((x,y,x+w-1,y+h-1),30,outline=YEL,width=3)
+tile('143046',30,272,505,520,(.5,.45))
+tile('143143',545,272,505,520,(.5,.7))
+tile('143157',30,802,335,350,(.5,.55))
+tile('143220',373,802,335,350,(.5,.45))
+tile('142828',716,802,334,350,(.5,.6))
+d.rounded_rectangle((60,1180,1020,1330),40,fill=RED)
+mid(1229,'Сіздерді күтеміз!',F('Black',54),WHITE)
+mid(1290,'Ждём вас в супермаркете «Жумахан»',F('Bold',32),YEL)
+c.save('output/zhumahan/tort-zhana-post.jpg',quality=93)
