@@ -1,0 +1,7 @@
+{
+  "music": "calm",
+  "scenes": [
+    {"kz": "Ыстық гриль дайын!", "ru": "Свежий горячий гриль уже на прилавке!",
+     "shots": [{"file": "input/gril-post/gril.jpg"}]}
+  ]
+}
