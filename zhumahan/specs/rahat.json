@@ -1,0 +1,89 @@
+{
+ "name": "rahat",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Rahat-тан жаңа өнімдер!",
+   "ru": "Новинки от Rahat!",
+   "voice": "[excited] Рахаттан жаңа өнімдер келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_152022.mp4",
+     "start": 0.3
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152206.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Chocolate Pie: классика",
+   "ru": "Chocolate Pie: классика",
+   "voice": "Нәзік бисквит пен шоколад. Чоколад пай!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_152129.jpg",
+     "mode": "card",
+     "price": "650",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/cor_152022.mp4",
+     "start": 3.6
+    }
+   ]
+  },
+  {
+   "kz": "Какао мен банан дәмі",
+   "ru": "Вкусы какао и банан",
+   "voice": "[excited] Какао дәмі де, банан дәмі де бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_152135.jpg",
+     "mode": "card",
+     "price": "650",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152157.jpg",
+     "mode": "card",
+     "price": "1 350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152712.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Шектеулі топтама: 12+4",
+   "ru": "Лимитированная серия: 12+4",
+   "voice": "Мерекеге арналған шектеулі топтама: он екіге төрт қосымша!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_152206.jpg",
+     "mode": "card",
+     "price": "1 450",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/cor_152226.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "ru": "Ждём вас в супермаркете «Жумахан»!",
+   "voice": "[warmly] Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_152206.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
