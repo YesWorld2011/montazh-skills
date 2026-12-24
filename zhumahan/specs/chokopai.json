@@ -1,0 +1,126 @@
+{
+ "name": "chokopai",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Шәйға тәтті: чокопайдың түр-түрі!",
+   "ru": "Чокопай на любой вкус!",
+   "voice": "[excited] Шәйға тәтті керек пе? Чокопайдың түр-түрі келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_152022.mp4",
+     "start": 0.3
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152206.jpg",
+     "mode": "card",
+     "price": "1 450",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Rahat: Chocolate Pie",
+   "ru": "Rahat: классика, какао, банан",
+   "voice": "Рахаттан: классика, какао және банан.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_152129.jpg",
+     "mode": "card",
+     "price": "650",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152135.jpg",
+     "mode": "card",
+     "price": "650",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152157.jpg",
+     "mode": "card",
+     "price": "1 350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_152712.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Halley: банан мен карамель",
+   "ru": "Halley: банан и карамель",
+   "voice": "Халлей: банан мен карамель дәмі.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_halley12.jpg",
+     "mode": "card",
+     "price": "1 240",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/cor_halley8.jpg",
+     "mode": "card",
+     "price": "830",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Dream Pie: қарбыз дәмі",
+   "ru": "Dream Pie со вкусом арбуза",
+   "voice": "[excited] Қарбыз дәмді Дрим пай да бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_dream.jpg",
+     "mode": "card",
+     "price": "1 490",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Orion, Tondi, «Яшкино»",
+   "ru": "Orion, Tondi, «Яшкино»",
+   "voice": "Орион, Тонди және Яшкино.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_orion.jpg",
+     "mode": "card",
+     "price": "700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/cor_yashkino.jpg",
+     "mode": "card",
+     "price": "500",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/cor_tondi.jpg",
+     "mode": "card",
+     "price": "520",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/cor_mini.jpg",
+     "mode": "card",
+     "price": "480",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "ru": "Ждём вас в супермаркете «Жумахан»!",
+   "voice": "[warmly] Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_152226.mp4",
+     "start": 0.3
+    }
+   ]
+  }
+ ]
+}
