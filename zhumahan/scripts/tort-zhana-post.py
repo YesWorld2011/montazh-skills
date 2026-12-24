@@ -1,7 +1,7 @@
 import os
 from PIL import Image,ImageDraw,ImageFont,ImageOps
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'))
-W,H=1080,1350
+W,H=1080,1720
 F=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
 YEL=(255,214,72);RED=(196,22,44);WHITE=(255,255,255);DARK=(28,10,8)
 c=Image.new('RGB',(W,H),DARK);d=ImageDraw.Draw(c)
@@ -10,18 +10,23 @@ d.rounded_rectangle((250,18,830,140),34,fill=RED,outline=YEL,width=3)
 mid(63,'«ЖҰМАХАН»',F('Black',54),WHITE); mid(112,'СУПЕРМАРКЕТІ',F('SemiBold',28),YEL)
 mid(188,'ЖАҢА ТОРТТАР КЕЛДІ!',F('Black',64),YEL)
 mid(236,'Поступление новых тортов',F('SemiBold',34),WHITE)
-def tile(t,x,y,w,h,cen=(.5,.5),box=(0,0,1,1)):
+def tile(t,x,y,w,h,cen=(.5,.5),box=(0,0,1,1),price=None):
     src=ImageOps.exif_transpose(Image.open(f'input/zhumahan-2/20261224_{t}.jpg'))
     src=src.crop((int(src.width*box[0]),int(src.height*box[1]),int(src.width*box[2]),int(src.height*box[3])))
     im=ImageOps.fit(src,(w,h),centering=cen)
     m=Image.new('L',im.size,0);ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),30,fill=255)
     c.paste(im,(x,y),m);d.rounded_rectangle((x,y,x+w-1,y+h-1),30,outline=YEL,width=3)
+    if price:
+        d.rounded_rectangle((x+w-190,y+h-72,x+w-8,y+h-8),30,fill=YEL,outline=DARK,width=3)
+        d.text((x+w-99,y+h-40),price,font=F('Black',38),fill=DARK,anchor='mm')
 tile('143046',30,272,505,520,(.5,.45))
 tile('143143',545,272,505,520,(.5,.7))
 tile('143157',30,802,335,350,(.5,.55))
 tile('143220',373,802,335,350,(.5,.45))
 tile('142828',716,802,334,350,(.5,.6))
-d.rounded_rectangle((60,1180,1020,1330),40,fill=RED)
-mid(1229,'Сіздерді күтеміз!',F('Black',54),WHITE)
-mid(1290,'Ждём вас в супермаркете «Жумахан»',F('Bold',32),YEL)
-c.save('output/zhumahan/tort-zhana-post.jpg',quality=93)
+tile('145823',30,1162,505,370,(.5,.45),price='2 800 ₸')
+tile('145814',545,1162,505,370,(.5,.45),price='2 450 ₸')
+d.rounded_rectangle((60,1550,1020,1700),40,fill=RED)
+mid(1599,'Сіздерді күтеміз!',F('Black',54),WHITE)
+mid(1660,'Ждём вас в супермаркете «Жумахан»',F('Bold',32),YEL)
+c.save('output/zhumahan/tort-zhana-post-2.jpg',quality=93)
