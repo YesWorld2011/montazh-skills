@@ -13,6 +13,7 @@ s={'name':'komanda-kz-vse','music':'bright','scenes':[
  S('Сөрелер толы!','Маржан расставляет консервы','[excited] Ал Маржан консервілерді ұқыппен тізіп жатыр.',[v('110155',2.0),v('110140',0.2),v('110317',2.5)],'МАРЖАН'),
  S('Жаңа жылдық сыйлықтар!','Евгения укладывает подарки','[excited] Евгения жаңа жылдық сыйлықтарды тізіп жатыр.',[v('113404',0.2),v('113504',0.3),v('113533',0.8)],'ЕВГЕНИЯ'),
  S('Тұрмыстық химия да ретте!','Кымбат апай расставляет химию','[excited] Қымбат апай тұрмыстық химияны реттеп жатыр.',[v('114709',0.3),v('114728',0.2),v('114804',0.4)],'ҚЫМБАТ АПАЙ'),
+ S('Аяз ата да дайын!','Алтына устанавливает Деда Мороза','[excited] Алтына болса Аяз атамен арпаласып жатыр.',[v('103345',0.2),{'file':'input/zhumahan-2/20261224_103525.jpg'}],'АЛТЫНА'),
  S('Сіздерді «Жұмахан» супермаркетінде күтеміз!','Ждём вас в супермаркете «Жумахан»!','[warmly] Құрметті тұтынушылар, сіздерді «Жұмахан» супермаркетінде күтеміз!',[v('105317',0.3),v('104419',1.5)])]}
 class Team(R.Video):
     def frame(self,t):
@@ -31,7 +32,7 @@ video=Team(s,work,with_voice=True)
 if video.dur>40: sys.exit(f'Длиннее 30 с: {video.dur:.1f} {video.durs}')
 video.shade.putalpha(video.shade.getchannel('A').point(lambda a:int(a*.55)))   # меньше затемнения
 video.audio(work+'/mix.wav')
-out=os.path.join(ROOT,'output/zhumahan/komanda-kz-vse-2.mp4')
+out=os.path.join(ROOT,'output/zhumahan/komanda-kz-vse-3.mp4')
 rate=int(min(3500,14*8*1024/video.dur-160))
 R.encode(video,out,['-i',work+'/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(f'{video.dur:.1f} с, {os.path.getsize(out)/1e6:.1f} МБ')
