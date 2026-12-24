@@ -1,0 +1,88 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық торттар!",
+   "ru": "Новогодние торты!",
+   "voice": "[excited] Жаңа жылдық торттар келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/tort_100334.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_100407.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Корпоративке торт керек пе?",
+   "ru": "Нужен торт на корпоратив?",
+   "voice": "[excited] Корпоративке торт керек пе?",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/tort_100024.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_100050.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_100342.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Үйдегі мерекеге де бар!",
+   "ru": "И для новогоднего праздника дома",
+   "voice": "[excited] Отбасылық мерекеге де әдемі торттар бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/tort_100517.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_100522.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_100220.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Кез келген торт",
+   "ru": "Или просто торт на любой случай",
+   "voice": "Жай ғана дәмді торт керек пе? Таңдаңыз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/tort_100141.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_100104.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/tort_101038.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Тортқа тапсырыс беріңіз! «Жұмахан» супермаркеті",
+   "ru": "Закажите торт в супермаркете «Жумахан»",
+   "voice": "[warmly] Тортқа тапсырыс беріңіз! Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/tort_100334.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
