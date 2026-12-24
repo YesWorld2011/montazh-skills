@@ -1,0 +1,127 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Дастарханға шырындар!",
+   "ru": "Соки и напитки к вашему столу",
+   "voice": "[excited] Дастарханға дәмді шырындар керек пе?",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102321.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_101857.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Шыны ыдыстағы шырындар",
+   "ru": "Соки в стекле",
+   "voice": "[excited] Шыны ыдыстағы шырындар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_101851.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102003.jpg",
+     "mode": "card",
+     "price": "1 300",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102011.jpg",
+     "mode": "card",
+     "price": "1 400",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Үлкен отбасыға",
+   "ru": "Для большой семьи",
+   "voice": "Үлкен отбасыға үлкен қораптар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102200.jpg",
+     "mode": "card",
+     "price": "1 250",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102211.jpg",
+     "mode": "card",
+     "price": "1 180",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102145.jpg",
+     "mode": "card",
+     "price": "890",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Түрлі дәм, түрлі баға",
+   "ru": "Разные вкусы и цены",
+   "voice": "Қызанақ, алма, анар: таңдауыңызша!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102132.jpg",
+     "mode": "card",
+     "price": "1 050",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102150.jpg",
+     "mode": "card",
+     "price": "670",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102238.jpg",
+     "mode": "card",
+     "price": "580",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_101950.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Балаларға шағын қорап",
+   "ru": "Маленькие пачки для детей",
+   "voice": "Балаларға шағын қораптар да бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102228.jpg",
+     "mode": "card",
+     "price": "350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102256.jpg",
+     "mode": "card",
+     "price": "200",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "ru": "Ждём вас в супермаркете «Жумахан»!",
+   "voice": "[warmly] Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102321.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
