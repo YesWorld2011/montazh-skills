@@ -1,0 +1,113 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық салаттарға бәрі бар!",
+   "ru": "Всё для новогодних салатов",
+   "voice": "[excited] Жаңа жылдық салаттарға бәрі дайын ба?",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_142235.jpg",
+     "mode": "card",
+     "price": "580",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142344.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Bonduelle: жүгері, бұршақ, үрмебұршақ",
+   "ru": "Bonduelle: кукуруза, горошек, фасоль",
+   "voice": "Бондюэль: жүгері, бұршақ және үрмебұршақ.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_142235.jpg",
+     "mode": "card",
+     "price": "580",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142240.jpg",
+     "mode": "card",
+     "price": "920",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142305.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "King: жүгері мен бұршақ",
+   "ru": "King: кукуруза и горошек",
+   "voice": "Кинг: тәтті жүгері мен жасыл бұршақ.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/cor_142318.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/cor_142323.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "«3 желания» үрмебұршағы",
+   "ru": "Фасоль «3 желания»",
+   "voice": "«Үш тілек» үрмебұршағы да бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_142337.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142349.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Саңырауқұлақ, зәйтүн, ананас",
+   "ru": "Грибы, маслины, ананас",
+   "voice": "[excited] Саңырауқұлақ, зәйтүн және ананас та бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_142415.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142419.jpg",
+     "mode": "card",
+     "price": "1 100",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142435.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_142448.jpg",
+     "mode": "card",
+     "price": "950",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "ru": "Ждём вас в супермаркете «Жумахан»!",
+   "voice": "[warmly] Сіздерді «Жұмахан» супермаркетінде күтеміз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_142235.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
