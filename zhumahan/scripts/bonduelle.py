@@ -1,0 +1,21 @@
+import os
+from PIL import Image,ImageDraw,ImageFont,ImageOps,ImageEnhance
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'))
+W,H=1080,1350
+F=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
+YEL=(255,214,72);RED=(196,22,44);WHITE=(255,255,255);DARK=(28,10,8)
+ph=ImageOps.exif_transpose(Image.open('input/zhumahan-2/20261224_083021.jpg')).convert('RGB')
+ph=ph.crop((180,1050,3000,3420));ph=ImageEnhance.Color(ph).enhance(1.05)
+c=Image.new('RGB',(W,H),DARK)
+c.paste(ImageOps.fit(ph,(W,880),centering=(.5,.5)),(0,150))
+d=ImageDraw.Draw(c)
+def mid(y,text,font,fill): d.text((W/2,y),text,font=font,fill=fill,anchor='mm')
+d.rounded_rectangle((250,14,830,136),34,fill=RED,outline=YEL,width=3)
+mid(59,'«ЖҰМАХАН»',F('Black',54),WHITE); mid(108,'СУПЕРМАРКЕТІ',F('SemiBold',28),YEL)
+d.rectangle((0,1030,W,H),fill=RED)
+mid(1088,'СУПЕР БАҒА — 580 ₸',F('Black',76),YEL)
+mid(1160,'Bonduelle жүгері мен көк бұршақ, 200 г',F('Bold',40),WHITE)
+mid(1210,'Кукуруза и горошек, 200 г — супер цена',F('Medium',30),WHITE)
+d.rounded_rectangle((90,1245,990,1332),30,fill=YEL)
+mid(1288,'Салатқа алып қалыңыз! · Берите на салат!',F('Black',36),DARK)
+c.save('output/zhumahan/bonduelle-580.jpg',quality=93)
