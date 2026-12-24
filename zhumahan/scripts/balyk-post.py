@@ -1,0 +1,32 @@
+import os
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'))
+W,H=1080,1946
+F=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
+YEL=(255,214,72);RED=(196,22,44);WHITE=(255,255,255);DARK=(28,10,8)
+c=Image.new('RGB',(W,H),DARK);d=ImageDraw.Draw(c)
+def mid(y,text,font,fill): d.text((W/2,y),text,font=font,fill=fill,anchor='mm')
+d.rounded_rectangle((250,18,830,140),34,fill=RED,outline=YEL,width=3)
+mid(63,'«ЖУМАХАН»',F('Black',54),WHITE); mid(112,'СУПЕРМАРКЕТ',F('SemiBold',28),YEL)
+mid(188,'РЫБА К СТОЛУ',F('Black',78),YEL)
+mid(248,'Дастарханға балық',F('SemiBold',34),WHITE)
+def tile(t,x,y,w,h,b=(0,0,1,1),cy=.5):
+    src=ImageOps.exif_transpose(Image.open(f'input/zhumahan-2/20261224_{t}.jpg')).convert('RGB')
+    src=src.crop((int(src.width*b[0]),int(src.height*b[1]),int(src.width*b[2]),int(src.height*b[3])))
+    im=ImageOps.fit(src,(w,h),centering=(.5,cy))
+    m=Image.new('L',im.size,0);ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),30,fill=255)
+    c.paste(im,(x,y),m);d.rounded_rectangle((x,y,x+w-1,y+h-1),30,outline=YEL,width=4)
+def label(cx,y,name,price):
+    d.rounded_rectangle((cx-240,y,cx+240,y+150),36,fill=YEL)
+    d.text((cx,y+40),name,font=F('Bold',36),fill=DARK,anchor='mm')
+    d.text((cx,y+103),price,font=F('Black',60),fill=RED,anchor='mm')
+tile('165016',30,292,1020,720,cy=.3)
+label(285,1028,'Скумбрия копчёная, 1 кг','7 120 ₸')
+label(795,1028,'Сельдь копчёная, 1 кг','2 750 ₸')
+tile('165011',30,1196,1020,560,cy=.45)
+d.rounded_rectangle((300,1680,780,1744),30,fill=DARK,outline=YEL,width=3)
+d.text((540,1712),'Солёная рыба в ведре',font=F('Bold',36),fill=WHITE,anchor='mm')
+d.rounded_rectangle((60,1776,1020,1926),40,fill=RED)
+mid(1826,'Ждём вас!',F('Black',54),WHITE)
+mid(1886,'Супермаркет «Жумахан»',F('Bold',34),YEL)
+c.save('output/zhumahan/balyk-post.jpg',quality=92)
