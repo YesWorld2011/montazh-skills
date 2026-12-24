@@ -1,0 +1,35 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Жаңа піскен көкөністер",
+   "ru": "Свежие овощи",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/veg_0.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/veg_1.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/veg_2.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/veg_3.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/veg_4.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/veg_5.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
