@@ -1,0 +1,25 @@
+{
+ "name": "bulochki-bagasy",
+ "scenes": [
+  {
+   "kz": "Жаңа піскен тағамдар дайын!",
+   "ru": "Свежая выпечка готова!",
+   "shots": [
+    {
+     "file": "input/zhumahan-vypechka/bulochki.jpg",
+     "kz": "Тоқаш",
+     "ru": "Булочка простая",
+     "price": "80",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/zhumahan-vypechka/rogaliki.jpg",
+     "kz": "Сүзбе қосылған тоқаш",
+     "ru": "Булочка с творогом",
+     "price": "150",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
