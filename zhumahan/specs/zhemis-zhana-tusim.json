@@ -1,0 +1,118 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа түсім келді!",
+   "ru": "Новое поступление!",
+   "voice": "[excited] «Жұмахан» супермаркетіне жаңа түсім келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101649.mp4",
+     "start": 1.2
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_103045.mp4",
+     "start": 0.0
+    }
+   ]
+  },
+  {
+   "kz": "Жемістер мен көкөністер",
+   "ru": "Свежие фрукты и овощи",
+   "voice": "Балғын жемістер мен көкөністер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101841.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_102025.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "kz": "Киви, авокадо, кумкват",
+   "ru": "Киви, авокадо, кумкват",
+   "voice": "Киви, авокадо, кумкват,",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101701.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101832.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101820.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Хурма, алмұрт, алма",
+   "ru": "Хурма, груши, яблоки",
+   "voice": "хурма, алмұрт, алма,",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101850.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101904.mp4",
+     "start": 1.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101914.mp4",
+     "start": 0.0
+    }
+   ]
+  },
+  {
+   "kz": "Жүзім мен көкжидек",
+   "ru": "Виноград и голубика",
+   "voice": "жүзім мен көкжидек,",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101758.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101925.mp4",
+     "start": 0.0
+    }
+   ]
+  },
+  {
+   "kz": "Саңырауқұлақ пен бұрыш",
+   "ru": "Грибы и сладкий перец",
+   "voice": "саңырауқұлақ пен болгар бұрышы да бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101956.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_102011.mp4",
+     "start": 0.0
+    }
+   ]
+  },
+  {
+   "kz": "Жаңа жылға үлгеріңіз!",
+   "ru": "Спешите на Новый год!",
+   "voice": "[excited] Жаңа жылдық дастарханға асығыңыздар! «Жұмахан» супермаркетіне келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_102937.mp4",
+     "start": 2.9
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101649.mp4",
+     "start": 0.2
+    }
+   ]
+  }
+ ]
+}
