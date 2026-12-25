@@ -1,0 +1,30 @@
+{
+ "name": "vypechka-dayyn",
+ "scenes": [
+  {
+   "kz": "Жаңа піскен тағамдар дайын!",
+   "ru": "Свежая выпечка готова!",
+   "shots": [
+    {
+     "file": "input/zhumahan-vypechka/karmashki.jpg",
+     "kz": "Кармашки",
+     "price": "500",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-vypechka/pizza.jpg",
+     "kz": "Пицца",
+     "price": "350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-vypechka/baursak.jpg",
+     "kz": "Бауырсақ",
+     "ru": "Баурсаки-подушечки",
+     "price": "1 500",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}

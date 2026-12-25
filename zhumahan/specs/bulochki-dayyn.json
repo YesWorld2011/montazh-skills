@@ -1,0 +1,21 @@
+{
+ "name": "bulochki-dayyn",
+ "scenes": [
+  {
+   "kz": "Жаңа піскен тағамдар дайын!",
+   "ru": "Свежая выпечка готова!",
+   "shots": [
+    {
+     "file": "input/zhumahan-vypechka/bulochki.jpg",
+     "kz": "Тоқаш",
+     "ru": "Булочки"
+    },
+    {
+     "file": "input/zhumahan-vypechka/rogaliki.jpg",
+     "kz": "Тоқаш",
+     "ru": "Булочки"
+    }
+   ]
+  }
+ ]
+}
