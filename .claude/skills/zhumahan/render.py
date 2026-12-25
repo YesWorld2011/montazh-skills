@@ -87,10 +87,11 @@ class Video:
 
     def tts(self,text):
         if not text: return None
-        key=hashlib.md5((VOICE+text).encode()).hexdigest()[:12]
+        voice=self.s.get('voice_id',VOICE)
+        key=hashlib.md5((voice+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
         if not os.path.exists(f):
-            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
+            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128',
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
@@ -167,8 +168,9 @@ class Video:
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
         # плашка с названием
         dr.rounded_rectangle((250,70,830,240),60,fill=(196,22,40),outline=(240,200,90),width=4)
-        dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
-        dr.text((540,195),'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
+        ru=self.s.get('lang')=='ru'   # русская версия: надписи только по-русски
+        dr.text((540,125),'«ЖУМАХАН»' if ru else '«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
+        dr.text((540,195),'СУПЕРМАРКЕТ' if ru else 'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
         if shot.get('price'):
             text=f'{shot["price"]} ₸'; f=font('Black',112); tw=int(f.getlength(text))+100
             b=Image.new('RGBA',(tw,180),(0,0,0,0)); bd=ImageDraw.Draw(b)
@@ -182,7 +184,7 @@ class Video:
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
             dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
-        self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
+        self.captions(dr,*((sc['ru'],'') if ru else (sc['kz'],sc['ru'])),(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
     def audio(self,path):
