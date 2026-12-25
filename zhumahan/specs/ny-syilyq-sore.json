@@ -1,0 +1,217 @@
+{
+ "name": "ny-syilyq-sore",
+ "music": "newyear",
+ "enhance": true,
+ "garland": true,
+ "plate": "ends",
+ "per": 0.65,
+ "max": 46,
+ "scenes": [
+  {
+   "kz": "Сіздерге арнайы сөре!",
+   "ru": "Мы собрали для вас специальную полку",
+   "voice": "[excited] «Жұмахан» супермаркетінде сіздерге арнайы сөре жасадық!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_154129.mp4",
+     "start": 0
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153735.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Өз сыйлығыңды жина!",
+   "ru": "Берите пакет и собирайте свой подарок",
+   "voice": "Пакет алыңыз да, өз сыйлығыңызды өзіңіз жинаңыз.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_151839.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_151909.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Шоколадтар",
+   "ru": "Шоколад",
+   "voice": "Шоколадтың түр-түрі,",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153544.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152453.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153549.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153605.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152257.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153612.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Батончиктер",
+   "ru": "Батончики",
+   "voice": "батончиктер,",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152217.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152249.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153624.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152304.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152243.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152201.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Печенье мен вафли",
+   "ru": "Печенье, вафли и кексы",
+   "voice": "печенье, вафли, кекстер.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152151.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153435.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153442.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153450.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152613.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152651.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153500.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152444.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153507.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152209.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Кәмпиттер",
+   "ru": "Конфеты, зефир, драже",
+   "voice": "Кәмпиттер, зефир, драже.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152144.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152549.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152558.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153521.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153525.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152433.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152703.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153556.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Балаларға тосын сый",
+   "ru": "Сюрпризы для детей",
+   "voice": "Балаларға тосын сыйлар да бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152344.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152421.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152337.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152324.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153514.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Мерекелік тәттілер",
+   "ru": "Праздничные сладости",
+   "voice": "Аяз ата шоколадтары мен алтын тиындар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152351.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_152404.jpg"
+    },
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_153535.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Бәрін арзанға жинауға болады!",
+   "ru": "Всё можно собрать недорого",
+   "voice": "[excited] Мұның бәрін арзанға жинауға болады!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_154129.mp4",
+     "start": 3
+    }
+   ]
+  },
+  {
+   "kz": "Жаңа жыл құтты болсын!",
+   "ru": "Приходите в наш супермаркет!",
+   "voice": "[excited] Біздің супермаркетке келіңіздер! Жаңа жыл құтты болсын!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ny/Подарки/20261225_154129.mp4",
+     "start": 5
+    }
+   ]
+  }
+ ]
+}

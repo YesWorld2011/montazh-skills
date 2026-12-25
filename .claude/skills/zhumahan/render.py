@@ -74,7 +74,7 @@ class Video:
         self.voices=[self.tts(sc.get('voice')) if with_voice else None for sc in s['scenes']]
         durs=[]
         for sc,v in zip(s['scenes'],self.voices):
-            per={'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]
+            per=s.get('per') or {'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]
             need=max(len(sc['shots'])*per,2.5, len(v)/SR+.45 if v is not None else 0)
             durs.append(float(np.ceil(need/(self.beat/2))*(self.beat/2)))
         durs[-1]+=1.0
@@ -170,9 +170,10 @@ class Video:
         if self.s.get('garland'): self.garland(c,t)
         dr=ImageDraw.Draw(c)
         # плашка с названием
-        dr.rounded_rectangle((250,70,830,240),60,fill=(196,22,40),outline=(240,200,90),width=4)
-        dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
-        dr.text((540,195),'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
+        if self.s.get('plate')!='ends' or k in (0,len(self.durs)-1):
+            dr.rounded_rectangle((250,70,830,240),60,fill=(196,22,40),outline=(240,200,90),width=4)
+            dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
+            dr.text((540,195),'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
         if shot.get('price'):
             text=f'{shot["price"]} ₸'; f=font('Black',112); tw=int(f.getlength(text))+100
             b=Image.new('RGBA',(tw,180),(0,0,0,0)); bd=ImageDraw.Draw(b)
@@ -322,7 +323,8 @@ def main():
         n=len(video.durs); g=Image.new('RGB',(360*n,640))
         for k in range(n): g.paste(video.frame(float(video.starts[k]+video.durs[k]*.6)).resize((360,640)),(k*360,0))
         g.save(f'{work}/sheet.jpg'); print('Лист кадров:',f'{work}/sheet.jpg'); return
-    if video.dur>30: sys.exit(f'Ролик {video.dur:.1f} с — длиннее 30 с. Уберите сцены или сократите озвучку.')
+    limit=s.get('max',30)
+    if video.dur>limit: sys.exit(f'Ролик {video.dur:.1f} с — длиннее {limit} с. Уберите сцены или сократите озвучку.')
     video.audio(f'{work}/mix.wav')
     os.makedirs(os.path.join(ROOT,'output/zhumahan'),exist_ok=True)
     out=os.path.join(ROOT,'output/zhumahan',s['name']+'.mp4')
