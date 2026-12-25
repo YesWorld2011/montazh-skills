@@ -1,0 +1,18 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Жаңа піскен, ыстық!",
+   "ru": "Только испекли, свежие!",
+   "shots": [
+    {
+     "file": "input/zhumahan-vypechka-2512/uchpuchmak.jpg",
+     "kz": "Үшпұшмақ",
+     "ru": "Уч-пучмак",
+     "price": "500",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
