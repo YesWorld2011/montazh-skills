@@ -1,0 +1,16 @@
+{
+ "name": "dayyn-tagam-2512",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Дайын тағамдар",
+   "ru": "Свежая выпечка и курочка",
+   "shots": [
+    {
+     "file": "input/zh1225/dayyn.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
