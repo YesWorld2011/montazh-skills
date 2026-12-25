@@ -1,0 +1,95 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Цехта жұмыс қызып жатыр!",
+   "ru": "В цеху кипит работа!",
+   "voice": "[excited] «Жұмахан» супермаркетінің цехында жұмыс қызып жатыр!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/154939.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/145137.mp4",
+     "start": 2
+    },
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140303.mp4",
+     "start": 2.5
+    }
+   ]
+  },
+  {
+   "kz": "Бауырсақ дайын, пеш ыстық",
+   "ru": "Баурсаки готовы, печь горячая",
+   "voice": "[excited] Бауырсақ дайын, ал пеш ыстық!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140533.mp4",
+     "start": 0
+    },
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140612.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "kz": "Тоқаштар пісіп шықты!",
+   "ru": "Булочки испеклись!",
+   "voice": "Міне, тоқаштар да пісіп шықты.",
+   "shots": [
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140630.mp4",
+     "start": 0
+    },
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140639.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "kz": "Ащы дәмдеуіш дайындалуда",
+   "ru": "Готовим остренькое",
+   "voice": "Ащы сүйетіндерге де дайындап жатырмыз.",
+   "shots": [
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/145137.mp4",
+     "start": 5
+    }
+   ]
+  },
+  {
+   "kz": "Тауық грильге!",
+   "ru": "Курочку на гриль!",
+   "voice": "[excited] Ал тауықтар грильге кетті!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140303.mp4",
+     "start": 3.5
+    },
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/140317.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "kz": "Ыстық гриль дайын. Келіңіздер!",
+   "ru": "Горячий гриль готов. Приходите!",
+   "voice": "[excited] Ыстық гриль дайын. Келіңіздер!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/154955.mp4",
+     "start": 0
+    },
+    {
+     "file": "work/zhumahan-tsekh-qyzu/c/155020.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
