@@ -305,7 +305,8 @@ def main():
         n=len(video.durs); g=Image.new('RGB',(360*n,640))
         for k in range(n): g.paste(video.frame(float(video.starts[k]+video.durs[k]*.6)).resize((360,640)),(k*360,0))
         g.save(f'{work}/sheet.jpg'); print('Лист кадров:',f'{work}/sheet.jpg'); return
-    if video.dur>30: sys.exit(f'Ролик {video.dur:.1f} с — длиннее 30 с. Уберите сцены или сократите озвучку.')
+    lim=min(s.get('max',30),60)   # подробный обзор: max до 60
+    if video.dur>lim: sys.exit(f'Ролик {video.dur:.1f} с — длиннее {lim} с. Уберите сцены или сократите озвучку.')
     video.audio(f'{work}/mix.wav')
     os.makedirs(os.path.join(ROOT,'output/zhumahan'),exist_ok=True)
     out=os.path.join(ROOT,'output/zhumahan',s['name']+'.mp4')
