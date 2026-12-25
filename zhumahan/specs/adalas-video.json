@@ -71,15 +71,15 @@
   {
    "kz": "Құрт пен бал",
    "ru": "Курт и мёд",
-   "voice": "Құрт — 1280 теңге, бал — 1720 теңге.",
+   "voice": "Құрт — 1250 теңге, бал — 1720 теңге.",
    "shots": [
     {
      "file": "input/zhumahan-adalas-new/kurt.jpg",
      "mode": "card",
      "kz": "Құрт, 340 г",
      "ru": "Курт, 340 г",
-     "price": "1 280",
-     "source": "ценник"
+     "price": "1 250",
+     "source": "пользователь"
     },
     {
      "file": "input/zhumahan-adalas-new/20261225_121906.jpg",
