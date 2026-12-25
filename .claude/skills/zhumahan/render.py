@@ -105,13 +105,15 @@ class Video:
             if d not in self.cache:
                 os.makedirs(d,exist_ok=True)
                 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t','12','-i',path,
-                    '-vf',f'fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
+                    '-vf',f'fps={FPS},scale=1920:1920:force_original_aspect_ratio=decrease'+(',eq=saturation=1.12:brightness=0.02,unsharp=5:5:0.7' if self.s.get('enhance') else ''),'-q:v','2',f'{d}/%04d.jpg'],check=True)
                 self.cache[d]=sorted(glob.glob(f'{d}/*.jpg'))
                 if not self.cache[d]: sys.exit(f'Из клипа {shot["file"]} не получилось кадров (проверьте start)')
             fr=self.cache[d]
             return Image.open(fr[min(int(lt*FPS),len(fr)-1)]).convert('RGB')
         if path not in self.cache:
             a=ImageOps.exif_transpose(Image.open(path)).convert('RGB'); a.thumbnail((1700,1700))
+            if self.s.get('enhance'):   # мягкая ретушь: контраст и резкость
+                a=ImageOps.autocontrast(a,cutoff=.4,preserve_tone=True).filter(ImageFilter.UnsharpMask(2,70,3))
             self.cache[path]=ImageEnhance.Brightness(ImageEnhance.Color(a).enhance(1.1)).enhance(1.05)
         return self.cache[path]
 
@@ -165,6 +167,8 @@ class Video:
             for x,y,z in self.flakes:
                 px=(x*W+30*np.sin(t+z*9))%W; py=(y*H+t*(60+120*z))%H; r=3+5*z
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
+        if self.s.get('garland'): self.garland(c,t)
+        dr=ImageDraw.Draw(c)
         # плашка с названием
         dr.rounded_rectangle((250,70,830,240),60,fill=(196,22,40),outline=(240,200,90),width=4)
         dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
@@ -184,6 +188,19 @@ class Video:
             dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
         self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
+
+    def garland(self,c,t):   # мигающая гирлянда вверху кадра
+        g=Image.new('RGBA',(W,120),(0,0,0,0)); d=ImageDraw.Draw(g)
+        cols=[(255,60,60),(255,205,40),(60,210,110),(70,160,255)]
+        pts=[(x,14+34*abs(np.sin(x/W*np.pi*4))) for x in range(0,W+1,12)]
+        d.line(pts,fill=(30,70,40,255),width=5)
+        lamps=Image.new('RGBA',(W,120),(0,0,0,0)); ld=ImageDraw.Draw(lamps)
+        for i,x in enumerate(range(30,W,68)):
+            y=14+34*abs(np.sin(x/W*np.pi*4)); col=cols[i%4]; on=(int(t*3)+i)%3>0
+            if on: ld.ellipse((x-24,y-6,x+24,y+52),fill=col+(150,))
+            d.ellipse((x-12,y+6,x+12,y+38),fill=tuple(v if on else v//2 for v in col)+(255,))
+        g=Image.alpha_composite(lamps.filter(ImageFilter.GaussianBlur(10)),g)
+        c.alpha_composite(g,(0,0))
 
     def audio(self,path):
         N=int(self.dur*SR); B=self.beat; rng=np.random.default_rng(2)
