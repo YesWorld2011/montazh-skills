@@ -1,0 +1,67 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Семейдің «Адал Ас» өнімдері",
+   "ru": "Отечественный производитель из Семея",
+   "shots": [
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121534.jpg",
+     "mode": "card",
+     "kz": "Бауырсақ, қорап 1,7 кг",
+     "ru": "Баурсак, коробка 1,7 кг",
+     "price": "2 750",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121556.jpg",
+     "mode": "card",
+     "kz": "AsTal коктейлі",
+     "ru": "Коктейль AsTal",
+     "price": "580",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/kurt.jpg",
+     "mode": "card",
+     "kz": "Құрт, 340 г",
+     "ru": "Курт, 340 г",
+     "price": "1 280",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121906.jpg",
+     "mode": "card",
+     "kz": "Алуан шөп балы",
+     "ru": "Мёд разнотравье",
+     "price": "1 720",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121648.jpg",
+     "mode": "card",
+     "kz": "Бидай талқаны",
+     "ru": "Талкан из пшеницы"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121609.jpg",
+     "mode": "card",
+     "kz": "Тарының талқаны",
+     "ru": "Талкан из пшена"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121618.jpg",
+     "mode": "card",
+     "kz": "Жент",
+     "ru": "Жент"
+    },
+    {
+     "file": "input/zhumahan-adalas-new/20261225_121628.jpg",
+     "mode": "card",
+     "kz": "Тары",
+     "ru": "Пшено"
+    }
+   ]
+  }
+ ]
+}
