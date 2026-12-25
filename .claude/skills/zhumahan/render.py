@@ -229,15 +229,17 @@ class Video:
         CW,CH=1080,(1620 if len(shots)>2 else 1350)
         c=Image.new('RGB',(CW,CH),(120,14,28)); dr=ImageDraw.Draw(c)
         dr.rounded_rectangle((14,14,CW-14,CH-14),40,outline=(240,200,90),width=5)
-        dr.text((540,70),'«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
-        dr.text((540,150),title_kz,font=self.fit(dr,title_kz,'Black',68,1000),fill=(255,218,90),anchor='mm')
-        dr.text((540,215),title_ru,font=self.fit(dr,title_ru,'SemiBold',38,1000),fill='white',anchor='mm')
+        ru=self.s.get('lang')=='ru'
+        dr.text((540,70),'СУПЕРМАРКЕТ «ЖУМАХАН»' if ru else '«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
+        title=title_ru if ru else title_kz
+        dr.text((540,150),title,font=self.fit(dr,title,'Black',68,1000),fill=(255,218,90),anchor='mm')
+        if not ru: dr.text((540,215),title_ru,font=self.fit(dr,title_ru,'SemiBold',38,1000),fill='white',anchor='mm')
         top,bottom=260,CH-40
         if self.s.get('until'):
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m'); bottom=CH-130
             dr.rounded_rectangle((270,CH-115,810,CH-35),40,fill='white',outline=(240,200,90),width=4)
             dr.text((540,CH-75),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
-        n=len(shots); cols=1 if n<=2 else 2; rows=(n+cols-1)//cols; gap=20
+        n=len(shots); cols=1 if n==1 else 2; rows=(n+cols-1)//cols; gap=20
         cw=(CW-80-gap*(cols-1))//cols; ch=(bottom-top-gap*(rows-1))//rows
         for i,sh in enumerate(shots):
             r,col=divmod(i,cols); x=40+col*(cw+gap); y=top+r*(ch+gap)
