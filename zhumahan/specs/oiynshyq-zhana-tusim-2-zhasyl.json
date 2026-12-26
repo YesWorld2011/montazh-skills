@@ -1,0 +1,111 @@
+{
+ "name": "oiynshyq-zhana-tusim-2-zhasyl",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Әр жасқа арналған жаңа ойыншықтар!",
+   "ru": "Новые игрушки для разных возрастов!",
+   "voice": "[excited] Біздің «Жұмахан» супермаркетіне әр жастағы балаларға арналған жаңа ойыншықтар келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/lv_0_20261226182842.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "kz": "Алтынай шығарып жатыр",
+   "ru": "Алтынай выносит игрушки",
+   "voice": "Алтынай ойыншықтарды шығарып жатыр.",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/lv_0_20261226182842.mp4",
+     "start": 1.4
+    }
+   ]
+  },
+  {
+   "kz": "Қымбат апай сөреге қояды",
+   "ru": "Қымбат апай расставляет на полки",
+   "voice": "Қымбат апай сөрелерге қояды.",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/20261226_181358.mp4",
+     "start": 0.4
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181420.mp4",
+     "start": 0
+    }
+   ]
+  },
+  {
+   "kz": "Машиналар мен техника",
+   "ru": "Машинки и спецтехника",
+   "voice": "Машиналар мен арнайы техника.",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/20261226_181630.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181702.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181818.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Қуыршақтар мен үйшіктер",
+   "ru": "Куклы и домики",
+   "voice": "Қуыршақтар мен әдемі үйшіктер.",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/20261226_181655.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181759.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182232.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Жұмсақ ойыншықтар",
+   "ru": "Мягкие игрушки",
+   "voice": "Жұп-жұмсақ ойыншықтар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/20261226_181730.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181747.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182624.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Біздің супермаркетке келіңіздер!",
+   "ru": "Приходите в наш супермаркет!",
+   "voice": "[excited] Біздің «Жұмахан» супермаркетіне келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/20261226_181850.mp4",
+     "start": 0.5
+    }
+   ]
+  }
+ ]
+}
