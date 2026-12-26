@@ -1,0 +1,19 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Қатық",
+   "ru": "Катык",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/qatyq.jpg",
+     "kz": "Қатық",
+     "ru": "Катык",
+     "price": "1 020",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}

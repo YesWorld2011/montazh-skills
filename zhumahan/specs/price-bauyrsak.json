@@ -1,0 +1,19 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Бауырсақ",
+   "ru": "Бауырсаки",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/bauyrsak.jpg",
+     "kz": "Бауырсақ",
+     "ru": "Бауырсаки",
+     "price": "2 000",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
