@@ -1,0 +1,36 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Біздің цехта жұмыс қызып жатыр!",
+   "ru": "У нас в цеху кипит работа!",
+   "voice": "[excited] Біздің цехта жұмыс қызып жатыр!",
+   "shots": [
+    {
+     "file": "input/zhumahan-tsekh2/d06fd19e-14865.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-tsekh2/0348fe85-14866.mp4",
+     "start": 0
+    },
+    {
+     "file": "input/zhumahan-tsekh2/a99df0d8-14872.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-tsekh2/99843f04-14864.mp4",
+     "start": 3
+    },
+    {
+     "file": "input/zhumahan-tsekh2/bc2a716b-image.jpg",
+     "start": 0
+    },
+    {
+     "file": "input/zhumahan-tsekh2/403da7c3-image.jpg",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
