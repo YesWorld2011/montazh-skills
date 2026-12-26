@@ -1,0 +1,40 @@
+{
+ "name": "torty-5sek",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Торттың түр-түрі!",
+   "ru": "Торты на любой вкус в супермаркете «Жумахан»",
+   "shots": [
+    {
+     "file": "input/torty/crops/a.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty/crops/b.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty/crops/d.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty/crops/e.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty/crops/c.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty/crops/f.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty/crops/g.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
