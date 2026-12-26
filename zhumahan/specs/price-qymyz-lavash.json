@@ -1,0 +1,33 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Қымыз бен лаваш",
+   "ru": "Кумыс и лаваш",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/qymyz.jpg",
+     "kz": "Саржал қымызы, 1 л",
+     "ru": "Кумыс «Саржал», 1 л",
+     "price": "1 850",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/qymyz-bal.jpg",
+     "kz": "Бал қосылған қымыз, 1 л",
+     "ru": "Башкирский кумыс с мёдом, 1 л",
+     "price": "1 450",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/lavash.jpg",
+     "kz": "Лаваш",
+     "ru": "Лаваш пшеничный без дрожжей",
+     "price": "320",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}

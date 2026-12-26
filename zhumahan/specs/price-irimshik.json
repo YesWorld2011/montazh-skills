@@ -1,0 +1,20 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Үй ірімшігі",
+   "ru": "Творог домашний",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/irimshik.jpg",
+     "kz": "Үй ірімшігі",
+     "ru": "Творог домашний",
+     "price": "1 700",
+     "source": "ценник",
+     "unit": "/кг"
+    }
+   ]
+  }
+ ]
+}
