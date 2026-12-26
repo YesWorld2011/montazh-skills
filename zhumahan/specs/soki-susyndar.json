@@ -1,0 +1,123 @@
+{
+ "music": "newyear",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Шырындар мен сусындар",
+   "ru": "Соки и напитки",
+   "voice": "[excited] «Жұмахан» супермаркетінде шырын көп!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102321.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Алма, шие, анар шырыны",
+   "ru": "Яблочный, вишнёвый, гранатовый сок",
+   "voice": "Алма, шие, анар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_101851.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_101857.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_101950.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Нектар және Palma",
+   "ru": "Нектар «Солнечный» и Palma",
+   "voice": "Нектар мен Palma.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102150.jpg",
+     "mode": "card",
+     "price": "670",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102238.jpg",
+     "mode": "card",
+     "price": "580",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "DaDa және Gracio",
+   "ru": "DaDa и томатный Gracio",
+   "voice": "DaDa мен Gracio.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102145.jpg",
+     "mode": "card",
+     "price": "890",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/crop_gracio.jpg",
+     "mode": "card",
+     "price": "1 050",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Үлкен қорап",
+   "ru": "Большая упаковка",
+   "voice": "Үлкен қораптар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102211.jpg",
+     "mode": "card",
+     "price": "1 180",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102200.jpg",
+     "mode": "card",
+     "price": "1 250",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Кухмастер",
+   "ru": "Соки «Кухмастер»",
+   "voice": "Кухмастер шырындары.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102003.jpg",
+     "mode": "card",
+     "price": "1 300",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_102011.jpg",
+     "mode": "card",
+     "price": "1 400",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Дастарханға келіңіз!",
+   "ru": "Ждём вас за соками к столу!",
+   "voice": "Дастарханға келіп алыңыз!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_102321.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
