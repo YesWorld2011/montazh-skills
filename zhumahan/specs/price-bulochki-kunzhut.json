@@ -1,0 +1,19 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Күнжүт себілген тоқаш",
+   "ru": "Булочки с кунжутом",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/bulochki-kunzhut.jpg",
+     "kz": "Күнжүт себілген тоқаш",
+     "ru": "Булочки с кунжутом",
+     "price": "65",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}

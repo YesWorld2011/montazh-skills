@@ -79,7 +79,7 @@ class Video:
             durs.append(float(np.ceil(need/(self.beat/2))*(self.beat/2)))
         durs[-1]+=1.0
         self.durs=durs; self.starts=np.cumsum([0]+durs); self.dur=float(self.starts[-1])
-        sh=np.zeros((H,W,4),np.uint8); sh[...,:3]=(20,5,12)
+        sh=np.zeros((H,W,4),np.uint8); sh[...,:3]=(4,20,12)
         y=np.arange(H)
         sh[...,3]=(np.clip((y-1340)/380,0,1)*215+np.clip((330-y)/330,0,1)*150)[:,None].astype(np.uint8)
         self.shade=Image.fromarray(sh)
@@ -149,7 +149,7 @@ class Video:
         y=int(min(1560,H-60-h)+offset)
         for lines,f,col in ((la,a,(255,218,90)),(lb,b,(255,255,255))):
             for l in lines:
-                dr.text((W/2,y),l,font=f,fill=col,anchor='ma',stroke_width=4,stroke_fill=(50,8,18)); y+=int(f.size*1.15)
+                dr.text((W/2,y),l,font=f,fill=col,anchor='ma',stroke_width=4,stroke_fill=(6,40,22)); y+=int(f.size*1.15)
             y+=14
 
     def frame(self,t):
@@ -166,14 +166,14 @@ class Video:
                 px=(x*W+30*np.sin(t+z*9))%W; py=(y*H+t*(60+120*z))%H; r=3+5*z
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
         # плашка с названием
-        dr.rounded_rectangle((250,70,830,240),60,fill=(196,22,40),outline=(240,200,90),width=4)
+        dr.rounded_rectangle((250,70,830,240),60,fill=(20,135,70),outline=(240,200,90),width=4)
         dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
         dr.text((540,195),'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
         if shot.get('price'):
-            text=f'{shot["price"]} ₸'; f=font('Black',112); tw=int(f.getlength(text))+100
+            text=f'{shot["price"]} ₸{shot.get("unit","")}'; f=font('Black',112); tw=int(f.getlength(text))+100
             b=Image.new('RGBA',(tw,180),(0,0,0,0)); bd=ImageDraw.Draw(b)
             bd.rounded_rectangle((0,0,tw-1,179),90,fill=(255,212,10),outline='white',width=6)
-            bd.text((tw/2,90),text,font=f,fill=(30,10,20),anchor='mm')
+            bd.text((tw/2,90),text,font=f,fill=(12,40,24),anchor='mm')
             x=min(max(jt/.3,0),1); z=1+3.2*(x-1)**3+2.2*(x-1)**2
             if z>.05:
                 b=b.resize((int(tw*z),int(180*z)),Image.BICUBIC).rotate(-5,expand=True,resample=Image.BICUBIC)
@@ -181,7 +181,7 @@ class Video:
         if self.s.get('until') and k==len(self.durs)-1:   # срок цен — отдельной плашкой
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
-            dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
+            dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(12,86,48),anchor='mm')
         self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
@@ -225,7 +225,7 @@ class Video:
 
     def card(self,shots,title_kz,title_ru):
         CW,CH=1080,(1620 if len(shots)>2 else 1350)
-        c=Image.new('RGB',(CW,CH),(120,14,28)); dr=ImageDraw.Draw(c)
+        c=Image.new('RGB',(CW,CH),(12,86,48)); dr=ImageDraw.Draw(c)
         dr.rounded_rectangle((14,14,CW-14,CH-14),40,outline=(240,200,90),width=5)
         dr.text((540,70),'«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
         dr.text((540,150),title_kz,font=self.fit(dr,title_kz,'Black',68,1000),fill=(255,218,90),anchor='mm')
@@ -234,14 +234,14 @@ class Video:
         if self.s.get('until'):
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m'); bottom=CH-130
             dr.rounded_rectangle((270,CH-115,810,CH-35),40,fill='white',outline=(240,200,90),width=4)
-            dr.text((540,CH-75),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
+            dr.text((540,CH-75),f'{day} дейін · до {day}',font=font('Black',40),fill=(12,86,48),anchor='mm')
         n=len(shots); cols=1 if n<=2 else 2; rows=(n+cols-1)//cols; gap=20
         cw=(CW-80-gap*(cols-1))//cols; ch=(bottom-top-gap*(rows-1))//rows
         for i,sh in enumerate(shots):
             r,col=divmod(i,cols); x=40+col*(cw+gap); y=top+r*(ch+gap)
             if i==n-1 and n%cols: x=(CW-cw)//2
             tile=Image.new('RGB',(cw,ch),'white'); td=ImageDraw.Draw(tile)
-            names=[(sh.get('kz'),'Black',38,(40,10,20)),(sh.get('ru'),'SemiBold',26,(110,90,95))]
+            names=[(sh.get('kz'),'Black',38,(12,40,24)),(sh.get('ru'),'SemiBold',26,(85,105,92))]
             names=[v for v in names if v[0]]
             price=sh.get('price'); under=sum(v[2]+10 for v in names)+(100 if price else 0)+(16 if names or price else 0)
             a=ImageOps.contain(self.source(sh,0),(cw-20,ch-under-20),Image.LANCZOS)
@@ -250,9 +250,10 @@ class Video:
             for text,w,size,fill in names:
                 td.text((cw/2,ty),text,font=self.fit(td,text,w,size,cw-24),fill=fill,anchor='ma'); ty+=size+10
             if price:
-                f=self.fit(td,f'{price} ₸','Black',70,cw-80); bw=int(f.getlength(f'{price} ₸'))+60
+                label=f'{price} ₸{sh.get("unit","")}'
+                f=self.fit(td,label,'Black',70,cw-80); bw=int(f.getlength(label))+60
                 td.rounded_rectangle(((cw-bw)//2,ch-104,(cw+bw)//2,ch-10),46,fill=(255,212,10))
-                td.text((cw/2,ch-57),f'{price} ₸',font=f,fill=(30,10,20),anchor='mm')
+                td.text((cw/2,ch-57),label,font=f,fill=(12,40,24),anchor='mm')
             m=Image.new('L',(cw,ch),0); ImageDraw.Draw(m).rounded_rectangle((0,0,cw-1,ch-1),30,fill=255)
             c.paste(tile,(x,y),m)
         return c

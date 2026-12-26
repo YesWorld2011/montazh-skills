@@ -1,0 +1,19 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Көже 0,5 л",
+   "ru": "Коже 0,5 л",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/kozhe.jpg",
+     "kz": "Көже 0,5 л",
+     "ru": "Коже 0,5 л",
+     "price": "600",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}

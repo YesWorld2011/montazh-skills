@@ -1,0 +1,42 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Үй өнімдері",
+   "ru": "Домашние продукты",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/qatyq.jpg",
+     "kz": "Қатық",
+     "ru": "Катык",
+     "price": "1 020",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/kozhe.jpg",
+     "kz": "Көже 0,5 л",
+     "ru": "Коже 0,5 л",
+     "price": "600",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/irimshik.jpg",
+     "kz": "Үй ірімшігі",
+     "ru": "Творог домашний",
+     "price": "1 700",
+     "source": "ценник",
+     "unit": "/кг"
+    },
+    {
+     "file": "input/zhumahan-2/qyzyl-irimshik.jpg",
+     "kz": "Қызыл ірімшік",
+     "ru": "Красный иримшик",
+     "price": "3 250",
+     "source": "ценник",
+     "unit": "/кг"
+    }
+   ]
+  }
+ ]
+}

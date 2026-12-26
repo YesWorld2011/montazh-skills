@@ -1,0 +1,19 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Үлкен бауырсақ",
+   "ru": "Бауырсаки большие",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/bauyrsak-ulken.jpg",
+     "kz": "Үлкен бауырсақ",
+     "ru": "Бауырсаки большие",
+     "price": "60",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}

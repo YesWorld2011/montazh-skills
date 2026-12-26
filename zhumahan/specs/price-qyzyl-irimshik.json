@@ -1,0 +1,20 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Қызыл ірімшік",
+   "ru": "Красный иримшик",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/qyzyl-irimshik.jpg",
+     "kz": "Қызыл ірімшік",
+     "ru": "Красный иримшик",
+     "price": "3 250",
+     "source": "ценник",
+     "unit": "/кг"
+    }
+   ]
+  }
+ ]
+}

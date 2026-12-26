@@ -1,0 +1,40 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Жаңа пісірілген",
+   "ru": "Свежая выпечка",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/bulochki.jpg",
+     "kz": "Тоқаш",
+     "ru": "Булочки простые",
+     "price": "80",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/zhumahan-2/bauyrsak-ulken.jpg",
+     "kz": "Үлкен бауырсақ",
+     "ru": "Бауырсаки большие",
+     "price": "60",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/zhumahan-2/bulochki-kunzhut.jpg",
+     "kz": "Күнжүт себілген тоқаш",
+     "ru": "Булочки с кунжутом",
+     "price": "65",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/zhumahan-2/bauyrsak.jpg",
+     "kz": "Бауырсақ",
+     "ru": "Бауырсаки",
+     "price": "2 000",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
