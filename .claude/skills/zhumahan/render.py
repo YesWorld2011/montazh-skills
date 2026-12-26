@@ -82,6 +82,7 @@ class Video:
         sh=np.zeros((H,W,4),np.uint8); sh[...,:3]=(20,5,12)
         y=np.arange(H)
         sh[...,3]=(np.clip((y-1340)/380,0,1)*215+np.clip((330-y)/330,0,1)*150)[:,None].astype(np.uint8)
+        sh[...,3]=(sh[...,3]*s.get('shade',1)).astype(np.uint8)   # shade < 1 — светлее
         self.shade=Image.fromarray(sh)
         self.flakes=np.random.default_rng(2).random((60,3))
 
