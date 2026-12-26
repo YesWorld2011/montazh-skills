@@ -1,0 +1,124 @@
+{
+ "name": "konservy-balyk",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Балық консервілері",
+   "ru": "Рыбные консервы",
+   "shots": [
+    {
+     "file": "input/konservy/crop/shproty.jpg",
+     "kz": "Балтық шпроттары",
+     "ru": "Шпроты в масле",
+     "price": "530",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/kilka-bel.jpg",
+     "kz": "Килька томатта",
+     "ru": "Килька «Белорусская»",
+     "price": "530",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/kilka-rd.jpg",
+     "kz": "Килька томатта",
+     "ru": "Килька «Рыбная Деревня»",
+     "price": "550",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/sardina.jpg",
+     "kz": "Сардина, 240 г",
+     "ru": "Сардина с маслом",
+     "price": "640",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/venger.jpg",
+     "kz": "Венгрше килька",
+     "ru": "Килька по-венгерски",
+     "price": "960",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/gavai.jpg",
+     "kz": "Гавайша килька",
+     "ru": "Килька по-гавайски",
+     "price": "960",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/seld.jpg",
+     "kz": "Майшабақ томатта",
+     "ru": "Сельдь в томатном соусе",
+     "price": "1 050",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/saira.jpg",
+     "kz": "Табиғи сайра",
+     "ru": "Сайра натуральная",
+     "price": "730",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/gorbusha.jpg",
+     "kz": "Қызғылт албырт",
+     "ru": "Горбуша натуральная",
+     "price": "940",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/losos.jpg",
+     "kz": "Албырт, бахтах, семга",
+     "ru": "Лосось, форель, сёмга",
+     "price": "940",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/ragu.jpg",
+     "kz": "Лосось рагуы",
+     "ru": "Рагу из лососевых",
+     "price": "1 100",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/shproty-banka.jpg",
+     "kz": "Шпрот, шыны банка",
+     "ru": "Шпроты в стекле",
+     "price": "1 750",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/df-saira.jpg",
+     "kz": "Сайра «Доброфлот»",
+     "ru": "Сайра «Доброфлот»",
+     "price": "1 950",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/df-seld.jpg",
+     "kz": "Майшабақ «Доброфлот»",
+     "ru": "Сельдь «Доброфлот»",
+     "price": "1 110",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/df-salat.jpg",
+     "kz": "Теңіз орамжапырағы",
+     "ru": "Салат из морской капусты",
+     "price": "820",
+     "source": "ценник"
+    },
+    {
+     "file": "input/konservy/crop/kefal.jpg",
+     "kz": "Каспий кефалі",
+     "ru": "Кефаль «Кублей»",
+     "price": "1 100",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}
