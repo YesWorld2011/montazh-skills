@@ -1,0 +1,50 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Қайырлы таң!",
+   "ru": "Доброе утро!",
+   "voice": "[excited] Қайырлы таң!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tanghy-as-ui/c/140548.mp4",
+     "start": 1
+    },
+    {
+     "file": "work/zhumahan-tanghy-as-ui/c/140604.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "kz": "Ас үйде жұмыс қызып жатыр",
+   "ru": "На кухне кипит работа",
+   "voice": "[excited] «Жұмахан» супермаркетінің ас үйінде жұмыс қызып жатыр!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tanghy-as-ui/c/140258.mp4",
+     "start": 0
+    },
+    {
+     "file": "work/zhumahan-tanghy-as-ui/c/140248.mp4",
+     "start": 2.5
+    },
+    {
+     "file": "work/zhumahan-tanghy-as-ui/c/140630.mp4",
+     "start": 1
+    }
+   ]
+  },
+  {
+   "kz": "Келіңіздер!",
+   "ru": "Приходите!",
+   "voice": "[excited] Келіңіздер!",
+   "shots": [
+    {
+     "file": "work/zhumahan-tanghy-as-ui/c/155020.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
