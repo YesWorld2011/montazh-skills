@@ -167,8 +167,10 @@ class Video:
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
         # плашка с названием
         dr.rounded_rectangle((250,70,830,240),60,fill=(196,22,40),outline=(240,200,90),width=4)
-        dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
-        dr.text((540,195),'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
+        ru=self.s.get('lang')=='ru'   # русский ролик: крупно по-русски, мелко по-казахски
+        top,low=(('СУПЕРМАРКЕТ',38),('«ЖУМАХАН»',62)) if ru else (('«ЖҰМАХАН»',62),('СУПЕРМАРКЕТІ',38))
+        dr.text((540,110 if ru else 125),top[0],font=font('Black' if top[1]>50 else 'SemiBold',top[1]),fill=(255,230,170) if ru else 'white',anchor='mm')
+        dr.text((540,180 if ru else 195),low[0],font=font('Black' if low[1]>50 else 'SemiBold',low[1]),fill='white' if ru else (255,230,170),anchor='mm')
         if shot.get('price'):
             text=f'{shot["price"]} ₸'; f=font('Black',112); tw=int(f.getlength(text))+100
             b=Image.new('RGBA',(tw,180),(0,0,0,0)); bd=ImageDraw.Draw(b)
@@ -182,7 +184,7 @@ class Video:
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
             dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
-        self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
+        self.captions(dr,*((sc['ru'],sc['kz']) if ru else (sc['kz'],sc['ru'])),(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
     def audio(self,path):
