@@ -1,0 +1,19 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Тоқаш",
+   "ru": "Булочки простые",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/bulochki.jpg",
+     "kz": "Тоқаш",
+     "ru": "Булочки простые",
+     "price": "80",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
