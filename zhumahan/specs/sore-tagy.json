@@ -1,0 +1,81 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Тағы не бар?",
+   "ru": "Что ещё есть у нас?",
+   "voice": "«Жұмахан» супермаркетінде тағы не бар?",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-zefir.jpg",
+     "mode": "card",
+     "price": "1 050",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-smuzi.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Тәттілер",
+   "ru": "Зефир, конфеты, шоколад, батончик",
+   "voice": "Зефир, кәмпит, шоколад, батончик.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-r80.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-fitness.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Крекер мен хлебцы",
+   "ru": "Крекер, хлебцы и слайсы",
+   "voice": "Крекер, хлебцы және слайстар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-kreker.jpg",
+     "mode": "card",
+     "price": "700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-makfa-r.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-makfa-b.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-slaisy.jpg",
+     "mode": "card",
+     "price": "260",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-zdorovo.jpg",
+     "mode": "card",
+     "price": "520",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Келіңіздер!",
+   "ru": "Ждём вас!",
+   "voice": "Келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-zinc.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}

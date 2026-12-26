@@ -1,0 +1,79 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Сөреден тағы табасыз",
+   "ru": "Также у нас в продаже",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-zefir.jpg",
+     "mode": "card",
+     "kz": "Ванильді зефир",
+     "ru": "Зефир Neo Botanica",
+     "price": "1 050",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-kreker.jpg",
+     "mode": "card",
+     "kz": "Крекер",
+     "ru": "С томатом и базиликом",
+     "price": "700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-r80.jpg",
+     "mode": "card",
+     "kz": "Қара шоколад 80%",
+     "ru": "Rakhat, чёрный"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-fitness.jpg",
+     "mode": "card",
+     "kz": "Fitness батончигі",
+     "ru": "Шоколад-банан"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-smuzi.jpg",
+     "mode": "card",
+     "kz": "Смузи кәмпиті",
+     "ru": "Ананас-манго"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-makfa-r.jpg",
+     "mode": "card",
+     "kz": "Қара бидай хлебцы",
+     "ru": "Makfa, ржаные"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-makfa-b.jpg",
+     "mode": "card",
+     "kz": "Бородино хлебцы",
+     "ru": "Makfa, бородинские"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-slaisy.jpg",
+     "mode": "card",
+     "kz": "Бидай слайстары",
+     "ru": "Слайсы пшеничные",
+     "price": "260",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-zdorovo.jpg",
+     "mode": "card",
+     "kz": "«Здорово» хлебцылары",
+     "ru": "Гречневые",
+     "price": "520",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-zinc.jpg",
+     "mode": "card",
+     "kz": "Zinc, ББҚ",
+     "ru": "Zinc, БАД"
+    }
+   ]
+  }
+ ]
+}
