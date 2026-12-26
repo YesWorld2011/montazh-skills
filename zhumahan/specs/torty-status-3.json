@@ -1,0 +1,38 @@
+{
+ "name": "torty-status-3",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық торттар!",
+   "ru": "Новогодние торты в супермаркете «Жумахан»",
+   "voice": "[excited] Есть новогодние тарты́ы!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_100334.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100407.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100522.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100517.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100050.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100220.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ],
+ "voice_id": "gJEfHTTiifXEDmO687lC"
+}
