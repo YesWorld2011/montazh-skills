@@ -1,0 +1,83 @@
+{
+ "name": "konservy-et-video",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Дайын тағамдар",
+   "ru": "Готовые блюда в банке",
+   "voice": "«Жұмахан» супермаркетінде дайын ет консервілері бар! Тауық қосылған макарон 690 теңге.",
+   "shots": [
+    {
+     "file": "input/konservy/crop/makaron.jpg",
+     "kz": "Тауық қосылған макарон",
+     "ru": "Макароны с курицей",
+     "price": "690",
+     "source": "ценник",
+     "mode": "card"
+    },
+    {
+     "file": "input/konservy/crop/kartofel.jpg",
+     "kz": "Картоп пен тауық",
+     "ru": "Картофель с курицей",
+     "price": "790",
+     "source": "ценник",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Қазы, шұжық, киік еті",
+   "ru": "Казы, шужук, мясо сайги",
+   "voice": "Қазы мен шұжық, киік еті де бар.",
+   "shots": [
+    {
+     "file": "input/konservy/crop/kazy.jpg",
+     "kz": "Қазы «Кублей»",
+     "ru": "Казы «Кублей»",
+     "price": "1 790",
+     "source": "ценник",
+     "mode": "card"
+    },
+    {
+     "file": "input/konservy/crop/shuzhyk.jpg",
+     "kz": "Шұжық «Кублей»",
+     "ru": "Шужук «Кублей»",
+     "price": "1 790",
+     "source": "ценник",
+     "mode": "card"
+    },
+    {
+     "file": "input/konservy/crop/saiga.jpg",
+     "kz": "Киік еті",
+     "ru": "Мясо сайги тушёное",
+     "price": "1 000",
+     "source": "ценник",
+     "mode": "card"
+    },
+    {
+     "file": "input/konservy/crop/kublei.jpg",
+     "kz": "«Кублей» ет консервісі",
+     "ru": "Мясные консервы «Кублей»",
+     "price": "1 760",
+     "source": "ценник",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Келіп, таңдап алыңыз!",
+   "ru": "Приходите и выбирайте!",
+   "voice": "«Жұмахан» супермаркетіне келіп, таңдап алыңыздар!",
+   "shots": [
+    {
+     "file": "input/konservy/crop/kazy.jpg",
+     "kz": "Қазы «Кублей»",
+     "ru": "Казы «Кублей»",
+     "price": "1 790",
+     "source": "ценник",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
