@@ -1,0 +1,28 @@
+{
+ "name": "rogalik-pechenye",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Цехтан жаңа шыққан!",
+   "ru": "Свежие, только из цеха!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/rogalik-1226.jpg",
+     "mode": "card",
+     "kz": "Рогалик",
+     "ru": "Рогалики",
+     "price": "2 000",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/zhumahan-2/pechenye-1226.jpg",
+     "mode": "card",
+     "kz": "Үгілмелі печенье",
+     "ru": "Песочное печенье",
+     "price": "2 000",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}

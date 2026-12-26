@@ -235,7 +235,9 @@ class Video:
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m'); bottom=CH-130
             dr.rounded_rectangle((270,CH-115,810,CH-35),40,fill='white',outline=(240,200,90),width=4)
             dr.text((540,CH-75),f'{day} дейін · до {day}',font=font('Black',40),fill=(150,16,30),anchor='mm')
-        n=len(shots); cols=1 if n<=2 else 2; rows=(n+cols-1)//cols; gap=20
+        n=len(shots); cols=1 if n<=2 else 2
+        if n==2 and all(a.height>a.width for a in (self.source(sh,0) for sh in shots)): cols=2   # два вертикальных фото — рядом
+        rows=(n+cols-1)//cols; gap=20
         cw=(CW-80-gap*(cols-1))//cols; ch=(bottom-top-gap*(rows-1))//rows
         for i,sh in enumerate(shots):
             r,col=divmod(i,cols); x=40+col*(cw+gap); y=top+r*(ch+gap)
