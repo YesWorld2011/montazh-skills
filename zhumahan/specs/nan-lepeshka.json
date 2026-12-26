@@ -1,0 +1,36 @@
+{
+ "name": "nan-lepeshka",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Лаваш пен лепешка",
+   "ru": "Лаваш и лепёшки",
+   "shots": [
+    {
+     "file": "input/lavash/lepeshka.jpg",
+     "mode": "card",
+     "price": "320",
+     "source": "пользователь",
+     "kz": "Ұлттық лепешка",
+     "ru": "Лепёшка национальная"
+    },
+    {
+     "file": "input/lavash/lavash.jpg",
+     "mode": "card",
+     "price": "160",
+     "source": "пользователь",
+     "kz": "Лаваш, 2 дана",
+     "ru": "Лаваш, 2 шт"
+    },
+    {
+     "file": "input/lavash/tortilya.jpg",
+     "mode": "card",
+     "price": "650",
+     "source": "пользователь",
+     "kz": "Тортилья, 5 дана",
+     "ru": "Тортильи, 5 шт"
+    }
+   ]
+  }
+ ]
+}
