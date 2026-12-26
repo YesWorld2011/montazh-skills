@@ -1,0 +1,131 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық сыйлықтар",
+   "ru": "Новогодние подарки",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/yarko-k21.jpg",
+     "mode": "card",
+     "price": "1 450",
+     "source": "ценник",
+     "kz": "№21 сыйлық",
+     "ru": "Новогодний кулёк №21"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k33.jpg",
+     "mode": "card",
+     "price": "1 450",
+     "source": "ценник",
+     "kz": "№33 сыйлық",
+     "ru": "Новогодний кулёк №33"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k62a.jpg",
+     "mode": "card",
+     "price": "1 850",
+     "source": "ценник",
+     "kz": "№62 сыйлық",
+     "ru": "Новогодний кулёк №62"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k62b.jpg",
+     "mode": "card",
+     "price": "1 850",
+     "source": "ценник",
+     "kz": "№62 сыйлық",
+     "ru": "Новогодний кулёк №62"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k32a.jpg",
+     "mode": "card",
+     "price": "2 350",
+     "source": "ценник",
+     "kz": "№32 сыйлық",
+     "ru": "Новогодний кулёк №32"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k32b.jpg",
+     "mode": "card",
+     "price": "2 350",
+     "source": "ценник",
+     "kz": "№32 сыйлық",
+     "ru": "Новогодний кулёк №32"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k30.jpg",
+     "mode": "card",
+     "price": "2 600",
+     "source": "ценник",
+     "kz": "№30 сыйлық",
+     "ru": "Новогодний кулёк №30"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k53.jpg",
+     "mode": "card",
+     "price": "2 600",
+     "source": "ценник",
+     "kz": "№53 сыйлық",
+     "ru": "Новогодний кулёк №53"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k60.jpg",
+     "mode": "card",
+     "price": "2 850",
+     "source": "ценник",
+     "kz": "№60 сыйлық",
+     "ru": "Новогодний кулёк №60"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k57.jpg",
+     "mode": "card",
+     "price": "3 000",
+     "source": "ценник",
+     "kz": "№57 сыйлық",
+     "ru": "Новогодний кулёк №57"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k9.jpg",
+     "mode": "card",
+     "price": "3 500",
+     "source": "ценник",
+     "kz": "№9 сыйлық",
+     "ru": "Новогодний кулёк №9"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k8.jpg",
+     "mode": "card",
+     "price": "4 100",
+     "source": "ценник",
+     "kz": "№8 сыйлық",
+     "ru": "Новогодний кулёк №8"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-kinder45.jpg",
+     "mode": "card",
+     "price": "4 500",
+     "source": "ценник",
+     "kz": "Киндер сыйлығы",
+     "ru": "Киндер кулёк"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k64.jpg",
+     "mode": "card",
+     "price": "4 950",
+     "source": "ценник",
+     "kz": "№64 сыйлық",
+     "ru": "Новогодний кулёк №64"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-kinder52.jpg",
+     "mode": "card",
+     "price": "5 200",
+     "source": "ценник",
+     "kz": "Киндер сыйлығы",
+     "ru": "Киндер кулёк"
+    }
+   ]
+  }
+ ]
+}

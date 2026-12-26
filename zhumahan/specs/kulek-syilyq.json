@@ -1,0 +1,123 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық сыйлықтар!",
+   "ru": "Новогодние подарки",
+   "voice": "«Жұмахан» супермаркетінде жаңа жылдық сыйлықтар дайын!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/yarko-k21.jpg",
+     "mode": "card",
+     "price": "1 450",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k33.jpg",
+     "mode": "card",
+     "price": "1 450",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k62a.jpg",
+     "mode": "card",
+     "price": "1 850",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k62b.jpg",
+     "mode": "card",
+     "price": "1 850",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "1 450 теңгеден",
+   "ru": "От 1 450 тенге",
+   "voice": "Бағасы 1 450 теңгеден басталады.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/yarko-k32a.jpg",
+     "mode": "card",
+     "price": "2 350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k32b.jpg",
+     "mode": "card",
+     "price": "2 350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k30.jpg",
+     "mode": "card",
+     "price": "2 600",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k53.jpg",
+     "mode": "card",
+     "price": "2 600",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Таңдау мол",
+   "ru": "Большой выбор",
+   "voice": "Таңдау өте мол.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/yarko-k60.jpg",
+     "mode": "card",
+     "price": "2 850",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k57.jpg",
+     "mode": "card",
+     "price": "3 000",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k9.jpg",
+     "mode": "card",
+     "price": "3 500",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k8.jpg",
+     "mode": "card",
+     "price": "4 100",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Келіңіздер!",
+   "ru": "Киндер и другие наборы. Ждём вас!",
+   "voice": "Киндер сыйлықтары да бар. Келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/yarko-kinder45.jpg",
+     "mode": "card",
+     "price": "4 500",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-k64.jpg",
+     "mode": "card",
+     "price": "4 950",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/yarko-kinder52.jpg",
+     "mode": "card",
+     "price": "5 200",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}
