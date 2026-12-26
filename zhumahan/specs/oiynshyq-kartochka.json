@@ -1,0 +1,72 @@
+{
+ "name": "oiynshyq-kartochka",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа ойыншықтар келді!",
+   "ru": "Новое поступление игрушек!",
+   "shots": [
+    {
+     "file": "input/zhumahan-toys/20261226_181630.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181641.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181702.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181818.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181655.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181759.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182232.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_183448.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/181730-clean.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/181747-clean.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182624.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182415.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_181713.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182315.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-toys/20261226_182346.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
