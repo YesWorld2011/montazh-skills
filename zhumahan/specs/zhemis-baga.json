@@ -1,0 +1,170 @@
+{
+ "scenes": [
+  {
+   "kz": "Жемістер бағасы",
+   "ru": "Цены на фрукты · 26 декабря",
+   "shots": [
+    {
+     "file": "input/zhumahan-ng/20261226_084756.jpg",
+     "price": "1 630",
+     "source": "ценник",
+     "kz": "Мандарин «Свит»",
+     "ru": "Мандарины «Свит»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_084812.jpg",
+     "price": "1 380",
+     "source": "ценник",
+     "kz": "Марокко мандарині",
+     "ru": "Мандарины Марокко",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085119.jpg",
+     "price": "950",
+     "source": "ценник",
+     "kz": "Мандарин «Парафин»",
+     "ru": "Мандарины «Парафин»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_084857.jpg",
+     "price": "900",
+     "source": "ценник",
+     "kz": "Мандарин «Медовка»",
+     "ru": "Мандарины «Медовка»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085009.jpg",
+     "price": "750",
+     "source": "ценник",
+     "kz": "Алтын алма",
+     "ru": "Яблоки «Золотой»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085605.jpg",
+     "price": "980",
+     "source": "ценник",
+     "kz": "Ақ алма",
+     "ru": "Белый налив",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085108.jpg",
+     "price": "1 750",
+     "source": "ценник",
+     "kz": "«Конференция» алмұрты",
+     "ru": "Груши «Конференция»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085616.jpg",
+     "price": "780",
+     "source": "ценник",
+     "kz": "«Дюшес» алмұрты",
+     "ru": "Груши «Дюшес»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085218.jpg",
+     "price": "1 450",
+     "source": "ценник",
+     "kz": "«Хусейни» жүзімі",
+     "ru": "Виноград «Хусейни»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085232.jpg",
+     "price": "1 450",
+     "source": "ценник",
+     "kz": "Қара жүзім",
+     "ru": "Виноград чёрный",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085243.jpg",
+     "price": "980",
+     "source": "ценник",
+     "kz": "«Тайфи» жүзімі",
+     "ru": "Виноград «Тайфи»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085302.jpg",
+     "price": "1 250",
+     "source": "ценник",
+     "kz": "Киш-миш",
+     "ru": "Киш-миш",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085334.jpg",
+     "price": "1 100",
+     "source": "ценник",
+     "kz": "Қызыл жүзім",
+     "ru": "Виноград красный",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085446.jpg",
+     "price": "2 200",
+     "source": "ценник",
+     "kz": "«Мускат» жүзімі",
+     "ru": "Виноград «Мускат»",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085418.jpg",
+     "price": "880",
+     "source": "ценник",
+     "kz": "Ақ жүзім",
+     "ru": "Виноград светлый",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085722.jpg",
+     "price": "1 250",
+     "source": "ценник",
+     "kz": "Қызыл апельсин",
+     "ru": "Апельсин красный",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085859.jpg",
+     "price": "990",
+     "source": "ценник",
+     "kz": "Ананас",
+     "ru": "Ананас",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_090100.jpg",
+     "price": "950",
+     "source": "ценник",
+     "kz": "Банан",
+     "ru": "Бананы",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_084908.jpg",
+     "price": "1 750",
+     "source": "ценник",
+     "kz": "Киви",
+     "ru": "Киви",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-ng/grusha-crop.jpg",
+     "price": "750",
+     "source": "ценник",
+     "kz": "Алмұрт",
+     "ru": "Груши",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық дастархан!",
+   "ru": "Новогодний стол!",
+   "voice": "«Жұмахан» супермаркетінде жаңа жылдық дастарханға жемістер келді!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ng/20261226_084933.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Мандарин",
+   "ru": "Мандарины",
+   "voice": "Мандариннің бірнеше түрі бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ng/20261226_084756.jpg",
+     "price": "1 630",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_084812.jpg",
+     "price": "1 380",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085555.jpg",
+     "price": "950",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_084857.jpg",
+     "price": "900",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Алма мен алмұрт",
+   "ru": "Яблоки и груши",
+   "voice": "Шырынды алма мен алмұрт.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ng/20261226_085009.jpg",
+     "price": "750",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085108.jpg",
+     "price": "1 750",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085616.jpg",
+     "price": "780",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Жүзім",
+   "ru": "Виноград",
+   "voice": "Тәтті жүзім де бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ng/20261226_085243.jpg",
+     "price": "980",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085302.jpg",
+     "price": "1 250",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085446.jpg",
+     "price": "2 200",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Апельсин, ананас, банан",
+   "ru": "Апельсины, ананасы, бананы",
+   "voice": "Апельсин, ананас және банан.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ng/20261226_085722.jpg",
+     "price": "1 250",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_085859.jpg",
+     "price": "990",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ng/20261226_090100.jpg",
+     "price": "950",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Келіңіздер!",
+   "ru": "Ждём вас в супермаркете «Жумахан»",
+   "voice": "Көкөністер мен жидектер де бар. Келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_083730.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_083528.jpg"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_083422.jpg"
+    }
+   ]
+  }
+ ]
+}
