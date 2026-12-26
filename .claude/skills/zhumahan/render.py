@@ -111,7 +111,9 @@ class Video:
             fr=self.cache[d]
             return Image.open(fr[min(int(lt*FPS),len(fr)-1)]).convert('RGB')
         if path not in self.cache:
-            a=ImageOps.exif_transpose(Image.open(path)).convert('RGB'); a.thumbnail((1700,1700))
+            a=ImageOps.exif_transpose(Image.open(path))
+            if a.mode=='RGBA': a=Image.alpha_composite(Image.new('RGBA',a.size,'white'),a)   # вырезки: фон белый
+            a=a.convert('RGB'); a.thumbnail((1700,1700))
             self.cache[path]=ImageEnhance.Brightness(ImageEnhance.Color(a).enhance(1.1)).enhance(1.05)
         return self.cache[path]
 

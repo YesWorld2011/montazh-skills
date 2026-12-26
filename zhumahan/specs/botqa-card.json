@@ -1,0 +1,39 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Nestlé балалар ботқалары · 200 г",
+   "ru": "Детские каши Nestlé · 200 г",
+   "shots": [
+    {
+     "file": "zhumahan/assets/botqa/buck.png",
+     "kz": "Қарақұмық",
+     "ru": "Гречневая",
+     "price": "1 480",
+     "source": "ценник"
+    },
+    {
+     "file": "zhumahan/assets/botqa/oat.png",
+     "kz": "Сұлы",
+     "ru": "Овсяная",
+     "price": "1 480",
+     "source": "ценник"
+    },
+    {
+     "file": "zhumahan/assets/botqa/pear.png",
+     "kz": "Алмұрт пен банан",
+     "ru": "Груша и банан",
+     "price": "1 480",
+     "source": "ценник"
+    },
+    {
+     "file": "zhumahan/assets/botqa/honey.png",
+     "kz": "Бал мен өрік",
+     "ru": "Мёд и абрикос",
+     "price": "1 480",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}
