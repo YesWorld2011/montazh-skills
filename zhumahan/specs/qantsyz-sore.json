@@ -1,0 +1,84 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Қант қосылмаған өнімдер!",
+   "ru": "Продукты без добавления сахара",
+   "voice": "«Жұмахан» супермаркетінде қант қосылмаған өнімдер сөресі бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-p72.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-taralli.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "«Победа» шоколады",
+   "ru": "Шоколад «Победа»: горький и молочный",
+   "voice": "Қара да, сүтті де шоколад бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-p100.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-pmilk.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Сахарозасыз",
+   "ru": "«На здоровье!»: шоколад и вафли без сахарозы",
+   "voice": "Рахаттың шоколады мен вафлиі сахарозасыз.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-shok-orehi.jpg",
+     "mode": "card",
+     "price": "780",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-vafli.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Хлебцы, 2 дәм",
+   "ru": "Хлебцы Neo Botanica, 2 вкуса",
+   "voice": "Ірімшік дәмі бар хлебцылар да бар.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-hleb-syr.jpg",
+     "mode": "card",
+     "price": "380",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-hleb-tomat.jpg",
+     "mode": "card",
+     "price": "380",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Келіңіздер!",
+   "ru": "Подсластитель «Сладис». Ждём вас!",
+   "voice": "Шайға тәттілендіргіш те бар. Келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-sladis.jpg",
+     "mode": "card",
+     "price": "2 200",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Қант қосылмаған өнімдер",
+   "ru": "Полка продуктов без добавления сахара",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/sahar-hleb-syr.jpg",
+     "mode": "card",
+     "kz": "Хлебцы, 2 дәм",
+     "ru": "Хлебцы Neo Botanica, 2 вкуса",
+     "price": "380",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-shok-orehi.jpg",
+     "mode": "card",
+     "kz": "Шоколад, сахарозасыз",
+     "ru": "«На здоровье!», без сахарозы",
+     "price": "780",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-sladis.jpg",
+     "mode": "card",
+     "kz": "Тәттілендіргіш",
+     "ru": "Подсластитель «Сладис»",
+     "price": "2 200",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-vafli.jpg",
+     "mode": "card",
+     "kz": "Вафли, сахарозасыз",
+     "ru": "«На здоровье!», без сахарозы"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-p72.jpg",
+     "mode": "card",
+     "kz": "Қара шоколад 72%",
+     "ru": "«Победа», горький"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-p100.jpg",
+     "mode": "card",
+     "kz": "Қара шоколад",
+     "ru": "«Победа» Charged, горький"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-pmilk.jpg",
+     "mode": "card",
+     "kz": "Сүтті шоколад",
+     "ru": "«Победа», молочный"
+    },
+    {
+     "file": "input/zhumahan-2/sahar-taralli.jpg",
+     "mode": "card",
+     "kz": "Тараллини",
+     "ru": "Nina Farina, классические"
+    }
+   ]
+  }
+ ]
+}
