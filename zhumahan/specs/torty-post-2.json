@@ -1,0 +1,52 @@
+{
+ "name": "torty-post-2",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық торттар!",
+   "ru": "Новогодние торты!",
+   "voice": "[excited] Есть новогодние та́рты!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_100334.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100407.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100342.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Балаларға ұнайтын торттар",
+   "ru": "Торты, которые понравятся детям",
+   "voice": "Есть и красивые детские, с барашком и снеговиком.",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_100522.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100517.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Тортты бізден алыңыз!",
+   "ru": "Ждём вас в супермаркете «Жумахан»!",
+   "voice": "Выбирайте торт к праздничному столу. Ждём вас!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_100157.jpg",
+     "mode": "full"
+    }
+   ]
+  }
+ ],
+ "voice_id": "gJEfHTTiifXEDmO687lC"
+}

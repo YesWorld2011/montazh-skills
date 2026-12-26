@@ -87,10 +87,11 @@ class Video:
 
     def tts(self,text):
         if not text: return None
-        key=hashlib.md5((VOICE+text).encode()).hexdigest()[:12]
+        vid=self.s.get('voice_id',VOICE)
+        key=hashlib.md5((vid+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
         if not os.path.exists(f):
-            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
+            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128',
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
