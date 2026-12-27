@@ -71,13 +71,13 @@ class Video:
         self.theme=s.get('music','calm')
         self.beat=60/BPM[self.theme]
         self.cache={}
-        self.voices=[self.tts(sc.get('voice')) if with_voice else None for sc in s['scenes']]
+        self.voices=[self.tts(sc.get('voice'),s.get('speed',1)) if with_voice else None for sc in s['scenes']]
         durs=[]
         for sc,v in zip(s['scenes'],self.voices):
-            per={'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]
-            need=max(len(sc['shots'])*per,2.5, len(v)/SR+.45 if v is not None else 0)
+            per={'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]/s.get('speed',1)
+            need=max(len(sc['shots'])*per,2.5/s.get('speed',1), len(v)/SR+(.45 if s.get('speed',1)==1 else .25) if v is not None else 0)
             durs.append(float(np.ceil(need/(self.beat/2))*(self.beat/2)))
-        durs[-1]+=1.0
+        durs[-1]+=1.0 if s.get('speed',1)==1 else .5
         self.durs=durs; self.starts=np.cumsum([0]+durs); self.dur=float(self.starts[-1])
         sh=np.zeros((H,W,4),np.uint8); sh[...,:3]=(4,22,12)
         y=np.arange(H)
@@ -85,7 +85,7 @@ class Video:
         self.shade=Image.fromarray(sh)
         self.flakes=np.random.default_rng(2).random((60,3))
 
-    def tts(self,text):
+    def tts(self,text,speed=1):
         if not text: return None
         key=hashlib.md5((VOICE+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
@@ -94,7 +94,7 @@ class Video:
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
-        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'atempo={speed}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
         return np.frombuffer(raw,np.int16).astype(float)/32768
 
     def source(self,shot,lt):
