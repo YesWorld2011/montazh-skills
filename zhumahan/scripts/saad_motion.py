@@ -21,7 +21,7 @@ S=dict(music='bright',scenes=[
  sc('powder','Кір жуатын ұнтақ','Стиральный порошок','Кір жуатын ұнтақ — 7500 теңге.'),
  sc('wipes','Ас үйге арналған ылғалды майлықтар','Влажные салфетки для кухни','Ас үйге арналған ылғалды майлықтар, 80 дана — 2100 теңге.'),
  sc('pads','Aime төсемдері','Прокладки Aime · 6 слоёв','Эйм төсемдері: күнделікті — 2400 теңге, күндізгі мен түнгі — 1200 теңгеден.',3),
- sc('outro','«Жұмахан» супермаркетіне келіңіздер!','Ждём вас в супермаркете «Жумахан»!','[excited] «Жұмахан» супермаркетіне келіңіздер!'),
+ sc('outro','Біздің супермаркетке келіңіздер!','Ждём вас в нашем супермаркете!','[excited] Біздің супермаркетке келіңіздер!'),
 ])
 
 def ease(x): x=min(max(x,0),1); return 1+2.7*(x-1)**3+1.7*(x-1)**2
@@ -134,7 +134,7 @@ if sheet:
 print('длина',v.dur)
 if v.dur>30: sys.exit('длиннее 30 с')
 v.audio(f'{WORK}/mix.wav')
-out=os.path.join(ROOT,'output/zhumahan/saad-motion-2.mp4')
+out=os.path.join(ROOT,'output/zhumahan/saad-motion-3.mp4')
 rate=int(min(4000,14*8*1024/v.dur-160))
 R.encode(v,out,['-i',f'{WORK}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','22','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(out,os.path.getsize(out)/1e6,'МБ')
