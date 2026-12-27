@@ -1,0 +1,29 @@
+{
+ "name": "mix-pirog",
+ "scenes": [
+  {
+   "kz": "Жанияның микс пирогы",
+   "ru": "Микс-пирог от Жании — сама пекла",
+   "shots": [
+    {
+     "file": "input/zhumahan-pirog/p3.jpg",
+     "price": "3 800",
+     "source": "пользователь",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-pirog/p2.jpg",
+     "price": "3 800",
+     "source": "пользователь",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-pirog/p1.jpg",
+     "price": "3 800",
+     "source": "пользователь",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
