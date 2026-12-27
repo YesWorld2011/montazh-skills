@@ -116,4 +116,4 @@ def main():
     o=os.path.join(R.ROOT,'output/zhumahan/glitter-marker.mp4')
     R.encode(v,o,['-i',f'{work}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate','3500k','-bufsize','7000k','-c:a','aac','-b:a','128k'])
     print(o,f'{v.dur:.1f} с, {os.path.getsize(o)/1e6:.1f} МБ')
-main()
+if __name__=="__main__": main()
