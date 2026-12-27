@@ -1,0 +1,32 @@
+{
+ "music": "newyear",
+ "brand": false,
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық шыршалар",
+   "ru": "Новогодние ёлки в продаже",
+   "shots": [
+    {
+     "file": "input/elki/a1c78978-image.jpg",
+     "kz": "Жасыл шырша",
+     "ru": "Зелёная ёлка"
+    },
+    {
+     "file": "input/elki/2ec244af-image.jpg",
+     "kz": "Ақ шырша",
+     "ru": "Белая ёлка"
+    },
+    {
+     "file": "input/elki/svet.jpg",
+     "kz": "Жарығы бар шырша",
+     "ru": "Светящаяся ёлка"
+    },
+    {
+     "file": "input/elki/cennik.jpg",
+     "kz": "Бағалары",
+     "ru": "Цены"
+    }
+   ]
+  }
+ ]
+}

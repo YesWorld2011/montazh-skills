@@ -228,10 +228,11 @@ class Video:
         CW,CH=1080,(1620 if len(shots)>2 else 1350)
         c=Image.new('RGB',(CW,CH),(10,82,44)); dr=ImageDraw.Draw(c)
         dr.rounded_rectangle((14,14,CW-14,CH-14),40,outline=(240,200,90),width=5)
-        dr.text((540,70),'«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
-        dr.text((540,150),title_kz,font=self.fit(dr,title_kz,'Black',68,1000),fill=(255,218,90),anchor='mm')
-        dr.text((540,215),title_ru,font=self.fit(dr,title_ru,'SemiBold',38,1000),fill='white',anchor='mm')
-        top,bottom=260,CH-40
+        lift=0 if self.s.get('brand',True) else 70
+        if not lift: dr.text((540,70),'«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
+        dr.text((540,150-lift),title_kz,font=self.fit(dr,title_kz,'Black',68,1000),fill=(255,218,90),anchor='mm')
+        dr.text((540,215-lift),title_ru,font=self.fit(dr,title_ru,'SemiBold',38,1000),fill='white',anchor='mm')
+        top,bottom=260-lift,CH-40
         if self.s.get('until'):
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m'); bottom=CH-130
             dr.rounded_rectangle((270,CH-115,810,CH-35),40,fill='white',outline=(240,200,90),width=4)
