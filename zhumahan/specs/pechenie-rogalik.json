@@ -1,0 +1,8 @@
+{
+  "music": "calm",
+  "promo": false,
+  "scenes": [
+    {"kz": "Пештен жаңа шықты!", "ru": "Только из печи!",
+     "shots": [{"file": "input/zhumahan-pechenie/pechenie.jpg", "mode": "card", "kz": "Печенье мен рогалик", "ru": "Печенье и рогалики"}]}
+  ]
+}
