@@ -1,0 +1,34 @@
+{
+ "music": "newyear",
+ "brand": false,
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық шыршалар",
+   "ru": "Новогодние ёлки в продаже",
+   "shots": [
+    {
+     "file": "input/elki/a1c78978-image.jpg",
+     "kz": "Жасыл шырша",
+     "ru": "Зелёная ёлка"
+    },
+    {
+     "file": "input/elki/4b942715-image.jpg",
+     "kz": "Жасыл шырша",
+     "ru": "Зелёная ёлка"
+    },
+    {
+     "file": "input/elki/svet.jpg",
+     "kz": "Гирляндасы бар, 1,2 м",
+     "ru": "Белая с гирляндой, 1,2 м",
+     "price": "15 000",
+     "source": "ценник"
+    },
+    {
+     "file": "input/elki/cennik.jpg",
+     "kz": "Бағалары",
+     "ru": "Цены"
+    }
+   ]
+  }
+ ]
+}
