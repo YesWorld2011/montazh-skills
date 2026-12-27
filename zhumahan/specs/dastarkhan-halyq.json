@@ -1,0 +1,92 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық дастарханыңыз дайын ба?",
+   "ru": "А ваш новогодний стол готов?",
+   "voice": "[excited] Жаңа жылдық дастарханыңыз дайын ба?",
+   "shots": [
+    {
+     "file": "input/zhumahan-dastarkhan/b-18411.mp4",
+     "start": 0.3
+    },
+    {
+     "file": "input/zhumahan-dastarkhan/b-18412.mp4",
+     "start": 0.8
+    }
+   ]
+  },
+  {
+   "kz": "Халық мерекеге дайындалып жатыр!",
+   "ru": "Люди закупаются к празднику!",
+   "voice": "«Жұмахан» супермаркетінің көкөніс бөлімінде халық мерекеге дайындалып жатыр!",
+   "shots": [
+    {
+     "file": "input/zhumahan-dastarkhan/b-18414.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-dastarkhan/b-18410.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-dastarkhan/b-18416.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "kz": "Мандарин, хурма, кумкват",
+   "ru": "Мандарины, хурма, кумкват",
+   "voice": "Мандарин, хурма, кумкват,",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101649.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101850.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101820.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Авокадо, алма, көкжидек",
+   "ru": "Авокадо, яблоки, голубика",
+   "voice": "авокадо, алма, көкжидек, бәрі бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101832.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101914.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101925.mp4",
+     "start": 0.0
+    }
+   ]
+  },
+  {
+   "kz": "Кешікпей келіңіздер!",
+   "ru": "Приходите, не откладывайте!",
+   "voice": "[excited] Кешікпей келіңіздер! Жаңа жылдарыңызбен!",
+   "shots": [
+    {
+     "file": "input/zhumahan-dastarkhan/b-18411.mp4",
+     "start": 2.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101649.mp4",
+     "start": 0.2
+    }
+   ]
+  }
+ ]
+}
