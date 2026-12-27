@@ -1,0 +1,59 @@
+{
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Майонез бен тұздықтар",
+   "ru": "Майонезы и соусы",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/mz-prov700.jpg",
+     "mode": "card",
+     "kz": "Провансаль 700 г",
+     "ru": "«3 желания» 67%",
+     "price": "1430",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/mz-prov190.jpg",
+     "mode": "card",
+     "kz": "Провансаль 190 г",
+     "ru": "«3 желания» 67%",
+     "price": "480",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/mz-limon.jpg",
+     "mode": "card",
+     "kz": "Лимон шырынымен 400 г",
+     "ru": "Махеевъ с лимонным соком",
+     "price": "850",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/mz-bodene.jpg",
+     "mode": "card",
+     "kz": "Бөдене жұмыртқасымен",
+     "ru": "Махеевъ с перепелиным яйцом",
+     "price": "850",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/mz-bbq.jpg",
+     "mode": "card",
+     "kz": "Барбекю тұздығы 250 г",
+     "ru": "соус барбекю «3 желания»",
+     "price": "620",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/mz-gorchitsa.jpg",
+     "mode": "card",
+     "kz": "Қыша",
+     "ru": "горчица «3 желания»",
+     "price": "250",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}
