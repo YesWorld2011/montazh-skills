@@ -11,13 +11,7 @@ WORK=os.path.join(ROOT,'work/zhumahan-saad')
 
 def cut(n):
     a=Image.open(f'{WORK}/cut/{n}.png').convert('RGBA')
-    if n=='day':   # место, где упаковку закрывал палец
-        k=a.width/580; p=np.array(a); box=p[int(28*k):int(160*k),int(4*k):int(92*k)]
-        ref=p[int(200*k):int(215*k),int(30*k):int(60*k),:3].reshape(-1,3)
-        hole=box[...,3]<200; box[hole,:3]=np.median(ref,0); box[hole,3]=255; a=Image.fromarray(p)
-    if n=='powder':   # чёрный рукав над пакетом
-        p=np.array(a); top=p[:int(a.height*.22)]; top[top[...,:3].max(-1)<85,3]=0; a=Image.fromarray(p); a=a.crop(a.getbbox())
-    return ImageEnhance.Brightness(a).enhance(1.05)
+    return ImageEnhance.Brightness(a).enhance(1.02)
 IMG={n:cut(n) for n in 'spray powder daily day night wipes'.split()}
 
 def sc(kind,kz,ru,voice,n=2): return dict(kind=kind,kz=kz,ru=ru,voice=voice,shots=[{}]*n)
@@ -110,7 +104,7 @@ class Motion(R.Video):
         else:
             box,items,price,pos={'spray':((520,1000),['Фосфорсыз · без фосфора','Қатты сіңген кірге'],'3200',(805,1300)),
                 'powder':((900,960),['Сезімтал теріге арналған','Үнемді · экономичный'],'7500',(800,1360)),
-                'wipes':((900,960),['80 дана · 80 штук','Ас үйге · для кухни'],'2100',(800,1360))}[kind]
+                'wipes':((900,960),['80 дана · 80 штук','Ас үйге · для кухни'],'2100',(780,1250))}[kind]
             rr=430+14*np.sin(t*3); dr.ellipse((540-rr,900-rr,540+rr,900+rr),outline=GOLD,width=5)
             put(c,kind,540,945,*box,lt,t,0,dy=1100)
             chips(c,items,lt)
@@ -140,7 +134,7 @@ if sheet:
 print('длина',v.dur)
 if v.dur>30: sys.exit('длиннее 30 с')
 v.audio(f'{WORK}/mix.wav')
-out=os.path.join(ROOT,'output/zhumahan/saad-motion.mp4')
+out=os.path.join(ROOT,'output/zhumahan/saad-motion-2.mp4')
 rate=int(min(4000,14*8*1024/v.dur-160))
 R.encode(v,out,['-i',f'{WORK}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','22','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(out,os.path.getsize(out)/1e6,'МБ')
