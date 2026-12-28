@@ -1,0 +1,37 @@
+{
+ "name": "arai-tauyq-1228",
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Арай: тауық өнімдері",
+   "ru": "Курица «Арай»",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/1228-tos-eti.jpg",
+     "mode": "card",
+     "kz": "Тауық төс еті · 1 кг",
+     "ru": "Куриная грудка · 1 кг",
+     "price": "3 950",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/1228-san-eti.jpg",
+     "mode": "card",
+     "kz": "Тауық сан еті · 1 кг",
+     "ru": "Куриный окорочок · 1 кг",
+     "price": "3 850",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/1228-orama.jpg",
+     "mode": "card",
+     "kz": "Тауық етінен орама · 1 кг",
+     "ru": "Руляда куриная · 1 кг",
+     "price": "4 680",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}

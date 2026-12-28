@@ -1,0 +1,37 @@
+{
+ "name": "arai-delikates-1228",
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Арай: қазы, шұжық, карпаччо",
+   "ru": "Мясные деликатесы «Арай»",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/1228-qazy.jpg",
+     "mode": "card",
+     "kz": "Қазы · 1 кг",
+     "ru": "Казы · 1 кг",
+     "price": "10 350",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/1228-shuzhyq.jpg",
+     "mode": "card",
+     "kz": "Шұжық · 1 кг",
+     "ru": "Шужык · 1 кг",
+     "price": "6 100",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/1228-karpachcho.jpg",
+     "mode": "card",
+     "kz": "Құйрық майынан карпаччо · 1 кг",
+     "ru": "Карпаччо из курдюка · 1 кг",
+     "price": "7 300",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}
