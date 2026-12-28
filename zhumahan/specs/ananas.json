@@ -1,3 +1,3 @@
-{"cols":2,"scenes":[{"kz":"Сақиналы ананас","ru":"Ананасы кольцами в сиропе","shots":[
+{"cols":2,"color":"green","scenes":[{"kz":"Сақиналы ананас","ru":"Ананасы кольцами в сиропе","shots":[
  {"file":"input/zhumahan-ananas/agrosso.jpg","kz":"Agrosso","ru":"в лёгком сиропе","price":"950","source":"пользователь"},
  {"file":"input/zhumahan-ananas/sambo.jpg","kz":"Sambo","ru":"в сиропе","price":"960","source":"пользователь"}]}]}
