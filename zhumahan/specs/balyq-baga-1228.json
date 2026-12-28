@@ -1,0 +1,37 @@
+{
+ "name": "balyq-baga-1228",
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Тұздалған және ысталған балық",
+   "ru": "Солёная и копчёная рыба",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/1228-skumbriya.jpg",
+     "mode": "card",
+     "kz": "Ысталған скумбрия · 1 кг",
+     "ru": "Скумбрия копчёная · 1 кг",
+     "price": "7 120",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/1228-seld-kopchenaya.jpg",
+     "mode": "card",
+     "kz": "Ысталған майшабақ · 1 кг",
+     "ru": "Сельдь копчёная · 1 кг",
+     "price": "2 750",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-2/1228-seld-solenaya.jpg",
+     "mode": "card",
+     "kz": "Тұздалған майшабақ",
+     "ru": "Сельдь солёная",
+     "price": "2 180",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
