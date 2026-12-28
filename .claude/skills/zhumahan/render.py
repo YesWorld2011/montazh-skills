@@ -78,6 +78,8 @@ class Video:
             need=max(len(sc['shots'])*per,2.5,sc.get('sec',0), len(v)/SR+.45 if v is not None else 0)
             durs.append(float(np.ceil(need/(self.beat/2))*(self.beat/2)))
         durs[-1]+=1.0
+        for i,(sc,v) in enumerate(zip(s['scenes'],self.voices)):   # "dur": точная длина сцены в секундах
+            if sc.get('dur'): durs[i]=max(float(sc['dur']), len(v)/SR+.2 if v is not None else 0)
         self.durs=durs; self.starts=np.cumsum([0]+durs); self.dur=float(self.starts[-1])
         sh=np.zeros((H,W,4),np.uint8); sh[...,:3]=(4,22,12)
         y=np.arange(H)

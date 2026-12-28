@@ -1,0 +1,17 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Жаңа тәттілер!",
+   "ru": "Новые сладости!",
+   "voice": "[excited] Жаңа тәттілер келді!",
+   "dur": 3,
+   "shots": [
+    {
+     "file": "input/novinki/v2.mp4",
+     "start": 0.5
+    }
+   ]
+  }
+ ]
+}
