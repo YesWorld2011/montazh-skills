@@ -1,0 +1,50 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Йогурт пен сүзбе көп!",
+   "ru": "Много йогуртов и творога!",
+   "voice": "[excited] Йогурт пен сүзбе көп!",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "kz": "Арай жылдам тізіп жатыр!",
+   "ru": "Арай шустро раскладывает!",
+   "voice": "Арай жылдам тізіп жатыр!",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/b-19282.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 3.8
+    }
+   ]
+  },
+  {
+   "kz": "Таңдап алыңыздар!",
+   "ru": "Выбирайте на свой вкус!",
+   "voice": "Таңдап алыңыздар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/c7e492c7-image.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-sut/bc575a21-image.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
