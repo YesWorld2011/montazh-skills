@@ -1,0 +1,73 @@
+{
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Йогурт пен сүзбе — түр-түрі!",
+   "ru": "Йогурты и творог на любой выбор!",
+   "voice": "[excited] Бізде йогурт пен сүзбенің түр-түрі бар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 1.2
+    }
+   ]
+  },
+  {
+   "kz": "Арай жылдам тізіп жатыр!",
+   "ru": "Арай шустро раскладывает!",
+   "voice": "[excited] Арай оларды жылдам-жылдам тізіп жатыр!",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 3.6
+    },
+    {
+     "file": "input/zhumahan-sut/b-19282.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 5.0
+    }
+   ]
+  },
+  {
+   "kz": "«Эмиль» сүзбесі, 5%",
+   "ru": "Творог «Эмиль», 5%",
+   "voice": "«Эмиль» сүзбесі де бар: үй сүзбесі және шаруа сүзбесі.",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/c7e492c7-image.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-sut/bc575a21-image.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-sut/b-19278.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Таңдап алыңыздар!",
+   "ru": "Выбирайте на свой вкус!",
+   "voice": "[excited] «Жұмахан» супермаркетіне келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-sut/b-19278.mp4",
+     "start": 4.5
+    },
+    {
+     "file": "input/zhumahan-sut/b-19283.mp4",
+     "start": 0.0
+    }
+   ]
+  }
+ ]
+}
