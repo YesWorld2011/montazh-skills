@@ -75,7 +75,7 @@ class Video:
         durs=[]
         for sc,v in zip(s['scenes'],self.voices):
             per={'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]
-            need=max(len(sc['shots'])*per,2.5, len(v)/SR+.45 if v is not None else 0)
+            need=max(len(sc['shots'])*per,2.5,sc.get('sec',0), len(v)/SR+.45 if v is not None else 0)
             durs.append(float(np.ceil(need/(self.beat/2))*(self.beat/2)))
         durs[-1]+=1.0
         self.durs=durs; self.starts=np.cumsum([0]+durs); self.dur=float(self.starts[-1])
@@ -105,7 +105,7 @@ class Video:
             if d not in self.cache:
                 os.makedirs(d,exist_ok=True)
                 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t','12','-i',path,
-                    '-vf',f'fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
+                    '-vf',f'fps={FPS},scale=1920:1920:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
                 self.cache[d]=sorted(glob.glob(f'{d}/*.jpg'))
                 if not self.cache[d]: sys.exit(f'Из клипа {shot["file"]} не получилось кадров (проверьте start)')
             fr=self.cache[d]

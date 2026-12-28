@@ -1,0 +1,18 @@
+{
+ "music": "bright",
+ "plate": false,
+ "scenes": [
+  {
+   "kz": "Кәмпиттің түрі көп!",
+   "ru": "Большой выбор конфет!",
+   "voice": "[excited] Бізде кәмпиттің түр-түрі бар!",
+   "sec": 4,
+   "shots": [
+    {
+     "file": "input/kampit/kampit.mp4",
+     "start": 1.0
+    }
+   ]
+  }
+ ]
+}
