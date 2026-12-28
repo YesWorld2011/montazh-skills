@@ -182,7 +182,7 @@ class Video:
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
             dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(10,92,46),anchor='mm')
-        self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
+        self.captions(dr,shot.get('kz') or sc['kz'],shot.get('ru') or sc['ru'],(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
     def audio(self,path):
