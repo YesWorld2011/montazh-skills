@@ -1,0 +1,78 @@
+{
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Біздің бүгінгі сөре!",
+   "ru": "Наша актуальная полка!",
+   "voice": "[excited] Наша актуальная полка!",
+   "shots": [
+    {
+     "file": "input/zhumahan-torty/b-19257.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-torty/b-19261.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Жаңа жылдық торттар",
+   "ru": "Новогодние торты: «Пища богов»",
+   "voice": "[excited] Новогодние торты уже ждут вас!",
+   "shots": [
+    {
+     "file": "input/zhumahan-torty/ce8b28b7-image.jpg",
+     "price": "4 540",
+     "source": "ценник",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-torty/70f9722d-image.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "«Дедушкин» торты",
+   "ru": "Торт «Дедушкин»",
+   "voice": "Красивые, праздничные, к вашему столу.",
+   "shots": [
+    {
+     "file": "input/zhumahan-torty/697e7711-image.jpg",
+     "price": "4 680",
+     "source": "ценник",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Мерекелік капкейктер",
+   "ru": "Праздничные капкейки",
+   "voice": "А ещё праздничные капкейки!",
+   "shots": [
+    {
+     "file": "input/zhumahan-torty/293a3e6d-image.jpg",
+     "mode": "card",
+     "price": "1 700",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Келіңіздер!",
+   "ru": "Приходите!",
+   "voice": "[excited] Приходите в супермаркет «Жумахан»!",
+   "shots": [
+    {
+     "file": "input/zhumahan-torty/b-19257.mp4",
+     "start": 2.0
+    },
+    {
+     "file": "input/zhumahan-torty/ce8b28b7-image.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
