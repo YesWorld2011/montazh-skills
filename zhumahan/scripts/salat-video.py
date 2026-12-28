@@ -4,7 +4,7 @@ sys.path.insert(0,'.claude/skills/zhumahan')
 import numpy as np, render as R
 from PIL import Image, ImageDraw
 W,H=1080,1920
-R.VOICE='gedzfqL7OGdPbwm0ynTP'   # Nadia, женский, русский (по просьбе пользователя)
+R.VOICE='YjESejviApN7SHrbfnA2'   # Nastya, женский, русский (по просьбе пользователя)
 work='work/zhumahan-salat-dastarkhan'; os.makedirs(work,exist_ok=True)
 A=Image.open('output/zhumahan/salatqa-bankiler.jpg').convert('RGB')
 B=Image.open('output/zhumahan/salatqa-maylar.jpg').convert('RGB')
@@ -26,12 +26,19 @@ d.text((540,1530),'Келіңіздер!',font=R.font('Black',120),fill=(255,218
 d.text((540,1660),'Приходите в супермаркет «Жумахан»',font=R.font('SemiBold',46),fill='white',anchor='mm')
 d.text((540,1780),'Салатқа бәрі бар · Всё для салата',font=R.font('SemiBold',38),fill=(255,230,170),anchor='mm')
 
+SPEED=1.18   # пользователь просил говорить побыстрее
 class V(R.Video):
+    def tts(self,text):
+        super().tts('[excited] '+text)
+        key=R.hashlib.md5((R.VOICE+'[excited] '+text).encode()).hexdigest()[:12]
+        raw=R.subprocess.run(['ffmpeg','-v','error','-i',f'{work}/voice_{key}.mp3','-af',
+            f'silenceremove=start_periods=1:start_threshold=-45dB,atempo={SPEED}','-f','s16le','-ac','1','-ar',str(R.SR),'-'],capture_output=True,check=True).stdout
+        return np.frombuffer(raw,np.int16).astype(float)/32768
     def __init__(self,voice):
         self.work=work; self.theme='newyear'; self.beat=60/R.BPM['newyear']
         self.voices=[self.tts(t) if voice else None for _,_,t in scenes]
-        mins=[2.5,4.0,3.5,2.5]
-        self.durs=[max(m,len(v)/R.SR+.45 if v is not None else 0) for m,v in zip(mins,self.voices)]
+        mins=[1.8,3.0,2.7,2.0]
+        self.durs=[max(m,len(v)/R.SR+.25 if v is not None else 0) for m,v in zip(mins,self.voices)]
         self.durs[-1]+=.8
         self.starts=np.cumsum([0]+self.durs); self.dur=float(self.starts[-1])
     def frame(self,t):
