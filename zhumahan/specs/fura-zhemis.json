@@ -1,0 +1,108 @@
+{
+ "music": "bright",
+ "voice_id": "piper",
+ "scenes": [
+  {
+   "kz": "Уау! Бір фура жеміс келді!",
+   "ru": "Уау! Приехала целая фура фруктов!",
+   "voice": "[excited] Уау! К нам приехала целая фура свежих фруктов!",
+   "shots": [
+    {
+     "file": "input/zhumahan-fura/b-19162.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-fura/b-19164.mp4",
+     "start": 2.0
+    },
+    {
+     "file": "input/zhumahan-fura/b-19163.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Мандарин, апельсин, киви",
+   "ru": "Мандарины, апельсины, киви",
+   "voice": "Мандарины, апельсины, киви!",
+   "shots": [
+    {
+     "file": "input/zhumahan-fura/b-19165.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-fura/b-19168.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/zhumahan-fura/b-19162.mp4",
+     "start": 4.6
+    }
+   ]
+  },
+  {
+   "kz": "Қыста да қарбыз бар!",
+   "ru": "Даже арбузы зимой!",
+   "voice": "[excited] И даже арбузы, прямо зимой!",
+   "shots": [
+    {
+     "file": "input/zhumahan-fura/b-19166.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-fura/b-19166.mp4",
+     "start": 2.4
+    }
+   ]
+  },
+  {
+   "kz": "Жаңа ғана түсірдік!",
+   "ru": "Только что разгрузили!",
+   "voice": "Всё свежее, только что разгрузили!",
+   "shots": [
+    {
+     "file": "input/zhumahan-fura/b-19170.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-fura/b-19167.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-fura/b-19170.mp4",
+     "start": 2.8
+    }
+   ]
+  },
+  {
+   "kz": "Жәшікпен алсаңыз, әлдеқайда арзан!",
+   "ru": "Ящиками намного дешевле!",
+   "voice": "А если брать ящиками, выйдет намного дешевле!",
+   "shots": [
+    {
+     "file": "input/zhumahan-fura/b-19172.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/zhumahan-ovoshi-light/20261225_101649.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "kz": "«Жұмахан» супермаркетіне келіңіздер!",
+   "ru": "Приходите в супермаркет «Жумахан»!",
+   "voice": "[excited] Приходите в супермаркет «Жумахан»!",
+   "shots": [
+    {
+     "file": "input/zhumahan-dastarkhan/b-18411.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/zhumahan-fura/b-19172.mp4",
+     "start": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -90,6 +90,12 @@ class Video:
         voice=self.s.get('voice_id',VOICE)
         key=hashlib.md5((voice+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
+        if not os.path.exists(f) and voice=='piper':   # запасной бесплатный русский мужской голос
+            model=os.path.join(ROOT,'work/piper/ru_RU-dmitri-medium.onnx')
+            if not os.path.isfile(model): sys.exit('Нет голоса Piper: скачайте ru_RU-dmitri-medium (.onnx и .onnx.json) в work/piper/')
+            wav=f+'.wav'
+            subprocess.run([sys.executable,'-m','piper','-m',model,'-f',wav,'--length-scale','0.93'],input=re.sub(r'\[[^\]]*\]\s*','',text).encode(),check=True)
+            subprocess.run(['ffmpeg','-v','error','-y','-i',wav,f],check=True)
         if not os.path.exists(f):
             r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128',
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
