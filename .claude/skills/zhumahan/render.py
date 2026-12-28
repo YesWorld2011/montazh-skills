@@ -94,7 +94,7 @@ class Video:
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
-        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'atempo={float(self.s.get("speed",1))}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
         return np.frombuffer(raw,np.int16).astype(float)/32768
 
     def source(self,shot,lt):
