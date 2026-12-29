@@ -1,0 +1,47 @@
+{
+ "name": "vitaminka-ashyldy",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Біз қайта ашылдық!",
+   "ru": "Мы снова открылись!",
+   "voice": "[excited] Қуанышты жаңалық! «Жұмахан» супермаркетінің жанында «Витаминка» қайта ашылды!",
+   "shots": [
+    {
+     "file": "input/vitaminka/banner.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Жеміс-жидек көтерме бағамен",
+   "ru": "Фрукты оптом",
+   "voice": "Балғын жеміс-жидек көтерме бағамен.",
+   "shots": [
+    {
+     "file": "input/vitaminka/f1.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/vitaminka/f2.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/vitaminka/f3.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Бүгін ашылу күні! Келіңіздер!",
+   "ru": "Сегодня открытие! Ул. Кабанбая, 99",
+   "voice": "[excited] Бүгін ашылу күні! Қабанбай көшесі, тоқсан тоғыз. Келіңіздер!",
+   "shots": [
+    {
+     "file": "input/vitaminka/banner.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
