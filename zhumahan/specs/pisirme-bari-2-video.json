@@ -1,0 +1,63 @@
+{
+ "name": "pisirme-bari-2-video",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Пештен жаңа шықты!",
+   "ru": "Только из печи!",
+   "voice": "[excited] Пештен жаңа шықты!",
+   "shots": [
+    {
+     "file": "input/pesh/nan.jpg"
+    },
+    {
+     "file": "input/toqash/zholaq.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Салмасы бар тоқаштар",
+   "ru": "Булочки: яблоко, творог, изюм, мак",
+   "voice": "[excited] Алма, ірімшік, мейіз, көкнәр салынған тоқаштар — 150 теңгеден!",
+   "shots": [
+    {
+     "file": "input/toqash/alma.jpg",
+     "price": "150",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/toqash2/tvorog.jpg",
+     "price": "150",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/toqash2/izyum.jpg",
+     "price": "150",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/mak/mak.jpg",
+     "price": "150",
+     "source": "пользователь"
+    }
+   ]
+  },
+  {
+   "kz": "Кармашка мен ши бауырсақ",
+   "ru": "Кармашки и ши бауырсак",
+   "voice": "[excited] Кармашка мен ши бауырсақ та бар. Келіп, алып кетіңіздер!",
+   "shots": [
+    {
+     "file": "input/pesh/sendvich.jpg",
+     "price": "500",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/pesh/tayaq.jpg",
+     "price": "2 000",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
