@@ -25,5 +25,5 @@ def tile(y,file,box,kz,ru,price,center):
     c.paste(t,(40,y),m)
 
 tile(260,'aq.jpg',(0,150,1500,1900),'Ақ жұмыртқа','Белое яйцо · 1 шт',65,(.5,.55))
-tile(795,'uy.jpg',(100,0,1240,640),'Үй жұмыртқасы','Домашнее яйцо · 1 шт',90,(.5,.6))
+tile(795,'uy-lotok.jpg',(0,200,1148,900),'Үй жұмыртқасы','Домашнее яйцо · 1 шт',90,(.5,.6))
 c.save(os.path.join(ROOT,'output/zhumahan/zhumyrtqa-eki-turi.jpg'),quality=90)
