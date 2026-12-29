@@ -1,0 +1,16 @@
+{
+ "name": "kokner-s-pechi",
+ "scenes": [
+  {
+   "kz": "Пештен жаңа шықты!",
+   "ru": "Только с печи!",
+   "shots": [
+    {
+     "file": "input/mak/mak.jpg",
+     "price": "150",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}

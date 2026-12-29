@@ -4,6 +4,7 @@
   python3 render.py zhumahan/specs/<имя>.json sheet   # лист кадров (без озвучки)
   python3 render.py zhumahan/specs/<имя>.json         # готовое видео
   python3 render.py zhumahan/specs/<имя>.json card    # картинки с ценами (до 4 товаров на одной)
+  python3 render.py zhumahan/specs/<имя>.json photo    # фото 9:16 с надписью, без видео
   python3 render.py zhumahan/specs/<имя>.json gif     # гифка: до 6 с без звука
 Пути к фото и клипам — от корня репозитория."""
 import os,sys,json,glob,re,wave,hashlib,datetime,subprocess,urllib.request
@@ -270,7 +271,7 @@ def encode(video,out,extra_in,extra_out):
 def main():
     if len(sys.argv)<2: sys.exit(__doc__)
     s=load(sys.argv[1]); mode=sys.argv[2] if len(sys.argv)>2 else 'render'
-    if mode not in ('check','sheet','render','card','gif'): sys.exit(__doc__)
+    if mode not in ('check','sheet','render','card','gif','photo'): sys.exit(__doc__)
     err,warn=check(s)
     for w in warn: print('ВНИМАНИЕ:',w)
     for e in err: print('ОШИБКА:',e)
@@ -288,6 +289,16 @@ def main():
             out=os.path.join(outdir,s['name']+(f'-{n}' if len(parts)>1 else '')+'.jpg')
             video.card(part,first['kz'],first['ru']).save(out,quality=88)
             print(f'Карточка: {out} — {os.path.getsize(out)/1e3:.0f} КБ')
+        return
+    if mode=='photo':   # одно фото 9:16 на весь экран: плашка, цена и надпись сцены
+        os.makedirs(outdir,exist_ok=True)
+        total=sum(len(sc['shots']) for sc in s['scenes']); n=0
+        for k,sc in enumerate(s['scenes']):
+            d=video.durs[k]/len(sc['shots'])
+            for j in range(len(sc['shots'])):
+                n+=1; out=os.path.join(outdir,s['name']+(f'-{n}' if total>1 else '')+'.jpg')
+                video.frame(float(video.starts[k]+(j+.9)*d)).save(out,quality=90)
+                print(f'Фото: {out}')
         return
     if mode=='gif':
         total=sum(len(sc['shots']) for sc in s['scenes'])
