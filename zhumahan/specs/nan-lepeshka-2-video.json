@@ -1,5 +1,5 @@
 {
- "name": "nan-lepeshka-video",
+ "name": "nan-lepeshka-2-video",
  "music": "calm",
  "scenes": [
   {
@@ -30,12 +30,12 @@
   {
    "kz": "Лаваш — пакетте 2 дана",
    "ru": "Лаваш — 2 штуки в пакете",
-   "voice": "Лаваш, пакетте екі дана — 160 теңге.",
+   "voice": "Лаваш, пакетте екі дана — 320 теңге.",
    "shots": [
     {
      "file": "input/lavash/lavash.jpg",
      "mode": "card",
-     "price": "160",
+     "price": "320",
      "source": "пользователь",
      "kz": "Лаваш, 2 дана",
      "ru": "Лаваш, 2 шт"

@@ -1,5 +1,5 @@
 {
- "name": "nan-lepeshka",
+ "name": "nan-lepeshka-2",
  "music": "calm",
  "scenes": [
   {
@@ -17,7 +17,7 @@
     {
      "file": "input/lavash/lavash.jpg",
      "mode": "card",
-     "price": "160",
+     "price": "320",
      "source": "пользователь",
      "kz": "Лаваш, 2 дана",
      "ru": "Лаваш, 2 шт"
