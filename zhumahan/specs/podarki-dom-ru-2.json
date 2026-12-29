@@ -1,0 +1,119 @@
+{
+ "music": "newyear",
+ "lang": "ru",
+ "grade": true,
+ "voice_id": "YjESejviApN7SHrbfnA2",
+ "scenes": [
+  {
+   "ru": "Всё для дома к Новому году",
+   "kz": "Жаңа жылға үйге керектің бәрі",
+   "voice": "[excited] Скоро Новый год!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261229_172534.mp4",
+     "start": 3.0
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_185415.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "ru": "Стирка, уборка, гигиена",
+   "kz": "Кір жуу, тазалық, гигиена",
+   "voice": "Порошки, чистящие средства и гигиена.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261228_185415.mp4",
+     "start": 2.2
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_185433.mp4",
+     "start": 1.0
+    }
+   ]
+  },
+  {
+   "ru": "Подарочные наборы",
+   "kz": "Сыйлық жиынтықтары",
+   "voice": "Подарочные наборы: 1250 тенге. Крем-ёлочка: 630.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261228_184514.jpg",
+     "mode": "card",
+     "price": "1 250",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_184540.jpg",
+     "mode": "card",
+     "price": "1 250",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_184400.jpg",
+     "mode": "card",
+     "price": "630",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "ru": "Крем для рук и лица",
+   "kz": "Қол мен бетке арналған крем",
+   "voice": "Кремы для рук: 560 и 570. Для лица: 800 тенге.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261228_185047.jpg",
+     "mode": "card",
+     "price": "560",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_185037.jpg",
+     "mode": "card",
+     "price": "570",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_185116.jpg",
+     "mode": "card",
+     "price": "800",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "ru": "Сухой шампунь",
+   "kz": "Құрғақ сусабын",
+   "voice": "Сухой шампунь — от 1380.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261228_184905.jpg",
+     "mode": "card",
+     "price": "1 380",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_184851.jpg",
+     "mode": "card",
+     "price": "1 780",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "ru": "Ждём вас за покупками!",
+   "kz": "Сауда жасауға келіңіздер!",
+   "voice": "[excited] Приходите за покупками. С наступающим!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261229_172423.mp4",
+     "start": 2.0
+    }
+   ]
+  }
+ ],
+ "speed": 1.08
+}
