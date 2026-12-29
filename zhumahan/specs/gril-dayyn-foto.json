@@ -1,0 +1,14 @@
+{
+ "name": "gril-dayyn-foto",
+ "scenes": [
+  {
+   "kz": "Гриль тауық дайын!",
+   "ru": "Курица гриль готова!",
+   "shots": [
+    {
+     "file": "input/gril/gril.jpg"
+    }
+   ]
+  }
+ ]
+}
