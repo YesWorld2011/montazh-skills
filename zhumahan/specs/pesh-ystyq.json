@@ -1,0 +1,32 @@
+{
+ "name": "pesh-ystyq",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Пештен жаңа шықты!",
+   "ru": "Только из печи, горячее!",
+   "shots": [
+    {
+     "file": "input/pesh/nan.jpg",
+     "kz": "Ыстық нан",
+     "ru": "Горячий хлеб"
+    },
+    {
+     "file": "input/pesh/toqash.jpg",
+     "kz": "Тоқаштар",
+     "ru": "Булочки"
+    },
+    {
+     "file": "input/pesh/sendvich.jpg",
+     "kz": "Сэндвичтер",
+     "ru": "Сэндвичи"
+    },
+    {
+     "file": "input/pesh/tayaq.jpg",
+     "kz": "Таяқшалар",
+     "ru": "Палочки"
+    }
+   ]
+  }
+ ]
+}
