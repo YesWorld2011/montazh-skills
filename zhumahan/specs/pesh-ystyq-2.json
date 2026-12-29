@@ -1,5 +1,5 @@
 {
- "name": "pesh-ystyq",
+ "name": "pesh-ystyq-2",
  "music": "calm",
  "scenes": [
   {
@@ -18,13 +18,13 @@
     },
     {
      "file": "input/pesh/sendvich.jpg",
-     "kz": "Сэндвичтер",
-     "ru": "Сэндвичи"
+     "kz": "Кармашкалар",
+     "ru": "Кармашки"
     },
     {
      "file": "input/pesh/tayaq.jpg",
-     "kz": "Таяқшалар",
-     "ru": "Палочки"
+     "kz": "Ши бауырсақ",
+     "ru": "Ши бауырсак"
     }
    ]
   }
