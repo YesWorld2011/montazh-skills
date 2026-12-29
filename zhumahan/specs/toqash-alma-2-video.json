@@ -1,11 +1,11 @@
 {
- "name": "toqash-alma-video",
+ "name": "toqash-alma-2-video",
  "music": "bright",
  "scenes": [
   {
    "kz": "Алма салынған тоқаш",
    "ru": "Булочки с яблоками",
-   "voice": "[excited] «Жұмахан» супермаркетінде алма салынған тоқаш — 150 теңге!",
+   "voice": "[excited] Алма салынған тоқаш — 150 теңге!",
    "shots": [
     {
      "file": "input/toqash/alma.jpg",
