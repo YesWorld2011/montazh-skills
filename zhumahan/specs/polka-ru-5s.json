@@ -1,0 +1,30 @@
+{
+ "name": "polka-ru-5s",
+ "lang": "ru",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Сегодня и завтра до 22:00",
+   "ru": "Приходите!",
+   "voice": "[excited] Сегодня и завтра до десяти вечера. Приходите!",
+   "shots": [
+    {
+     "file": "input/polka/20556.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/polka/20559.mp4",
+     "start": 0.8
+    },
+    {
+     "file": "input/polka/20558.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/zhumahan-2/20261225_085257.mp4",
+     "start": 2
+    }
+   ]
+  }
+ ]
+}
