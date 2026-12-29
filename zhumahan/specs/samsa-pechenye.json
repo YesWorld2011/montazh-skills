@@ -1,0 +1,28 @@
+{
+ "name": "samsa-pechenye",
+ "music": "calm",
+ "bg": "green",
+ "cols": 2,
+ "scenes": [
+  {
+   "kz": "Пештен жаңа ғана шықты!",
+   "ru": "Только что из печи!",
+   "shots": [
+    {
+     "file": "input/vypechka-price/samsa.jpg",
+     "price": "150",
+     "source": "пользователь",
+     "kz": "Самса",
+     "ru": "Самса"
+    },
+    {
+     "file": "input/vypechka-price/pechenye.jpg",
+     "price": "120",
+     "source": "пользователь",
+     "kz": "Алмалы печенье",
+     "ru": "Песочное печенье с яблоками"
+    }
+   ]
+  }
+ ]
+}
