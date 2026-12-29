@@ -1,0 +1,71 @@
+{
+ "name": "kassirler-zhyldam",
+ "music": "bright",
+ "scenes": [
+  {
+   "kz": "Жаңа жыл базары!",
+   "ru": "Новогодняя суета!",
+   "voice": "[excited] Жаңа жыл базары қызып жатыр!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/2fd3e191-20092.mp4",
+     "start": 1.0
+    },
+    {
+     "file": "input/zhumahan-kassa/7ad7dc53-20095.mp4",
+     "start": 2.0
+    },
+    {
+     "file": "input/zhumahan-kassa/5c32692b-20101.mp4",
+     "start": 1.0
+    },
+    {
+     "file": "input/zhumahan-kassa/cd9f4da8-20094.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "kz": "Динара, Тимур, Марина!",
+   "ru": "Наши кассиры!",
+   "voice": "[excited] Кассада Динара, Тимур, Марина!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/kassa-on.mp4",
+     "start": 1.0
+    },
+    {
+     "file": "input/zhumahan-kassa/kassa-sol.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/zhumahan-kassa/kassa-on.mp4",
+     "start": 2.8
+    }
+   ]
+  },
+  {
+   "kz": "Жылдам әрі кәсіби!",
+   "ru": "Быстро и профессионально!",
+   "voice": "[excited] Жылдам! Кәсіби! Жарайсыңдар!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/65e540c0-20099.mp4",
+     "start": 1.5
+    },
+    {
+     "file": "input/zhumahan-kassa/kassa-sol.mp4",
+     "start": 2.5
+    },
+    {
+     "file": "input/zhumahan-kassa/26ef2e3e-20091.mp4",
+     "start": 2.5
+    },
+    {
+     "file": "input/zhumahan-kassa/224ec9db-20088.mp4",
+     "start": 2.0
+    }
+   ]
+  }
+ ]
+}
