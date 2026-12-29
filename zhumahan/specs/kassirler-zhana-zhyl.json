@@ -1,0 +1,84 @@
+{
+ "name": "kassirler-zhana-zhyl",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылға дайындық қызып жатыр!",
+   "ru": "Новогодняя закупка в разгаре!",
+   "voice": "[excited] Жаңа жылға дайындық қызып жатыр!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/2fd3e191-20092.mp4",
+     "start": 0
+    },
+    {
+     "file": "input/zhumahan-kassa/5c32692b-20101.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Мандарин мен алма — дастарханға!",
+   "ru": "Мандарины и яблоки — на стол!",
+   "voice": "[excited] Мандарин, алма, ананас — бәрі мерекелік дастарханға!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/cd9f4da8-20094.mp4",
+     "start": 0
+    },
+    {
+     "file": "input/zhumahan-kassa/7ad7dc53-20095.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "kz": "Тәттілер мен сыйлықтар",
+   "ru": "Сладости и подарки",
+   "voice": "Тәттілер мен сыйлықтар да осында.",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/26ef2e3e-20091.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "kz": "Кассада: Динара, Тимур, Марина!",
+   "ru": "На кассе: Динара, Тимур и Марина!",
+   "voice": "[excited] Ал кассада біздің Динара, Тимур және Марина!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/kassa-on.mp4",
+     "start": 0
+    },
+    {
+     "file": "input/zhumahan-kassa/kassa-sol.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "kz": "Жылдам әрі кәсіби!",
+   "ru": "Быстро и профессионально!",
+   "voice": "Кезек көп болса да, жылдам әрі кәсіби қызмет көрсетеді. Рақмет сіздерге!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/65e540c0-20099.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Жаңа жылдарыңызбен!",
+   "ru": "С наступающим Новым годом!",
+   "voice": "[excited] Келе жатқан Жаңа жылдарыңызбен!",
+   "shots": [
+    {
+     "file": "input/zhumahan-kassa/224ec9db-20088.mp4",
+     "start": 0
+    }
+   ]
+  }
+ ]
+}
