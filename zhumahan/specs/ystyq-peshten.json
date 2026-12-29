@@ -1,0 +1,7 @@
+{
+  "music": "calm",
+  "scenes": [
+    {"kz": "Пештен жаңа шықты, ыстық!", "ru": "Только из печи — горячие!",
+     "shots": [{"file": "input/zhumahan-bun/a.jpg", "price": "60", "source": "пользователь"}]}
+  ]
+}
