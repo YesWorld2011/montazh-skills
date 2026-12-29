@@ -1,0 +1,24 @@
+{
+ "name": "toqash-alma",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Тәтті тоқаштар",
+   "ru": "Свежие булочки",
+   "shots": [
+    {
+     "file": "input/toqash/alma.jpg",
+     "kz": "Алма салынған тоқаш",
+     "ru": "Булочка с яблоками",
+     "price": "150",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/toqash/zholaq.jpg",
+     "kz": "Жұмсақ тоқаш",
+     "ru": "Мягкая булочка"
+    }
+   ]
+  }
+ ]
+}
