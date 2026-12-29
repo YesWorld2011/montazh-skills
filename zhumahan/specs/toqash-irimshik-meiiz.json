@@ -1,0 +1,26 @@
+{
+ "name": "toqash-irimshik-meiiz",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Салмасы бар тоқаш",
+   "ru": "Булочки с начинкой",
+   "shots": [
+    {
+     "file": "input/toqash2/tvorog.jpg",
+     "kz": "Ірімшік салынған тоқаш",
+     "ru": "Булочка с творогом",
+     "price": "150",
+     "source": "пользователь"
+    },
+    {
+     "file": "input/toqash2/izyum.jpg",
+     "kz": "Мейіз салынған тоқаш",
+     "ru": "Булочка с изюмом",
+     "price": "150",
+     "source": "пользователь"
+    }
+   ]
+  }
+ ]
+}
