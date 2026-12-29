@@ -1,0 +1,50 @@
+{
+ "music": "newyear",
+ "lang": "ru",
+ "grade": true,
+ "voice_id": "YjESejviApN7SHrbfnA2",
+ "speed": 1.08,
+ "scenes": [
+  {
+   "ru": "Всё для дома к Новому году",
+   "kz": "Жаңа жылға үйге керектің бәрі",
+   "voice": "[excited] Подарки к Новому году!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261229_172534.mp4",
+     "start": 3.0
+    }
+   ]
+  },
+  {
+   "ru": "Подарочные наборы",
+   "kz": "Сыйлық жиынтықтары",
+   "voice": "Наборы — 1250 тенге, крем-ёлочка — 630.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261228_184514.jpg",
+     "mode": "card",
+     "price": "1 250",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_184400.jpg",
+     "mode": "card",
+     "price": "630",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "ru": "Ждём вас за покупками!",
+   "kz": "Сауда жасауға келіңіздер!",
+   "voice": "Приходите! С наступающим!",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261229_172423.mp4",
+     "start": 2.0
+    }
+   ]
+  }
+ ]
+}

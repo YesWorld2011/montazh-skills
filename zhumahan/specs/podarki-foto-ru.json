@@ -1,0 +1,47 @@
+{
+ "music": "newyear",
+ "lang": "ru",
+ "grade": true,
+ "voice_id": "YjESejviApN7SHrbfnA2",
+ "speed": 1.08,
+ "scenes": [
+  {
+   "ru": "Подарки к Новому году",
+   "kz": "Жаңа жылға сыйлықтар",
+   "shots": [
+    {
+     "file": "input/zhumahan-ru/20261228_184514.jpg",
+     "mode": "card",
+     "price": "1 250",
+     "source": "ценник",
+     "kz": "Подарочный набор",
+     "ru": "Сыйлық жиынтығы"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_184400.jpg",
+     "mode": "card",
+     "price": "630",
+     "source": "ценник",
+     "kz": "Крем-ёлочка",
+     "ru": "Шырша крем"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_185047.jpg",
+     "mode": "card",
+     "price": "560",
+     "source": "ценник",
+     "kz": "Крем для рук",
+     "ru": "Қол кремі"
+    },
+    {
+     "file": "input/zhumahan-ru/20261228_184905.jpg",
+     "mode": "card",
+     "price": "1 380",
+     "source": "ценник",
+     "kz": "Сухой шампунь",
+     "ru": "Құрғақ сусабын"
+    }
+   ]
+  }
+ ]
+}

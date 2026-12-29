@@ -292,7 +292,7 @@ def main():
         first=s['scenes'][0]
         for n,part in enumerate(parts,1):
             out=os.path.join(outdir,s['name']+(f'-{n}' if len(parts)>1 else '')+'.jpg')
-            video.card(part,first['kz'],first['ru']).save(out,quality=88)
+            video.card(part,*((first['ru'],first['kz']) if s.get('lang')=='ru' else (first['kz'],first['ru']))).save(out,quality=88)
             print(f'Карточка: {out} — {os.path.getsize(out)/1e3:.0f} КБ')
         return
     if mode=='gif':
