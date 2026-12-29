@@ -5,6 +5,8 @@
   python3 render.py zhumahan/specs/<имя>.json         # готовое видео
   python3 render.py zhumahan/specs/<имя>.json card    # картинки с ценами (до 4 товаров на одной)
   python3 render.py zhumahan/specs/<имя>.json gif     # гифка: до 6 с без звука
+По просьбе пользователя в файле описания можно: "voice_id" (другой голос), "lang": "ru" (крупно по-русски,
+мелко по-казахски), "grade": true (светлее и сочнее), "speed": 1.08 (голос чуть быстрее).
 Пути к фото и клипам — от корня репозитория."""
 import os,sys,json,glob,re,wave,hashlib,datetime,subprocess,urllib.request
 import numpy as np
@@ -87,32 +89,38 @@ class Video:
 
     def tts(self,text):
         if not text: return None
-        key=hashlib.md5((VOICE+text).encode()).hexdigest()[:12]
+        voice=self.s.get('voice_id',VOICE)
+        key=hashlib.md5((voice+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
         if not os.path.exists(f):
-            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
+            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128',
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
-        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'atempo={self.s.get("speed",1)}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
         return np.frombuffer(raw,np.int16).astype(float)/32768
 
     def source(self,shot,lt):
         path=os.path.join(ROOT,shot['file'])
         if path.lower().endswith(('.mp4','.mov','.m4v','.3gp')):
-            key=hashlib.md5(f'{path}{shot.get("start",0)}'.encode()).hexdigest()[:10]
+            grade='eq=gamma=1.22:saturation=1.32:contrast=1.05,unsharp=5:5:0.4,' if self.s.get('grade') else ''
+            key=hashlib.md5(f'{path}{shot.get("start",0)}{grade}'.encode()).hexdigest()[:10]
             d=f'{self.work}/fr_{key}'
             if d not in self.cache:
                 os.makedirs(d,exist_ok=True)
                 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t','12','-i',path,
-                    '-vf',f'fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
+                    '-vf',f'fps={FPS},{grade}scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
                 self.cache[d]=sorted(glob.glob(f'{d}/*.jpg'))
                 if not self.cache[d]: sys.exit(f'Из клипа {shot["file"]} не получилось кадров (проверьте start)')
             fr=self.cache[d]
             return Image.open(fr[min(int(lt*FPS),len(fr)-1)]).convert('RGB')
         if path not in self.cache:
             a=ImageOps.exif_transpose(Image.open(path)).convert('RGB'); a.thumbnail((1700,1700))
-            self.cache[path]=ImageEnhance.Brightness(ImageEnhance.Color(a).enhance(1.1)).enhance(1.05)
+            if self.s.get('grade'):   # гамма светлит тени, не выжигая белое
+                a=ImageEnhance.Color(a.point([round(255*(v/255)**(1/1.12)) for v in range(256)]*3)).enhance(1.22)
+                self.cache[path]=ImageEnhance.Contrast(a).enhance(1.04)
+            else:
+                self.cache[path]=ImageEnhance.Brightness(ImageEnhance.Color(a).enhance(1.1)).enhance(1.05)
         return self.cache[path]
 
     def picture(self,shot,j,lt,d):
@@ -182,7 +190,8 @@ class Video:
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
             dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(10,92,46),anchor='mm')
-        self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
+        big,small=('ru','kz') if self.s.get('lang')=='ru' else ('kz','ru')
+        self.captions(dr,sc[big],sc[small],(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
     def audio(self,path):
