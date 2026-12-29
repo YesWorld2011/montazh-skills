@@ -226,7 +226,7 @@ class Video:
 
     def card(self,shots,title_kz,title_ru):
         CW,CH=1080,(1620 if len(shots)>2 else 1350)
-        c=Image.new('RGB',(CW,CH),(120,14,28)); dr=ImageDraw.Draw(c)
+        c=Image.new('RGB',(CW,CH),(14,88,52) if self.s.get('bg')=='green' else (120,14,28)); dr=ImageDraw.Draw(c)
         dr.rounded_rectangle((14,14,CW-14,CH-14),40,outline=(240,200,90),width=5)
         dr.text((540,70),'«ЖҰМАХАН» СУПЕРМАРКЕТІ',font=font('Black',52),fill='white',anchor='mm')
         dr.text((540,150),title_kz,font=self.fit(dr,title_kz,'Black',68,1000),fill=(255,218,90),anchor='mm')

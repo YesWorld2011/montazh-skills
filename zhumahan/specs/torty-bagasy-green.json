@@ -1,0 +1,69 @@
+{
+ "name": "torty-bagasy-green",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Жаңа жылдық торттар",
+   "ru": "Новогодние торты",
+   "shots": [
+    {
+     "file": "input/torty-price/c3.jpg",
+     "price": "3 900",
+     "source": "ценник",
+     "kz": "Жаңғақты торт",
+     "ru": "Торт с орешками"
+    },
+    {
+     "file": "input/torty-price/c5.jpg",
+     "price": "3 960",
+     "source": "ценник",
+     "kz": "«Қызыл барқыт»",
+     "ru": "«Красный бархат»"
+    },
+    {
+     "file": "input/torty-price/c4.jpg",
+     "price": "4 150",
+     "source": "ценник",
+     "kz": "Meiram Cake",
+     "ru": "Торт Meiram"
+    },
+    {
+     "file": "input/torty-price/c1.jpg",
+     "price": "4 580",
+     "source": "ценник",
+     "kz": "«Мумуня»",
+     "ru": "Торт «Мумуня»"
+    },
+    {
+     "file": "input/torty-price/c2.jpg",
+     "price": "5 850",
+     "source": "ценник",
+     "kz": "Шоколадты торт",
+     "ru": "Шоколадный торт"
+    },
+    {
+     "file": "input/torty-price/c6.jpg",
+     "price": "5 980",
+     "source": "ценник",
+     "kz": "Жаңа жылдық торт",
+     "ru": "Новогодний торт"
+    },
+    {
+     "file": "input/torty-price/c7.jpg",
+     "price": "6 890",
+     "source": "ценник",
+     "kz": "«Бабушкин»",
+     "ru": "Торт «Бабушкин»"
+    },
+    {
+     "file": "input/torty-price/c8.jpg",
+     "price": "11 100",
+     "source": "ценник",
+     "kz": "Сағатты торт",
+     "ru": "Торт с часами"
+    }
+   ]
+  }
+ ],
+ "bg": "green"
+}
