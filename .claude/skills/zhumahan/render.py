@@ -69,6 +69,7 @@ class Video:
     def __init__(self,s,work,with_voice):
         self.s,self.work=s,work
         self.theme=s.get('music','calm')
+        self.voice=s.get('voice_id',VOICE)
         self.beat=60/BPM[self.theme]
         self.cache={}
         self.voices=[self.tts(sc.get('voice')) if with_voice else None for sc in s['scenes']]
@@ -87,10 +88,10 @@ class Video:
 
     def tts(self,text):
         if not text: return None
-        key=hashlib.md5((VOICE+text).encode()).hexdigest()[:12]
+        key=hashlib.md5((self.voice+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
         if not os.path.exists(f):
-            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
+            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{self.voice}?output_format=mp3_44100_128',
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
@@ -105,7 +106,7 @@ class Video:
             if d not in self.cache:
                 os.makedirs(d,exist_ok=True)
                 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t','12','-i',path,
-                    '-vf',f'fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
+                    '-vf',f'fps={FPS},scale=1920:1920:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
                 self.cache[d]=sorted(glob.glob(f'{d}/*.jpg'))
                 if not self.cache[d]: sys.exit(f'Из клипа {shot["file"]} не получилось кадров (проверьте start)')
             fr=self.cache[d]
