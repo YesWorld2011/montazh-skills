@@ -1,5 +1,5 @@
 # Поздравление покупателя в зелёной новогодней рамке. Из корня репозитория:
-# python3 zhumahan/scripts/customer.py [sheet]   (нужен input/zhumahan-30/customer.mp4)
+# python3 zhumahan/scripts/customer.py [2] [sheet]   (нужны input/zhumahan-30/customer*.mp4)
 import sys,os,math,wave,subprocess
 sys.path.insert(0,'.claude/skills/zhumahan')
 import render
@@ -7,10 +7,15 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS,SR=1080,1920,30,44100
 GOLD,DARK,GREEN=(255,212,90),(4,45,24),(18,122,60)
-SRC='input/zhumahan-30/customer.mp4'; WORK='work/zhumahan-customer'; OUT='output/zhumahan/satyp-alushy-quttyqtau.mp4'
 SPEED=1.1
-# куски без долгих пауз (секунды исходника)
-KEEP=[(.75,4.1),(5.15,7.15),(7.7,11.3),(12.0,14.7),(15.5,18.05),(18.75,19.9),(20.3,21.7),(22.45,25.05),(25.7,31.5)]
+# KEEP — куски без долгих пауз (секунды исходника), END_AT — когда менять нижнюю плашку, DOWN — сдвиг кадра вниз
+CLIPS={'1':dict(src='customer',out='satyp-alushy-quttyqtau',end_at=28.3,down=0,
+        keep=[(.75,4.1),(5.15,7.15),(7.7,11.3),(12.0,14.7),(15.5,18.05),(18.75,19.9),(20.3,21.7),(22.45,25.05),(25.7,31.5)]),
+    '2':dict(src='customer2',out='satyp-alushy-quttyqtau-2',end_at=8.3,down=190,keep=[(.45,1.5),(2.45,12.1)])}
+C=CLIPS['2' if '2' in sys.argv[1:] else '1']
+KEEP,DOWN=C['keep'],C['down']
+SRC=f"input/zhumahan-30/{C['src']}.mp4"; WORK=f"work/zhumahan-{C['src']}"; OUT=f"output/zhumahan/{C['out']}.mp4"
+os.makedirs(WORK,exist_ok=True)
 F=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
 rng=np.random.default_rng(3)
 
@@ -79,8 +84,10 @@ TOP=plaque(62,292,[(145,'«ЖҰМАХАН»','Black',92,'white',720),(232,'СУ�
 LOW=plaque(1565,1825,[(1650,'Сатып алушыларымыз','Black',62,'white'),(1720,'құттықтайды!','Black',62,GOLD),(1780,'Наши покупатели поздравляют нас','SemiBold',34,'white')])
 END=plaque(1530,1845,[(1628,'Жаңа жылыңызбен!','Black',84,GOLD),(1715,'2027','Black',80,'white'),(1795,'С Новым годом!','SemiBold',42,'white')])
 FL=rng.random((70,3))
-T_END=new_t(28.3)
+T_END=new_t(C['end_at'])
 def decorate(c,t):
+    if DOWN:
+        b=Image.new('RGBA',(W,H),DARK+(255,)); b.paste(c,(0,DOWN)); c=b
     D=ImageDraw.Draw(c)
     for x,y,z in FL:
         px=(x*W+26*math.sin(t+z*9))%W; py=(y*H+t*(50+110*z))%H; r=2+4*z
@@ -96,7 +103,7 @@ def decorate(c,t):
     return c.convert('RGB')
 
 dec=subprocess.Popen(['ffmpeg','-v','error','-i',f'{WORK}/cut.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-sheet=sys.argv[1:]==['sheet']
+sheet='sheet' in sys.argv[1:]
 if not sheet:
     enc=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',f'{WORK}/mix.wav',
         '-c:v','libx264','-pix_fmt','yuv420p','-crf','23','-preset','slow','-maxrate','3600k','-bufsize','7200k','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
