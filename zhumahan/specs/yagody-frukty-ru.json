@@ -1,0 +1,15 @@
+{
+ "music":"calm","lang":"ru",
+ "scenes":[
+  {"kz":"Новое поступление","ru":"Свежие ягоды и фрукты","voice":"У нас новое поступление. Свежие ягоды и фрукты.",
+   "shots":[{"file":"input/yagody/klubnika.mp4"}]},
+  {"kz":"Клубника и малина","ru":"Яркие, ароматные ягоды","voice":"Клубника и малина.",
+   "shots":[{"file":"input/yagody/klubnika.jpg"},{"file":"input/yagody/malina.jpg","mode":"card"}]},
+  {"kz":"Голубика на развес","ru":"На развес и в упаковке","voice":"Голубика на развес, 8500 тенге. Есть и в упаковке.",
+   "shots":[{"file":"input/yagody/golubika.mp4","mode":"card","price":"8 500","source":"ценник"},{"file":"input/yagody/imberry.jpg","mode":"card"}]},
+  {"kz":"Мангостин и маракуйя","ru":"Экзотика","voice":"Мангостин, 4400 тенге. И маракуйя.",
+   "shots":[{"file":"input/yagody/mangostin.jpg","mode":"card","price":"4 400","source":"ценник"},{"file":"input/yagody/marakuya.jpg","mode":"card"}]},
+  {"kz":"Ананасы и арбузы","ru":"Ждём вас!","voice":"А ещё ананасы и арбузы. Приходите, будем рады.",
+   "shots":[{"file":"input/yagody/ananas.jpg"},{"file":"input/yagody/arbuz.jpg"}]}
+ ]
+}
