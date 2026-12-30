@@ -325,6 +325,13 @@ def main():
     rate=int(min(3500,14*8*1024/video.dur-160))
     encode(video,out,['-i',f'{work}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','24',
         '-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
+    sp=float(s.get('speed',1))   # ускорение всего ролика: "speed": 1.15
+    if sp!=1:
+        tmp=f'{work}/fast.mp4'
+        subprocess.run(['ffmpeg','-y','-v','error','-i',out,'-filter_complex',f'[0:v]setpts=PTS/{sp},fps={FPS}[v];[0:a]atempo={sp}[a]',
+            '-map','[v]','-map','[a]','-c:v','libx264','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-pix_fmt','yuv420p',
+            '-c:a','aac','-b:a','128k','-movflags','+faststart',tmp],check=True)
+        os.replace(tmp,out); video.dur/=sp
     mb=os.path.getsize(out)/1e6
     print(f'Готово: {out} — {video.dur:.1f} с, {mb:.1f} МБ')
     if mb>16: sys.exit('Файл больше 16 МБ — для WhatsApp надо сжать')
