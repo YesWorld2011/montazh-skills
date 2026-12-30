@@ -1,0 +1,56 @@
+[
+ [
+  "input/zhumahan-kilegey/1.jpg",
+  "output/zhumahan/kilegey-1.jpg",
+  "Кілегей түрлері",
+  "Сливки в ассортименте"
+ ],
+ [
+  "input/zhumahan-kilegey/2.jpg",
+  "output/zhumahan/kilegey-2.jpg",
+  "Көпіршітілген крем",
+  "Взбитый крем в баллончике"
+ ],
+ [
+  "input/zhumahan-kilegey/3.jpg",
+  "output/zhumahan/kilegey-3.jpg",
+  "President кілегейі, 500 г",
+  "Сливки President для соуса, 23%"
+ ],
+ [
+  "input/zhumahan-kilegey/4.jpg",
+  "output/zhumahan/kilegey-4.jpg",
+  "President кілегейі, 200 г",
+  "Сливки President для соуса, 23%"
+ ],
+ [
+  "input/zhumahan-kilegey/5.jpg",
+  "output/zhumahan/kilegey-5.jpg",
+  "«Чудское озеро» кілегейі",
+  "Сливки 33%, 1 литр"
+ ],
+ [
+  "input/zhumahan-kilegey/6.jpg",
+  "output/zhumahan/kilegey-6.jpg",
+  "Kalleh кілегейі",
+  "Сливки Kalleh 33%, 1 литр"
+ ],
+ [
+  "input/zhumahan-kilegey/7.jpg",
+  "output/zhumahan/kilegey-7.jpg",
+  "«Виппак» кремі",
+  "Крем «Виппак» на растительных маслах, 1 л"
+ ],
+ [
+  "input/zhumahan-kilegey/8.jpg",
+  "output/zhumahan/kilegey-8.jpg",
+  "«Беллария» кремі",
+  "Крем «Беллария» для тортов и десертов"
+ ],
+ [
+  "input/zhumahan-kilegey/9.jpg",
+  "output/zhumahan/kilegey-9.jpg",
+  "Master Martini кремі",
+  "Крем Master Martini для готовки, 24%"
+ ]
+]
