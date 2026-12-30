@@ -1,0 +1,10 @@
+{
+ "name": "forel-kartochka",
+ "scenes": [
+  {"kz": "Табиғи форель уылдырығы", "ru": "Натуральная икра форели",
+   "shots": [
+    {"file": "input/zhumahan-ikra/bok1.jpg", "kz": "1 келісі", "ru": "за 1 кг", "price": "66 340", "source": "ценник"},
+    {"file": "input/zhumahan-ikra/cennik-rot.jpg", "kz": "0,140 кг қорапша", "ru": "коробочка 0,140 кг", "price": "9 288", "source": "ценник"}
+   ]}
+ ]
+}
