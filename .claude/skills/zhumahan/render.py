@@ -94,7 +94,7 @@ class Video:
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
-        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'atempo={self.s.get("tempo",1)}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
         return np.frombuffer(raw,np.int16).astype(float)/32768
 
     def source(self,shot,lt):
@@ -216,7 +216,7 @@ class Video:
         for k in range(1,len(self.durs)): add(self.starts[k],pl(1568,.6),.2)
         m=m[:N]*np.minimum(1,(self.dur-np.arange(N)/SR)/1.3); m/=max(np.abs(m).max(),1e-9)
         v=v[:N]
-        if np.abs(v).max()>0: mix=v/np.abs(v).max()*.85+m*.15
+        if np.abs(v).max()>0: mix=v/np.abs(v).max()*.85+m*self.s.get('music_volume',.15)
         else: mix=m*.85
         mix/=max(1,np.abs(mix).max()/.95)
         with wave.open(path,'wb') as w:
