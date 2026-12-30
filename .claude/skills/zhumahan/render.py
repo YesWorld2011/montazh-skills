@@ -71,7 +71,7 @@ class Video:
         self.theme=s.get('music','calm')
         self.beat=60/BPM[self.theme]
         self.cache={}
-        self.voices=[self.tts(sc.get('voice')) if with_voice else None for sc in s['scenes']]
+        self.voices=[(self.original(sc) if sc.get('sound') else self.tts(sc.get('voice'))) if with_voice else None for sc in s['scenes']]
         durs=[]
         for sc,v in zip(s['scenes'],self.voices):
             per={'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]
@@ -97,6 +97,20 @@ class Video:
         raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
         return np.frombuffer(raw,np.int16).astype(float)/32768
 
+    def original(self,sc):
+        """Свой звук из клипа (sound: [с, по] в секундах), очищенный от шума."""
+        a,b=sc['sound']; path=os.path.join(ROOT,sc['shots'][0]['file'])
+        key=hashlib.md5(f'{path}{a}{b}'.encode()).hexdigest()[:12]
+        src,f=f'{self.work}/orig_{key}.wav',f'{self.work}/clean_{key}.mp3'
+        if not os.path.exists(f):
+            subprocess.run(['ffmpeg','-v','error','-y','-ss',str(a),'-to',str(b),'-i',path,'-vn','-ac','1','-ar',str(SR),src],check=True)
+            part=f'{f}.part'
+            subprocess.run(['curl','-sf','-X','POST','https://api.elevenlabs.io/v1/audio-isolation','-F',f'audio=@{src}','-o',part],check=True)
+            os.rename(part,f)
+        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f'highpass=f=80,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.05,afade=t=out:st={b-a-0.1:.2f}:d=0.1',
+            '-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+        return np.frombuffer(raw,np.int16).astype(float)/32768
+
     def source(self,shot,lt):
         path=os.path.join(ROOT,shot['file'])
         if path.lower().endswith(('.mp4','.mov','.m4v','.3gp')):
@@ -117,6 +131,8 @@ class Video:
 
     def picture(self,shot,j,lt,d):
         a=self.source(shot,lt); p=min(lt/d,1)
+        if shot.get('crop'):   # [x0,y0,x1,y1] в долях кадра
+            x0,y0,x1,y1=shot['crop']; a=a.crop((int(x0*a.width),int(y0*a.height),int(x1*a.width),int(y1*a.height)))
         if shot.get('mode','full')=='full':
             z=1.03+.1*(p if j%2 else 1-p); k=max(W/a.width,H/a.height)*z; bw,bh=W/k,H/k
             return a.resize((W,H),Image.BICUBIC,box=((a.width-bw)/2,(a.height-bh)/2,(a.width+bw)/2,(a.height+bh)/2))
@@ -308,7 +324,8 @@ def main():
         n=len(video.durs); g=Image.new('RGB',(360*n,640))
         for k in range(n): g.paste(video.frame(float(video.starts[k]+video.durs[k]*.6)).resize((360,640)),(k*360,0))
         g.save(f'{work}/sheet.jpg'); print('Лист кадров:',f'{work}/sheet.jpg'); return
-    if video.dur>30: sys.exit(f'Ролик {video.dur:.1f} с — длиннее 30 с. Уберите сцены или сократите озвучку.')
+    mx=s.get('max_dur',30)
+    if video.dur>mx: sys.exit(f'Ролик {video.dur:.1f} с — длиннее {mx} с. Уберите сцены или сократите озвучку.')
     video.audio(f'{work}/mix.wav')
     os.makedirs(os.path.join(ROOT,'output/zhumahan'),exist_ok=True)
     out=os.path.join(ROOT,'output/zhumahan',s['name']+'.mp4')
