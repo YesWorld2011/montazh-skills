@@ -84,6 +84,37 @@ class Video:
         sh[...,3]=(np.clip((y-1340)/380,0,1)*215+np.clip((330-y)/330,0,1)*150)[:,None].astype(np.uint8)
         self.shade=Image.fromarray(sh)
         self.flakes=np.random.default_rng(2).random((60,3))
+        if self.theme=='newyear': self.fir=self.branches()
+
+    def branches(self):
+        """Еловые ветки в верхних углах."""
+        im=Image.new('RGBA',(W,520),(0,0,0,0)); dr=ImageDraw.Draw(im); rng=np.random.default_rng(5)
+        for x0,side in ((0,1),(W,-1)):
+            for ex,ey in ((300,40),(230,190),(90,330)):
+                for i in range(70):
+                    p=i/70; x=x0+side*ex*p; y=(ey*p*p+ey*p)/2
+                    for s in (-1,1):
+                        ln=(1-p*.6)*rng.uniform(45,80); ang=np.arctan2(ey,side*ex)+s*rng.uniform(.5,1.1)
+                        col=(int(rng.uniform(8,40)),int(rng.uniform(95,160)),int(rng.uniform(45,80)),255)
+                        dr.line((x,y,x+ln*np.cos(ang),y+ln*np.sin(ang)),fill=col,width=4)
+            for bx,by,col in ((150,120,(214,40,48)),(60,260,(240,190,60))):
+                cx=x0+side*bx
+                dr.ellipse((cx-34,by-34,cx+34,by+34),fill=col,outline=(255,235,180),width=3)
+                dr.ellipse((cx-18,by-22,cx-4,by-8),fill=(255,255,255,210))
+        return im
+
+    def holiday(self,c,dr,t):
+        c.alpha_composite(self.fir)
+        cols=((255,80,70),(255,210,60),(90,200,255),(120,255,140))
+        pts=[(x,28+34*abs(np.sin(x/W*np.pi*4))) for x in range(0,W+1,12)]
+        dr.line(pts,fill=(20,60,35),width=5)
+        for i,(x,y) in enumerate(pts[3::6]):
+            col=cols[i%4]; on=(int(t*2.5)+i)%3
+            if on:
+                for r,al in ((30,45),(21,80)):
+                    g=Image.new('RGBA',(2*r,2*r),(0,0,0,0)); ImageDraw.Draw(g).ellipse((0,0,2*r-1,2*r-1),fill=col+(al,))
+                    c.alpha_composite(g,(max(int(x-r),0),max(int(y+14-r),0)))
+            dr.ellipse((x-11,y,x+11,y+30),fill=col if on else tuple(v//2 for v in col))
 
     def tts(self,text):
         if not text: return None
@@ -182,6 +213,7 @@ class Video:
             for x,y,z in self.flakes:
                 px=(x*W+30*np.sin(t+z*9))%W; py=(y*H+t*(60+120*z))%H; r=3+5*z
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
+        if self.theme=='newyear': self.holiday(c,dr,t)
         # плашка с названием
         dr.rounded_rectangle((250,70,830,240),60,fill=(20,128,62),outline=(240,200,90),width=4)
         ru=self.s.get('lang')=='ru'
@@ -198,10 +230,15 @@ class Video:
             if z>.05:
                 b=b.resize((int(tw*z),int(180*z)),Image.BICUBIC).rotate(-5,expand=True,resample=Image.BICUBIC)
                 c.alpha_composite(b,(int(W-40-tw/2-b.width/2),int(1400-b.height/2)))
+        if self.theme=='newyear':
+            dr.rounded_rectangle((140,262,940,362),50,fill=(255,250,235),outline=(240,200,90),width=6)
+            dr.text((540,296),'ЖАҢА ЖЫЛ ҚҰТТЫ БОЛСЫН!',font=font('Black',42),fill=(10,92,46),anchor='mm')
+            dr.text((540,338),'С Новым годом!',font=font('SemiBold',30),fill=(185,30,40),anchor='mm')
         if self.s.get('until') and k==len(self.durs)-1:   # срок цен — отдельной плашкой
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
-            dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
-            dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(10,92,46),anchor='mm')
+            dy=120 if self.theme=='newyear' else 0
+            dr.rounded_rectangle((270,260+dy,810,340+dy),40,fill=(255,255,255),outline=(240,200,90),width=4)
+            dr.text((540,300+dy),f'{day} дейін · до {day}',font=font('Black',40),fill=(10,92,46),anchor='mm')
         self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 

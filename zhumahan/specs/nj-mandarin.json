@@ -1,0 +1,18 @@
+{
+  "music": "newyear",
+  "scenes": [
+    {
+      "kz": "Жаңа жылдың иісі — мандарин",
+      "ru": "Мандарины — запах Нового года",
+      "voice": "Жаңа жылдың иісі, мандарин! «Жұмахан» супермаркетінде.",
+      "shots": [
+        {
+          "file": "input/zhumahan-4/mandarin.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/mandarin-ruka.jpg"
+        }
+      ]
+    }
+  ]
+}
