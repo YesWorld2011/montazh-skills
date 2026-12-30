@@ -1,0 +1,26 @@
+{
+  "music": "newyear",
+  "scenes": [
+    {
+      "kz": "Тапаган: сладкий и сочный",
+      "ru": "С лёгкой кислинкой — вкус праздника",
+      "voice": "[softly] А это мандарин тапаган. Сладкий, с лёгкой кислинкой, очень сочный и ароматный. [warmly] Настоящий вкус Нового года!",
+      "shots": [
+        {
+          "file": "input/zhumahan-3/21203.mp4",
+          "start": 3.0,
+          "price": "1250",
+          "source": "ценник"
+        },
+        {
+          "file": "input/zhumahan-3/21203.mp4",
+          "start": 15.5,
+          "price": "1250",
+          "source": "ценник"
+        }
+      ]
+    }
+  ],
+  "lang": "ru",
+  "voice_id": "ymDCYd8puC7gYjxIamPt"
+}

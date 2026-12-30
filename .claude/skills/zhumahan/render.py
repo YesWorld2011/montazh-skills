@@ -69,6 +69,7 @@ class Video:
     def __init__(self,s,work,with_voice):
         self.s,self.work=s,work
         self.theme=s.get('music','calm')
+        self.voice=s.get('voice_id',VOICE)
         self.beat=60/BPM[self.theme]
         self.cache={}
         self.voices=[(self.original(sc) if sc.get('sound') else self.tts(sc.get('voice'))) if with_voice else None for sc in s['scenes']]
@@ -118,10 +119,10 @@ class Video:
 
     def tts(self,text):
         if not text: return None
-        key=hashlib.md5((VOICE+text).encode()).hexdigest()[:12]
+        key=hashlib.md5((self.voice+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
         if not os.path.exists(f):
-            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
+            r=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{self.voice}?output_format=mp3_44100_128',
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
@@ -232,8 +233,10 @@ class Video:
                 c.alpha_composite(b,(int(W-40-tw/2-b.width/2),int(1400-b.height/2)))
         if self.theme=='newyear':
             dr.rounded_rectangle((140,262,940,362),50,fill=(255,250,235),outline=(240,200,90),width=6)
-            dr.text((540,296),'ЖАҢА ЖЫЛ ҚҰТТЫ БОЛСЫН!',font=font('Black',42),fill=(10,92,46),anchor='mm')
-            dr.text((540,338),'С Новым годом!',font=font('SemiBold',30),fill=(185,30,40),anchor='mm')
+            big,small='ЖАҢА ЖЫЛ ҚҰТТЫ БОЛСЫН!','С Новым годом!'
+            if self.s.get('lang')=='ru': big,small='С НОВЫМ ГОДОМ!','Жаңа жыл құтты болсын!'
+            dr.text((540,296),big,font=font('Black',42),fill=(10,92,46),anchor='mm')
+            dr.text((540,338),small,font=font('SemiBold',30),fill=(185,30,40),anchor='mm')
         if self.s.get('until') and k==len(self.durs)-1:   # срок цен — отдельной плашкой
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dy=120 if self.theme=='newyear' else 0
