@@ -15,6 +15,10 @@ W,H,FPS,SR=1080,1920,30,44100
 VOICE='biokABXKofsvZPlKbROC'   # Azhar, женский, казахский
 BPM={'calm':112,'bright':132,'newyear':120}
 
+def prep_elevenlabs_text(text):
+    # отдельное слово «хе» озвучка читает неверно, пишем ей «хье» (на экране остаётся «Хе»)
+    return re.sub(r"\bхе\b","хье",text,flags=re.IGNORECASE)
+
 def load(path):
     s=json.load(open(path,encoding='utf-8'))
     s['name']=s.get('name') or os.path.splitext(os.path.basename(path))[0]
@@ -88,6 +92,7 @@ class Video:
 
     def tts(self,text):
         if not text: return None
+        text=prep_elevenlabs_text(text)
         key=hashlib.md5((self.voice+text).encode()).hexdigest()[:12]
         f=f'{self.work}/voice_{key}.mp3'
         if not os.path.exists(f):
