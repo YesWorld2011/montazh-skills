@@ -105,7 +105,7 @@ class Video:
             if d not in self.cache:
                 os.makedirs(d,exist_ok=True)
                 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t','12','-i',path,
-                    '-vf',f'fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
+                    '-vf',f'fps={FPS},scale=1920:1920:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
                 self.cache[d]=sorted(glob.glob(f'{d}/*.jpg'))
                 if not self.cache[d]: sys.exit(f'Из клипа {shot["file"]} не получилось кадров (проверьте start)')
             fr=self.cache[d]
@@ -165,6 +165,14 @@ class Video:
             for x,y,z in self.flakes:
                 px=(x*W+30*np.sin(t+z*9))%W; py=(y*H+t*(60+120*z))%H; r=3+5*z
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
+        if self.s.get('garland'):   # гирлянда с мигающими огоньками
+            cols=[(255,70,60),(255,212,10),(70,200,255),(120,255,120)]
+            pts=[(x,18+34*abs(np.sin(np.pi*x/360))) for x in range(0,W+1,12)]
+            dr.line(pts,fill=(20,90,45),width=6)
+            for i,x in enumerate(range(45,W,90)):
+                y=18+34*abs(np.sin(np.pi*x/360))+18; col=cols[(i+int(t*3))%4]
+                dr.ellipse((x-19,y-19,x+19,y+23),fill=col+(70,))
+                dr.ellipse((x-11,y-11,x+11,y+15),fill=col,outline='white',width=2)
         # плашка с названием
         dr.rounded_rectangle((250,70,830,240),60,fill=(20,128,62),outline=(240,200,90),width=4)
         ru=self.s.get('lang')=='ru'
