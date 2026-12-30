@@ -74,13 +74,14 @@ class Video:
         self.s,self.work=s,work
         self.theme=s.get('music','calm')
         self.voice=s.get('voice_id',VOICE)
+        self.speed=s.get('speed',1.0)
         self.beat=60/BPM[self.theme]
         self.cache={}
         self.voices=[self.tts(sc.get('voice')) if with_voice else None for sc in s['scenes']]
         durs=[]
         for sc,v in zip(s['scenes'],self.voices):
             per={'calm':1.25,'bright':.6,'newyear':1.4}[self.theme]
-            need=max(len(sc['shots'])*per,2.5, len(v)/SR+.45 if v is not None else 0)
+            need=max(len(sc['shots'])*per/self.speed,2.5/self.speed, len(v)/SR+.45 if v is not None else 0)
             durs.append(float(np.ceil(need/(self.beat/2))*(self.beat/2)))
         durs[-1]+=1.0
         self.durs=durs; self.starts=np.cumsum([0]+durs); self.dur=float(self.starts[-1])
@@ -100,7 +101,7 @@ class Video:
                 json.dumps({'text':text,'model_id':'eleven_v4'}).encode(),{'Content-Type':'application/json'})
             data=urllib.request.urlopen(r,timeout=300).read()
             open(f,'wb').write(data)
-        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+        raw=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',f"atempo={self.speed}",'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
         return np.frombuffer(raw,np.int16).astype(float)/32768
 
     def source(self,shot,lt):

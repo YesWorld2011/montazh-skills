@@ -1,0 +1,101 @@
+{
+ "music": "calm",
+ "lang": "ru",
+ "voice_id": "biokABXKofsvZPlKbROC",
+ "scenes": [
+  {
+   "kz": "Бізде тағы мынадай салаттар бар",
+   "ru": "У нас ещё такие салаты",
+   "voice": "У нас ещё такие салаты.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/tubs1.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Балық хе",
+   "ru": "Хе из рыбы",
+   "voice": "Хе из рыбы.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/fish.mp4"
+    }
+   ]
+  },
+  {
+   "kz": "Тауық хе",
+   "ru": "Хе из курицы",
+   "voice": "Хе из курицы.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/chicken.mp4"
+    }
+   ]
+  },
+  {
+   "kz": "Қарын хе",
+   "ru": "Хе из патрахи",
+   "voice": "Хе из потроха́.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/patraha.mp4"
+    }
+   ]
+  },
+  {
+   "kz": "Баклажан салаты",
+   "ru": "Салат из баклажанов",
+   "voice": "Салат из баклажанов.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/eggplant.mp4"
+    }
+   ]
+  },
+  {
+   "kz": "Маринадталған шампиньон",
+   "ru": "Маринованные шампиньоны",
+   "voice": "Маринованные шампиньоны.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/mushroom.mp4"
+    }
+   ]
+  },
+  {
+   "kz": "Бауыр салаты",
+   "ru": "Салат из печени",
+   "voice": "Салат из печени.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/liver.mp4"
+    }
+   ]
+  },
+  {
+   "kz": "Ашытылған қырыққабат",
+   "ru": "Квашеная капуста",
+   "voice": "Квашеная капуста.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/cabbage.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "Сіздер үшін ыңғайлы ыдыста",
+   "ru": "В удобных контейнерах — специально для вас",
+   "voice": "Мы их расфасовали по таким удобным контейнерам специально для вас, чтобы было удобно.",
+   "shots": [
+    {
+     "file": "input/zhumahan-salad/tub.mp4"
+    },
+    {
+     "file": "input/zhumahan-salad/tubs2.jpg"
+    }
+   ]
+  }
+ ],
+ "speed": 1.12
+}
