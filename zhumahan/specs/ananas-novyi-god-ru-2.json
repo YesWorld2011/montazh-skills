@@ -1,0 +1,61 @@
+{
+ "name": "ananas-novyi-god-ru-2",
+ "music": "newyear",
+ "garland": true,
+ "scenes": [
+  {
+   "kz": "Главный фрукт — мандарин? А вот и нет!",
+   "ru": "",
+   "voice": "[excited] Думали, главный фрукт Нового года — мандарин? А вот и нет!",
+   "shots": [
+    {
+     "file": "input/ananas/vedushaya.mp4",
+     "start": 4.4
+    }
+   ]
+  },
+  {
+   "kz": "Чтобы водились деньги, а стол ломился",
+   "ru": "",
+   "voice": "Если хотите, чтобы в новом году водились деньги, а стол ломился от изобилия,",
+   "shots": [
+    {
+     "file": "input/ananas/polka.mp4",
+     "start": 0.0
+    }
+   ]
+  },
+  {
+   "kz": "Поставьте на стол ананас — символ богатства и успеха",
+   "ru": "",
+   "voice": "обязательно поставьте на него ананас! Это главный символ богатства и успеха.",
+   "shots": [
+    {
+     "file": "input/ananas/vedushaya.mp4",
+     "start": 6.6
+    },
+    {
+     "file": "input/ananas/polka.mp4",
+     "start": 1.2
+    }
+   ]
+  },
+  {
+   "kz": "Пусть ваш год будет золотым!",
+   "ru": "",
+   "voice": "[excited] Берите самые спелые и сладкие у нас, успейте до боя курантов, и пусть ваш год будет по-настоящему золотым!",
+   "shots": [
+    {
+     "file": "input/ananas/vedushaya.mp4",
+     "start": 0.8
+    },
+    {
+     "file": "input/ananas/polka.mp4",
+     "start": 3.4
+    }
+   ]
+  }
+ ],
+ "lang": "ru",
+ "voice_id": "gedzfqL7OGdPbwm0ynTP"
+}
