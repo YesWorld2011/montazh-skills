@@ -1,0 +1,46 @@
+{
+ "name": "limon-novyi-god-ru-2",
+ "lang": "ru",
+ "music": "newyear",
+ "garland": true,
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "scenes": [
+  {
+   "kz": "Зачем лимон на новогоднем столе?",
+   "ru": "",
+   "voice": "А вы знаете, зачем нам лимон в новогоднюю ночь?",
+   "shots": [
+    {
+     "file": "input/ananas/limon1.mp4",
+     "start": 3.2
+    }
+   ]
+  },
+  {
+   "kz": "К рыбе, в салат и в горячий чай",
+   "ru": "",
+   "voice": "К рыбе, в салат и в горячий чай.",
+   "shots": [
+    {
+     "file": "input/ananas/limon2.mp4",
+     "start": 0
+    },
+    {
+     "file": "input/ananas/limon1.mp4",
+     "start": 6.5
+    }
+   ]
+  },
+  {
+   "kz": "Праздник станет ещё ярче!",
+   "ru": "",
+   "voice": "Яркий, свежий, ароматный. Праздник станет ещё ярче!",
+   "shots": [
+    {
+     "file": "input/ananas/limon1.mp4",
+     "start": 0.0
+    }
+   ]
+  }
+ ]
+}
