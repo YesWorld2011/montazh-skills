@@ -1,0 +1,65 @@
+{
+ "name": "sladosti-novyi-god-ru",
+ "lang": "ru",
+ "music": "newyear",
+ "garland": true,
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "scenes": [
+  {
+   "kz": "Сублимированный йогурт",
+   "ru": "",
+   "voice": "[softly][calm] А для сладкоежек — разноцветный сублимированный йогурт.",
+   "shots": [
+    {
+     "file": "input/ananas/sladosti.mp4",
+     "start": 4.8,
+     "price": "2500",
+     "source": "ценник"
+    },
+    {
+     "file": "input/ananas/sladosti.mp4",
+     "start": 4.8,
+     "price": "2500",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "И свежие ягоды",
+   "ru": "",
+   "voice": "[softly][calm] И свежие ягоды: клубника, голубика и не только.",
+   "shots": [
+    {
+     "file": "input/ananas/sladosti.mp4",
+     "start": 8.0
+    },
+    {
+     "file": "input/ananas/sladosti.mp4",
+     "start": 10.9
+    }
+   ]
+  },
+  {
+   "kz": "Пепино — на вкус как дыня",
+   "ru": "",
+   "voice": "[softly][calm] А это пепино. По вкусу он напоминает дыню.",
+   "shots": [
+    {
+     "file": "input/ananas/sladosti.mp4",
+     "start": 14.3
+    }
+   ]
+  },
+  {
+   "kz": "Собирайте праздничный стол!",
+   "ru": "",
+   "voice": "[softly][calm] Собирайте праздничный стол. Ждём вас!",
+   "shots": [
+    {
+     "file": "input/ananas/sladosti.mp4",
+     "start": 0.3
+    }
+   ]
+  }
+ ]
+}
