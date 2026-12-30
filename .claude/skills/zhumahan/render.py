@@ -32,7 +32,7 @@ def check(s):
     if not s.get('scenes'): err.append('нет ни одной сцены')
     texts=[]
     for n,sc in enumerate(s.get('scenes',[]),1):
-        for key in ('kz','ru'):
+        for key in (('kz',) if s.get('lang')=='ru' else ('kz','ru')):   # lang=ru: крупная надпись в kz уже по-русски
             if not sc.get(key): err.append(f'сцена {n}: нет надписи {key}')
         texts+=[(n,k,sc.get(k,'')) for k in ('kz','ru','voice')]
         texts+=[(n,'подпись товара',sh.get(k,'')) for sh in sc.get('shots',[]) for k in ('kz','ru')]
@@ -193,7 +193,7 @@ class Video:
             day=datetime.date.fromisoformat(self.s['until']).strftime('%d.%m')
             dr.rounded_rectangle((270,260,810,340),40,fill=(255,255,255),outline=(240,200,90),width=4)
             dr.text((540,300),f'{day} дейін · до {day}',font=font('Black',40),fill=(10,92,46),anchor='mm')
-        self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
+        self.captions(dr,sc['kz'],sc.get('ru',''),(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
     def audio(self,path):
