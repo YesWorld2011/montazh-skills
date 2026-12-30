@@ -1,0 +1,18 @@
+{
+ "name": "erkezhan-gulnar",
+ "music": "bright",
+ "scenes": [
+  {"kz": "Бізде Еркежан мен Гүлнар апай!", "ru": "У нас Еркежан и Гульнар апай!",
+   "voice": "[excited] Бізде Еркежан мен Гүлнар апай жүр!",
+   "shots": [{"file": "input/zhumahan-3/c.mp4", "start": 1.0}]},
+  {"kz": "Дастарханға таңдап жатыр", "ru": "Выбирают к столу",
+   "voice": "Дастарханға керегін таңдап жатыр.",
+   "shots": [{"file": "input/zhumahan-3/a.mp4", "start": 1.4}]},
+  {"kz": "Үйге керектің бәрі бар", "ru": "Есть всё для дома",
+   "voice": "Үйге керектің бәрі бір жерде.",
+   "shots": [{"file": "input/zhumahan-3/b.mp4", "start": 0.2}, {"file": "input/zhumahan-3/p.jpg"}]},
+  {"kz": "Сіздерді де күтеміз!", "ru": "Ждём и вас!",
+   "voice": "[excited] «Жұмахан» супермаркетіне келіңіздер!",
+   "shots": [{"file": "input/zhumahan-3/c.mp4", "start": 0.0}]}
+ ]
+}
