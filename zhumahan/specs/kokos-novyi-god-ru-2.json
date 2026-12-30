@@ -1,0 +1,42 @@
+{
+ "name": "kokos-novyi-god-ru-2",
+ "lang": "ru",
+ "music": "newyear",
+ "garland": true,
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "scenes": [
+  {
+   "kz": "А ещё у нас есть... кокос!",
+   "ru": "",
+   "voice": "[softly][calm] А ещё у нас есть... питьевой кокос!",
+   "shots": [
+    {
+     "file": "input/ananas/kokos.mp4",
+     "start": 11.3
+    }
+   ]
+  },
+  {
+   "kz": "Открывается за 5 шагов",
+   "ru": "",
+   "voice": "[softly][calm] Открыть легко: пять шагов, подсказка на упаковке.",
+   "shots": [
+    {
+     "file": "input/ananas/kokos.mp4",
+     "start": 12.2
+    }
+   ]
+  },
+  {
+   "kz": "Удивите гостей в Новый год!",
+   "ru": "",
+   "voice": "[softly][calm] Удивите гостей в новогоднюю ночь!",
+   "shots": [
+    {
+     "file": "input/ananas/kokos.mp4",
+     "start": 7.4
+    }
+   ]
+  }
+ ]
+}
