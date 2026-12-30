@@ -1,0 +1,67 @@
+{
+ "name": "asem-dastarkhan",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Мерекелік дастарханға дайын!",
+   "ru": "Готово к праздничному столу!",
+   "voice": "[excited] Мерекелік дастарханға дайын тағамдар! Бәрін Әсем дайындайды.",
+   "shots": [
+    {
+     "file": "input/zhumahan-asem/vitrina.mp4",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Фунчоза",
+   "ru": "Фунчоза с мясом и овощами",
+   "voice": "Ет пен көкөніс қосылған фунчоза — 1300 теңге.",
+   "shots": [
+    {
+     "file": "input/zhumahan-asem/funchoza.jpg",
+     "price": "1 300",
+     "source": "пользователь"
+    }
+   ]
+  },
+  {
+   "kz": "Шуба салаты",
+   "ru": "Селёдка под шубой",
+   "voice": "Шуба салаты — 1300 теңге.",
+   "shots": [
+    {
+     "file": "input/zhumahan-asem/shuba.jpg",
+     "mode": "card",
+     "price": "1 300",
+     "source": "пользователь"
+    }
+   ]
+  },
+  {
+   "kz": "Холодец",
+   "ru": "Домашний холодец к столу",
+   "voice": "Холодец — 1320 теңге.",
+   "shots": [
+    {
+     "file": "input/zhumahan-asem/holodec.jpg",
+     "mode": "card",
+     "price": "1 320",
+     "source": "пользователь"
+    }
+   ]
+  },
+  {
+   "kz": "Өте дәмді! Келіңіздер!",
+   "ru": "Очень вкусно! Приходите!",
+   "voice": "[excited] Өте дәмді! «Жұмахан» супермаркетіне келіңіздер!",
+   "shots": [
+    {
+     "file": "input/zhumahan-asem/vitrina.mp4",
+     "mode": "card",
+     "start": 1.2
+    }
+   ]
+  }
+ ]
+}

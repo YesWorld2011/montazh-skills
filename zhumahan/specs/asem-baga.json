@@ -1,0 +1,35 @@
+{
+ "name": "asem-baga",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Әсемнің дайын тағамдары",
+   "ru": "Готовые блюда от Асем",
+   "shots": [
+    {
+     "file": "input/zhumahan-asem/funchoza.jpg",
+     "price": "1 300",
+     "source": "пользователь",
+     "kz": "Фунчоза",
+     "ru": "Фунчоза"
+    },
+    {
+     "file": "input/zhumahan-asem/shuba.jpg",
+     "mode": "card",
+     "price": "1 300",
+     "source": "пользователь",
+     "kz": "Шуба салаты",
+     "ru": "Селёдка под шубой"
+    },
+    {
+     "file": "input/zhumahan-asem/holodec.jpg",
+     "mode": "card",
+     "price": "1 320",
+     "source": "пользователь",
+     "kz": "Холодец",
+     "ru": "Холодец"
+    }
+   ]
+  }
+ ]
+}
