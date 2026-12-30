@@ -1,0 +1,31 @@
+{
+ "name": "samal-torttar",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Мерекелік торттар",
+   "ru": "Праздничные торты",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20860.jpg",
+     "price": "5 700",
+     "source": "ценник",
+     "kz": "Қызыл торт",
+     "ru": "Красный торт"
+    },
+    {
+     "file": "input/zhumahan-samal/20850.jpg",
+     "price": "5 700",
+     "source": "ценник",
+     "kz": "Шоколадты торт",
+     "ru": "Шоколадный торт"
+    },
+    {
+     "file": "input/zhumahan-samal/20858.jpg",
+     "kz": "Жасыл торт",
+     "ru": "Зелёный торт"
+    }
+   ]
+  }
+ ]
+}

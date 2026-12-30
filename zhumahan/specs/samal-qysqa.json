@@ -1,0 +1,69 @@
+{
+ "name": "samal-qysqa",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңажылдық торттар",
+   "ru": "Новогодние торты",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20860.jpg",
+     "price": "5 700",
+     "source": "ценник"
+    }
+   ],
+   "voice": "[excited] Жаңажылдық торттар келді! Бағасы 5700 теңге."
+  },
+  {
+   "kz": "Самал торттары",
+   "ru": "Торты «Самал»",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20850.jpg",
+     "price": "5 700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/20858.jpg"
+    }
+   ],
+   "voice": "Самалдың торттары дастарханға сән береді."
+  },
+  {
+   "kz": "Шығыс бәліші",
+   "ru": "Пирог «Восточный»",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20856.jpg",
+     "price": "3 500",
+     "source": "ценник"
+    }
+   ],
+   "voice": "Шығыс бәліші 3500 теңге."
+  },
+  {
+   "kz": "Меренгі рулеті",
+   "ru": "Меренговый рулет",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20852.jpg",
+     "price": "4 050",
+     "source": "ценник"
+    }
+   ],
+   "voice": "Меренгі рулеті 4050 теңге."
+  },
+  {
+   "kz": "Түтікшелер",
+   "ru": "Трубочки",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20854.jpg",
+     "price": "2 500",
+     "source": "ценник"
+    }
+   ],
+   "voice": "Түтікшелер 2500 теңге. Келіңіздер!"
+  }
+ ]
+}

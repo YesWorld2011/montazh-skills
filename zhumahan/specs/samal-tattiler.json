@@ -1,0 +1,33 @@
+{
+ "name": "samal-tattiler",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Шайға тәттілер",
+   "ru": "Сладости к чаю",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/20856.jpg",
+     "price": "3 500",
+     "source": "ценник",
+     "kz": "Шығыс бәліші",
+     "ru": "Пирог «Восточный»"
+    },
+    {
+     "file": "input/zhumahan-samal/20852.jpg",
+     "price": "4 050",
+     "source": "ценник",
+     "kz": "Меренгі рулеті",
+     "ru": "Меренговый рулет"
+    },
+    {
+     "file": "input/zhumahan-samal/20854.jpg",
+     "price": "2 500",
+     "source": "ценник",
+     "kz": "Түтікшелер",
+     "ru": "Трубочки"
+    }
+   ]
+  }
+ ]
+}
