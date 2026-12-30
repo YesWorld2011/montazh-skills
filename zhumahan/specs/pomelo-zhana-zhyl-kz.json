@@ -1,0 +1,83 @@
+{
+ "name": "pomelo-zhana-zhyl-kz",
+ "music": "newyear",
+ "garland": true,
+ "speed": 1.1,
+ "scenes": [
+  {
+   "kz": "Жаңа жылға помело!",
+   "ru": "Помело к Новому году — несколько видов",
+   "voice": "Жаңа жылға помело! Бізде оның бірнеше түрі бар.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 5.8
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 3.9
+    }
+   ]
+  },
+  {
+   "kz": "Бал помелосы",
+   "ru": "Медовый помело (Honey Pomelo)",
+   "voice": "Біріншісі, тор қаптамадағы ірі бал помелосы.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 5.7
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 6.0
+    }
+   ]
+  },
+  {
+   "kz": "Қызыл помело",
+   "ru": "Красный помело — с красной мякотью",
+   "voice": "Екіншісі, іші қып-қызыл, шырынды қызыл помело.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 3.8
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 4.2
+    }
+   ]
+  },
+  {
+   "kz": "«Алтын жұмыртқа» помелосы",
+   "ru": "«Золотое яйцо» в подарочном пакете",
+   "voice": "Үшіншісі, алтын түсті сыйлық қапшығындағы «алтын жұмыртқа» помелосы.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 0.8
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 8.7
+    }
+   ]
+  },
+  {
+   "kz": "Дастарханға да, сыйлыққа да!",
+   "ru": "И на стол, и в подарок!",
+   "voice": "Дастарханға да, сыйлыққа да жарайды. Келіңіздер!",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 8.7
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 1.0
+    }
+   ]
+  }
+ ]
+}
