@@ -1,0 +1,36 @@
+{
+ "name": "samal-tattiler",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Шайға тәтті",
+   "ru": "К чаю от Самал",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/rulet.jpg",
+     "mode": "card",
+     "kz": "Меренгалы рулет",
+     "ru": "Меренговый рулет",
+     "price": "4 050",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/trubki.jpg",
+     "mode": "card",
+     "kz": "Түтікшелер",
+     "ru": "Трубочки",
+     "price": "2 500",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/pirog.jpg",
+     "mode": "card",
+     "kz": "«Восточный» пирогы",
+     "ru": "Пирог «Восточный»",
+     "price": "3 500",
+     "source": "ценник"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "name": "samal-rolik",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Самалдың торттары",
+   "ru": "Торты от Самал",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/choco.jpg",
+     "mode": "card",
+     "kz": "Шоколад торты",
+     "ru": "Шоколадный торт",
+     "price": "5 700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/red.jpg",
+     "mode": "card",
+     "kz": "Жаңажылдық торт",
+     "ru": "Новогодний торт",
+     "price": "5 700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/green.jpg",
+     "mode": "card",
+     "kz": "Аққала торты",
+     "ru": "Торт со снеговиком"
+    }
+   ],
+   "voice": "[excited] Самалдың мерекелік торттары!"
+  },
+  {
+   "kz": "Меренгалы рулет",
+   "ru": "Меренговый рулет",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/rulet.jpg",
+     "mode": "card",
+     "kz": "Меренгалы рулет",
+     "ru": "Меренговый рулет",
+     "price": "4 050",
+     "source": "ценник"
+    }
+   ],
+   "voice": "Меренгалы рулет."
+  },
+  {
+   "kz": "Түтікшелер",
+   "ru": "Трубочки",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/trubki.jpg",
+     "mode": "card",
+     "kz": "Түтікшелер",
+     "ru": "Трубочки",
+     "price": "2 500",
+     "source": "ценник"
+    }
+   ],
+   "voice": "Кремді түтікшелер."
+  },
+  {
+   "kz": "«Восточный» пирогы",
+   "ru": "Пирог «Восточный»",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/pirog.jpg",
+     "mode": "card",
+     "kz": "«Восточный» пирогы",
+     "ru": "Пирог «Восточный»",
+     "price": "3 500",
+     "source": "ценник"
+    }
+   ],
+   "voice": "[excited] Пирог та бар. Келіңіздер!"
+  }
+ ]
+}

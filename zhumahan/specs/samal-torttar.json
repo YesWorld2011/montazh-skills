@@ -1,0 +1,34 @@
+{
+ "name": "samal-torttar",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Мерекелік торттар",
+   "ru": "Праздничные торты от Самал",
+   "shots": [
+    {
+     "file": "input/zhumahan-samal/choco.jpg",
+     "mode": "card",
+     "kz": "Шоколад торты",
+     "ru": "Шоколадный торт",
+     "price": "5 700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/red.jpg",
+     "mode": "card",
+     "kz": "Жаңажылдық торт",
+     "ru": "Новогодний торт",
+     "price": "5 700",
+     "source": "ценник"
+    },
+    {
+     "file": "input/zhumahan-samal/green.jpg",
+     "mode": "card",
+     "kz": "Аққала торты",
+     "ru": "Торт со снеговиком"
+    }
+   ]
+  }
+ ]
+}
