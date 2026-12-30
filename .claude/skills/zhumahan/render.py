@@ -167,8 +167,11 @@ class Video:
                 dr.ellipse((px-r,py-r,px+r,py+r),fill=(255,255,255))
         # плашка с названием
         dr.rounded_rectangle((250,70,830,240),60,fill=(20,128,62),outline=(240,200,90),width=4)
-        dr.text((540,125),'«ЖҰМАХАН»',font=font('Black',62),fill='white',anchor='mm')
-        dr.text((540,195),'СУПЕРМАРКЕТІ',font=font('SemiBold',38),fill=(255,230,170),anchor='mm')
+        ru=self.s.get('lang')=='ru'
+        top=('СУПЕРМАРКЕТ','SemiBold',38,(255,230,170)) if ru else ('«ЖҰМАХАН»','Black',62,'white')
+        low=('«ЖУМАХАН»','Black',62,'white') if ru else ('СУПЕРМАРКЕТІ','SemiBold',38,(255,230,170))
+        for (text,w,size,col),y in ((top,110 if ru else 125),(low,182 if ru else 195)):
+            dr.text((540,y),text,font=font(w,size),fill=col,anchor='mm')
         if shot.get('price'):
             text=f'{shot["price"]} ₸'; f=font('Black',112); tw=int(f.getlength(text))+100
             b=Image.new('RGBA',(tw,180),(0,0,0,0)); bd=ImageDraw.Draw(b)

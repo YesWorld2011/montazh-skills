@@ -1,0 +1,51 @@
+{
+ "name": "nan-tumar",
+ "scenes": [
+  {
+   "kz": "Нан және тоқаш",
+   "ru": "Хлеб и булочки",
+   "shots": [
+    {
+     "file": "input/nan/baton.jpg",
+     "kz": "Батон",
+     "ru": "Батон"
+    },
+    {
+     "file": "input/nan/aroma.jpg",
+     "kz": "«Ароматный» батоны",
+     "ru": "Батон «Ароматный»"
+    },
+    {
+     "file": "input/nan/borod.jpg",
+     "kz": "Бородино наны",
+     "ru": "Хлеб «Бородинский»"
+    },
+    {
+     "file": "input/nan/rye.jpg",
+     "kz": "Қара бидай наны",
+     "ru": "Хлеб «Ржаной»"
+    },
+    {
+     "file": "input/nan/bran.jpg",
+     "kz": "Кебек нан",
+     "ru": "Хлеб отрубной"
+    },
+    {
+     "file": "input/nan/toast.jpg",
+     "kz": "Тост наны",
+     "ru": "Тостовый хлеб"
+    },
+    {
+     "file": "input/nan/burger.jpg",
+     "kz": "Бургер бөлкесі",
+     "ru": "Булочки для бургера"
+    },
+    {
+     "file": "input/nan/hotdog.jpg",
+     "kz": "Хот-дог тоқашы",
+     "ru": "Булочки для хот-дога"
+    }
+   ]
+  }
+ ]
+}

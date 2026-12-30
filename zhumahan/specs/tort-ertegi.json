@@ -1,0 +1,16 @@
+{
+ "name": "tort-ertegi",
+ "scenes": [
+  {
+   "kz": "«Ертегі» бисквитті торты",
+   "ru": "Бисквитный торт «Сказка»",
+   "shots": [
+    {
+     "file": "input/nan/cake.jpg",
+     "kz": "0,400 кг",
+     "ru": "Tumar konditer, Семей"
+    }
+   ]
+  }
+ ]
+}
