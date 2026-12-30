@@ -1,0 +1,47 @@
+{
+ "name": "muzdatylgan",
+ "music": "calm",
+ "scenes": [
+  {
+   "kz": "Мұздатылған өнімдер",
+   "ru": "Замороженные продукты",
+   "shots": [
+    {
+     "file": "input/zhumahan-muz/1.jpg",
+     "kz": "Ірімшік шарлары",
+     "ru": "Сырные шарики"
+    },
+    {
+     "file": "input/zhumahan-muz/2.jpg",
+     "kz": "Картоп шарлары",
+     "ru": "Картофельные шарики Aviko"
+    },
+    {
+     "file": "input/zhumahan-muz/3.jpg",
+     "kz": "Наггетстер",
+     "ru": "Наггетсы"
+    },
+    {
+     "file": "input/zhumahan-muz/4.jpg",
+     "kz": "Краб таяқшалары",
+     "ru": "Крабовые палочки"
+    },
+    {
+     "file": "input/zhumahan-muz/5.jpg",
+     "kz": "Ірімшік таяқшалары",
+     "ru": "Сырные палочки"
+    },
+    {
+     "file": "input/zhumahan-muz/6.jpg",
+     "kz": "Картоп тілімдері",
+     "ru": "Картофель дольками"
+    },
+    {
+     "file": "input/zhumahan-muz/7.jpg",
+     "kz": "Ірімшікті тауық шұжықшалары",
+     "ru": "Куриные колбаски с сыром"
+    }
+   ]
+  }
+ ]
+}
