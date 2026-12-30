@@ -1,0 +1,81 @@
+{
+  "music": "calm",
+  "scenes": [
+    {
+      "kz": "Көкөніс пен жеміс — таңдау өте мол!",
+      "ru": "Свежие овощи и фрукты — очень большой выбор!",
+      "voice": "«Жұмахан» супермаркетінде балғын көкөністер мен жемістердің таңдауы өте мол!",
+      "shots": [
+        {
+          "file": "input/zhumahan-4/perec.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/mandarin.jpg"
+        }
+      ]
+    },
+    {
+      "kz": "Бұрыш, кәді, қызанақ, қияр",
+      "ru": "Перец, кабачки, помидоры, огурцы",
+      "voice": "Бұрыш, кәді, қызанақ, қияр.",
+      "shots": [
+        {
+          "file": "input/zhumahan-4/perec.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/kabachok.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/pomidor.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/ogurec.jpg"
+        }
+      ]
+    },
+    {
+      "kz": "Қарбыз, алма, анар, апельсин, мандарин",
+      "ru": "Арбуз, яблоки, гранат, апельсины, мандарины",
+      "voice": "Қарбыз, алма, анар, апельсин және мандарин.",
+      "shots": [
+        {
+          "file": "input/zhumahan-4/arbuz.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/yabloko.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/granat.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/apelsin.jpg"
+        },
+        {
+          "file": "input/zhumahan-4/mandarin-ruka.jpg"
+        }
+      ]
+    },
+    {
+      "kz": "Маракуйя мен мангостин",
+      "ru": "Маракуйя и мангостин",
+      "voice": "Маракуйя мен мангостин де бар.",
+      "shots": [
+        {
+          "file": "input/zhumahan-4/marakuyya.mp4",
+          "start": 0.5
+        }
+      ]
+    },
+    {
+      "kz": "Келіңіздер! 22:00-ге дейін",
+      "ru": "Приходите! Работаем до 22:00",
+      "voice": "Келіңіздер! Біз кешкі онға дейін жұмыс істейміз.",
+      "shots": [
+        {
+          "file": "input/zhumahan-3/21197.mp4",
+          "start": 0
+        }
+      ]
+    }
+  ]
+}

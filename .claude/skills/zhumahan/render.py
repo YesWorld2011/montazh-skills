@@ -114,12 +114,13 @@ class Video:
     def source(self,shot,lt):
         path=os.path.join(ROOT,shot['file'])
         if path.lower().endswith(('.mp4','.mov','.m4v','.3gp')):
-            key=hashlib.md5(f'{path}{shot.get("start",0)}'.encode()).hexdigest()[:10]
+            speed=shot.get('speed',1)
+            key=hashlib.md5(f'{path}{shot.get("start",0)}{speed}'.encode()).hexdigest()[:10]
             d=f'{self.work}/fr_{key}'
             if d not in self.cache:
                 os.makedirs(d,exist_ok=True)
-                subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t','12','-i',path,
-                    '-vf',f'fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
+                subprocess.run(['ffmpeg','-v','error','-y','-ss',str(shot.get('start',0)),'-t',str(12*speed),'-i',path,
+                    '-vf',f'setpts=PTS/{speed},fps={FPS},scale=1440:1440:force_original_aspect_ratio=decrease','-q:v','3',f'{d}/%04d.jpg'],check=True)
                 self.cache[d]=sorted(glob.glob(f'{d}/*.jpg'))
                 if not self.cache[d]: sys.exit(f'Из клипа {shot["file"]} не получилось кадров (проверьте start)')
             fr=self.cache[d]
