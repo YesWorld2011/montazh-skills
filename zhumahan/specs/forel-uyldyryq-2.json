@@ -1,0 +1,51 @@
+{
+ "name": "forel-uyldyryq-2",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Табиғи форель уылдырығы",
+   "ru": "Натуральная икра форели",
+   "voice": "[calm] [softly] Жаңажылдық дастарханға табиғи қызыл уылдырық. Форель уылдырығы.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ikra/v1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Әр дәні мөлдір",
+   "ru": "Зёрнышко к зёрнышку",
+   "voice": "[calm] [softly] Дәндері мөлдір, түсі ашық қызғылт сары.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ikra/bok1.jpg"
+    }
+   ]
+  },
+  {
+   "kz": "1 келісінің бағасы",
+   "ru": "Цена за 1 кг",
+   "voice": "[calm] [softly] Бір келісі 66 340 теңге.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ikra/cennik-rot.jpg",
+     "mode": "card",
+     "price": "66 340",
+     "source": "ценник"
+    }
+   ]
+  },
+  {
+   "kz": "Қорапшаларда дайын тұр",
+   "ru": "Уже расфасована. Цена коробочки — по весу",
+   "voice": "[calm] [softly] Қорапшаларға өлшеп салынған. «Жұмахан» супермаркетіне келіңіздер.",
+   "shots": [
+    {
+     "file": "input/zhumahan-ikra/v2.mp4",
+     "start": 0.3
+    }
+   ]
+  }
+ ]
+}
