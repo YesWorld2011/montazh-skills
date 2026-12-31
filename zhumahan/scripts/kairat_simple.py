@@ -1,4 +1,4 @@
-# Открытка Қайрата: простой текст по-казахски на том же дизайне. Из корня репозитория.
+# Открытка Қайрата: простой текст қаз + рус на том же дизайне. Из корня репозитория.
 # Основа: output/zhumahan/kairat-qurmetpen-2027-v4.jpg
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
@@ -16,18 +16,21 @@ def erase(y0,y1,x0=82,x1=998):  # заливка фоном
     m=(wy*wx)[...,None]
     a[y0:y1,x0:x1]=new*m+a[y0:y1,x0:x1]*(1-m)
     im=Image.fromarray(np.clip(a,0,255).astype(np.uint8))
-erase(805,1045)
-erase(1172,1480)
+erase(798,1062)
+erase(1176,1492)
 D=ImageDraw.Draw(im)
 F=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
 WHITE,GOLD=(240,240,244),(231,204,146)
 def line(y,t,size=38,col=WHITE,n='Regular'):
     while F(n,size).getlength(t)>860: size-=1
     D.text((540,y),t,font=F(n,size),fill=col,anchor='mm')
-line(850,'Жаңа жылыңызбен',50,GOLD,'SemiBold')
-line(915,'шын жүректен құттықтаймын!',50,GOLD,'SemiBold')
-line(995,'Бәріңізге зор денсаулық тілеймін!')
-for y,t in zip((1215,1270),('Жаңа жыл әр үйге тыныштық,','амандық пен береке әкелсін!')): line(y,t)
-for y,t in zip((1345,1400),('Істеріңіз алға бассын,','дастарханыңыз мол болсын!')): line(y,t)
-line(1470,'Армандарыңыз орындалсын!',40,GOLD,'SemiBold')
-im.save('output/zhumahan/kairat-qurmetpen-2027-v5.jpg',quality=94)
+# сверху по-казахски, под снежинкой по-русски
+line(830,'Жаңа жылыңызбен',46,GOLD,'SemiBold')
+line(888,'шын жүректен құттықтаймын!',46,GOLD,'SemiBold')
+for y,t in zip((950,996,1042),('Жаңа жыл әр үйге тыныштық, береке әкелсін!',
+    'Денсаулығыңыз мықты, ісіңіз алға бассын,','дастарханыңыз мол болсын!')): line(y,t,34)
+line(1215,'От всей души поздравляю вас',42,GOLD,'SemiBold')
+line(1270,'с Новым годом!',42,GOLD,'SemiBold')
+for y,t in zip((1335,1381,1427,1473),('Пусть в каждом доме будут мир и достаток,',
+    'здоровье крепким, дела — успешными,','а стол всегда полным!','Пусть сбываются ваши мечты!')): line(y,t,34)
+im.save('output/zhumahan/kairat-qurmetpen-2027-v6.jpg',quality=94)
