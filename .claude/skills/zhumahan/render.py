@@ -12,7 +12,7 @@ from PIL import Image,ImageOps,ImageDraw,ImageFont,ImageFilter,ImageEnhance
 
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'))
 W,H,FPS,SR=1080,1920,30,44100
-VOICE='biokABXKofsvZPlKbROC'   # Azhar, женский, казахский
+VOICE='fDXfKqxEHiRSijqyeO06'   # Bibi, женский, казахский, разговорный
 BPM={'calm':112,'bright':132,'newyear':120}
 
 def load(path):
