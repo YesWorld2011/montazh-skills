@@ -1,0 +1,44 @@
+{
+ "name": "torty-10sek",
+ "music": "newyear",
+ "scenes": [
+  {
+   "kz": "Жаңа жылға аз ғана қалды!",
+   "ru": "До Нового года осталось совсем чуть-чуть!",
+   "voice": "[excited] До Нового года осталось совсем чуть-чуть!",
+   "shots": [
+    {
+     "file": "input/zhumahan-2/20261224_100334.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100407.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100342.jpg",
+     "mode": "card"
+    }
+   ]
+  },
+  {
+   "kz": "Торт алып үлгеріңіз!",
+   "ru": "Успейте купить торт в супермаркете «Жумахан»!",
+   "voice": "Успейте купить торт в супермаркете «Жумахан»!",
+   "shots": [
+    {
+     "file": "input/torty-price/c6.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/torty-price/c2.jpg",
+     "mode": "card"
+    },
+    {
+     "file": "input/zhumahan-2/20261224_100522.jpg",
+     "mode": "card"
+    }
+   ]
+  }
+ ]
+}
