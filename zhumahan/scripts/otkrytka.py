@@ -27,7 +27,7 @@ def logo(c,top,small):
     text(c,top+72,'«ЖҰМАХАН»' if not small else '«ЖУМАХАН»',68,(255,255,255))
     text(c,top+138,small or 'супермаркеті',40,(255,224,130))
 
-def kz():
+def kz(maral=False):
     c=base(); glass(c,(60,500,1092,1090))
     logo(c,285,None)
     text(c,555,'Құрметті Қалбатау ауылының',52,style='BoldItalic')
@@ -44,8 +44,11 @@ def kz():
     text(c,1222,'бақыт әкелсін!',68,GREEN,'BoldItalic',790)
     plate(c,(120,1590,1032,1960))
     text(c,1650,'Ізгі тілектермен,',36,CREAM,'BoldItalic')
-    text(c,1718,'Қайрат Амантайұлы,',54,(255,224,130),mw=840)
-    text(c,1788,'Марал Серікқұлқызы',54,(255,224,130),mw=840)
+    if maral:
+        text(c,1753,'Марал Серікқұлқызы',60,(255,224,130),mw=840)
+    else:
+        text(c,1718,'Қайрат Амантайұлы,',54,(255,224,130),mw=840)
+        text(c,1788,'Марал Серікқұлқызы',54,(255,224,130),mw=840)
     text(c,1858,'және «Жұмахан» супермаркетінің',36,CREAM,mw=840)
     text(c,1908,'ұжымы!',36,CREAM)
     return c
@@ -75,5 +78,6 @@ def ru():
     return c
 
 if __name__=='__main__':
+    kz(True).convert('RGB').save('output/zhumahan/otkrytka-2027-maral.jpg',quality=92)
     kz().convert('RGB').save('output/zhumahan/otkrytka-2027-kz.jpg',quality=92)
     ru().convert('RGB').save('output/zhumahan/otkrytka-2027-ru.jpg',quality=92)
