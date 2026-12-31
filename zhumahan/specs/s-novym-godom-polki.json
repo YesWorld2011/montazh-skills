@@ -1,0 +1,84 @@
+{
+ "name": "s-novym-godom-polki",
+ "lang": "ru",
+ "music": "newyear",
+ "garland": true,
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "scenes": [
+  {
+   "kz": "С Новым годом!",
+   "ru": "",
+   "voice": "[calm] Дорогие покупатели, поздравляем вас с Новым годом!",
+   "shots": [
+    {
+     "file": "input/final/c232843.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Для вашего удобства подготовили полки",
+   "ru": "",
+   "voice": "[calm] Для вашего удобства мы подготовили полки.",
+   "shots": [
+    {
+     "file": "input/final/c232812.mp4",
+     "start": 0.5
+    },
+    {
+     "file": "input/final/c232828.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "kz": "Всё на виду — выбирать легко",
+   "ru": "",
+   "voice": "[calm] Овощи, фрукты и ягоды — всё на виду, и выбирать легко.",
+   "shots": [
+    {
+     "file": "input/final/c232610.mp4",
+     "start": 0.0
+    },
+    {
+     "file": "input/final/c232610.mp4",
+     "start": 13.5
+    },
+    {
+     "file": "input/final/c232650.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "kz": "Всё к праздничному столу",
+   "ru": "",
+   "voice": "[calm] Собирайте всё к праздничному столу.",
+   "shots": [
+    {
+     "file": "input/final/c232907.mp4",
+     "start": 0.8
+    },
+    {
+     "file": "input/final/c232610.mp4",
+     "start": 6.5
+    }
+   ]
+  },
+  {
+   "kz": "Тепла, достатка и радости!",
+   "ru": "",
+   "voice": "[calm] Желаем вам тепла, достатка и радости. Супермаркет «Жумахан» ждёт вас!",
+   "shots": [
+    {
+     "file": "input/final/c232828.mp4",
+     "start": 3.0
+    },
+    {
+     "file": "input/final/c232843.mp4",
+     "start": 1.8
+    }
+   ]
+  }
+ ]
+}
