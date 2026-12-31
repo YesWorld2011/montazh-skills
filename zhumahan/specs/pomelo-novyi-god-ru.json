@@ -1,0 +1,85 @@
+{
+ "name": "pomelo-novyi-god-ru",
+ "music": "newyear",
+ "garland": true,
+ "speed": 1.15,
+ "scenes": [
+  {
+   "kz": "Помело к Новому году!",
+   "ru": "",
+   "voice": "Помело к Новому году! У нас несколько видов.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 5.8
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 3.9
+    }
+   ]
+  },
+  {
+   "kz": "Медовый помело",
+   "ru": "",
+   "voice": "Первый — крупный медовый помело в сетке.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 5.7
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 6.0
+    }
+   ]
+  },
+  {
+   "kz": "Красный помело",
+   "ru": "",
+   "voice": "Второй — красный помело с сочной красной мякотью.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 3.8
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 4.2
+    }
+   ]
+  },
+  {
+   "kz": "«Золотое яйцо» в подарочном пакете",
+   "ru": "",
+   "voice": "Третий — помело «золотое яйцо» в золотом подарочном пакете.",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 0.8
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 8.7
+    }
+   ]
+  },
+  {
+   "kz": "И на стол, и в подарок!",
+   "ru": "",
+   "voice": "Подойдёт и на стол, и в подарок. Приходите!",
+   "shots": [
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 8.7
+    },
+    {
+     "file": "input/ananas/pomelo.mp4",
+     "start": 1.0
+    }
+   ]
+  }
+ ],
+ "lang": "ru",
+ "voice_id": "GN4wbsbejSnGSa1AzjH5"
+}
