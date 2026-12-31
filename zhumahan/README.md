@@ -92,3 +92,4 @@
 - 31.12: поздравление — открытка готова: `output/zhumahan/zhana-zhyl-quttyqtau.jpg` (зелёная).
 
 Старые ролики в output/zhumahan/ сделаны в красной гамме — переделывать по просьбе.
+- 31.12: новое поздравление от руководства: открытки `output/zhumahan/otkrytka-2027-kz.jpg`, `-ru.jpg`, видео `otkrytka-2027.mp4` (скрипты `zhumahan/scripts/otkrytka*.py`, ветка `claude/gracious-hamilton-mpgfxb`).
