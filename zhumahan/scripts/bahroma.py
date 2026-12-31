@@ -1,4 +1,4 @@
-"""Моушн-реклама гирлянды «бахрома» 25 м. Нужны input/bahroma/front.png и work/bahroma/v0..v5.mp3.
+"""Моушн-реклама гирлянды «бахрома» 25 м. Нужны input/bahroma/front.png и work/bahroma/v0..v6.mp3, input/bahroma/box50.png.
 python3 zhumahan/scripts/bahroma.py [sheet]"""
 import sys,subprocess,wave
 import numpy as np
@@ -6,10 +6,11 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 W,H,FPS,SR=1080,1920,30,44100
 D='work/bahroma'
 def pcm(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.int16)/32768
-V=[pcm(f'{D}/v{i}.mp3') for i in range(6)]
+V=[pcm(f'{D}/v{i}.mp3') for i in range(7)]
 dur=[len(v)/SR+.5 for v in V]; dur[-1]+=1.2
 T=np.cumsum([0]+dur); TOTAL=T[-1]
 front=Image.open('input/bahroma/front.png').convert('RGB')
+big=Image.open('input/bahroma/box50.png').convert('RGB')
 house=front.crop((150,530,1390,1190))
 def F(s,w='Black'): return ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{w}.otf',s)
 YEL=(255,212,10); GOLD=(240,200,90)
@@ -66,7 +67,7 @@ def price(c,cx,cy,size,z):
 def captions(c,ru,kz,t,y=1630):
     text(c,ru,y,82,YEL,a=ease(t/.4)); text(c,kz,y+105,46,w='SemiBold',a=ease((t-.15)/.4))
 def frame(t):
-    k=max(i for i in range(6) if T[i]<=t+1e-6); lt=t-T[k]; p=lt/dur[k]
+    k=max(i for i in range(7) if T[i]<=t+1e-6); lt=t-T[k]; p=lt/dur[k]
     c=BG.copy(); d=ImageDraw.Draw(c)
     for x,y,z in SNOW:
         px=(x*W+25*np.sin(t+z*9))%W; py=(y*H+t*(30+60*z))%H; r=2+4*z
@@ -120,6 +121,16 @@ def frame(t):
             bulb(c,540+r*470*np.cos(a),1360+r*190*np.sin(a),twinkle(t*2,i))
         price(c,540,1360,190,back((lt-.15)/.5))
         captions(c,'Бахрома 25 м','Бағасы — 6500 теңге',lt-.3)
+    elif k==5:
+        e=back(lt/.6); im=big.resize((940,int(940*big.height/big.width)),Image.LANCZOS)
+        put(c,im,540+(1-e)*900,930+8*np.sin(t*1.5),(1-e)*-12)
+        x=back((lt-.6)/.5)
+        if x>.05:
+            b=Image.new('RGBA',(420,170),(0,0,0,0)); bd=ImageDraw.Draw(b)
+            bd.rounded_rectangle((0,0,419,169),85,fill=YEL,outline='white',width=6)
+            bd.text((210,85),'50 м',font=F(100),fill=(20,30,20),anchor='mm')
+            put(c,b.resize((int(420*x),int(170*x)),Image.BICUBIC),540,1450,-4,False)
+        captions(c,'Есть и 50 метров','50 метрлік түрі де бар',lt-.2)
     else:
         d.rounded_rectangle((90,540,990,1010),70,fill=(20,128,62),outline=GOLD,width=6)
         text(c,'СУПЕРМАРКЕТ',660,58,(255,230,170),'Bold',ease(lt/.4))
@@ -130,7 +141,7 @@ def frame(t):
         captions(c,'Ждём вас!','Келіңіздер!',lt-.4)
     top_garland(c,t)
     d=ImageDraw.Draw(c)
-    if k<5:
+    if k<6:
         d.rounded_rectangle((230,75,850,215),55,fill=(20,128,62),outline=GOLD,width=4)
         d.text((540,118),'НОВОГОДНИЕ ОГНИ',font=F(44),fill='white',anchor='mm')
         d.text((540,174),'Жаңа жылдық шамдар',font=F(32,'SemiBold'),fill=(255,230,170),anchor='mm')
@@ -152,14 +163,14 @@ def audio():
     with wave.open(f'{D}/mix.wav','wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32000).astype(np.int16).tobytes())
 if 'sheet' in sys.argv:
-    s=Image.new('RGB',(1620,1920))
-    for k in range(6): s.paste(frame(T[k]+dur[k]*.85).resize((540,960)),((k%3)*540,(k//3)*960))
+    s=Image.new('RGB',(2160,1920))
+    for k in range(7): s.paste(frame(T[k]+dur[k]*.85).resize((540,960)),((k%4)*540,(k//4)*960))
     s.save(f'{D}/sheet.jpg')
 else:
     audio()
     p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',f'{D}/mix.wav',
         '-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-c:v','libx264','-crf','23','-maxrate','3500k','-bufsize','7000k','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k',
-        '-t',str(TOTAL),'-movflags','+faststart','output/zhumahan/bahroma-25m.mp4'],stdin=subprocess.PIPE)
+        '-t',str(TOTAL),'-movflags','+faststart',f'{D}/full.mp4'],stdin=subprocess.PIPE)
     for i in range(int(TOTAL*FPS)): p.stdin.write(frame(i/FPS).tobytes())
     p.stdin.close(); assert p.wait()==0
     print(TOTAL)
