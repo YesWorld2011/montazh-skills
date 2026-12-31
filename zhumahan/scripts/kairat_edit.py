@@ -48,7 +48,12 @@ def headline(y0,y1,left,right,gap=17):
         m=Image.new('L',p.size,0); ImageDraw.Draw(m).rectangle((4,4,p.width-5,p.height-5),fill=255)
         im.paste(p,(x,y0),m.filter(ImageFilter.GaussianBlur(2)))
         x+=p.width-12+gap
-headline(780,848,(123,268),(406,955))
+# заголовок «Жаңа жыл құтты болсын» убран, казахский текст поднят на его место
+block=im.crop((80,866,1000,1034))
+erase(60/K,778/K,1020/K,850/K,20)
+erase(70/K,866/K,1010/K,1034/K,20)
+mk=Image.new('L',block.size,0); ImageDraw.Draw(mk).rectangle((10,6,block.width-11,block.height-7),fill=255)
+im.paste(block,(80,824),mk.filter(ImageFilter.GaussianBlur(4)))
 headline(1193,1262,(260,493),(634,816))
 # лошадь убираем: на месте нуля рисуем обычный золотой «0»
 a0=np.array(im).astype(float)
@@ -78,4 +83,4 @@ rel=(np.roll(bl,(4,3),(0,1))-np.roll(bl,(-4,-3),(0,1)))  # фаска: свет 
 fill=np.clip(fill-rel[...,None]*np.array((110,95,70)),0,255)
 out=np.array(im).astype(float)*(1-mm[...,None])+fill*mm[...,None]
 im=Image.fromarray(out.astype(np.uint8))
-im.save('output/zhumahan/kairat-qurmetpen-2027-v3.jpg',quality=94)
+im.save('output/zhumahan/kairat-qurmetpen-2027-v4.jpg',quality=94)
