@@ -6,13 +6,12 @@ W,H=1152,2048
 WHITE,GOLD,LINE=(255,255,255),(255,214,110),(222,176,72)
 def F(s,n=''): return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed{'-'+n if n else ''}.ttf",s)
 a=np.array(Image.open('work/zhumahan-otkrytka/bg_blue.jpg').convert('HSV'))
-h=a[...,0].astype(int); blue=(h>=120)&(h<=200)  # синий фон перекрашиваем в зелёный
-a[...,0][blue]=102
-a[...,2][blue]=np.minimum(a[...,2][blue].astype(float)*1.05,255).astype(np.uint8)
+h=a[...,0].astype(int); blue=(h>=120)&(h<=200)  
+pass
 c=Image.fromarray(a,'HSV').convert('RGBA'); D=ImageDraw.Draw(c)
 def T(y,t,size,fill=WHITE,style='',mw=800):
     while F(size,style).getlength(t)>mw: size-=2
-    D.text((W/2,y),t,font=F(size,style),fill=fill,anchor='mm',stroke_width=2,stroke_fill=(2,30,16))
+    D.text((W/2,y),t,font=F(size,style),fill=fill,anchor='mm',stroke_width=2,stroke_fill=(3,14,40))
 def rule(y):
     D.line((340,y,540,y),fill=LINE,width=3); D.line((612,y,812,y),fill=LINE,width=3)
     for k in range(6):
@@ -26,7 +25,7 @@ c.alpha_composite(g,(0,100))
 CREAM,GREEN,RED=(255,249,232),WHITE,GOLD
 def P(y,t,size,fill=GREEN,style='',mw=800):
     while F(size,style).getlength(t)>mw: size-=2
-    D.text((W/2,y),t,font=F(size,style),fill=fill,anchor='mm',stroke_width=2,stroke_fill=(2,30,16))
+    D.text((W/2,y),t,font=F(size,style),fill=fill,anchor='mm',stroke_width=2,stroke_fill=(3,14,40))
 P(490,'Жаңа 2027 жылмен',52,GREEN,'Bold'); P(556,'құттықтаймын!',52,GREEN,'Bold')
 y=660
 for l in ['Жаңа жыл отбасыңызға амандық,','шаңырағыңызға береке,','ісіңізге сәттілік әкелсін!','Денсаулығыңыз мықты,','көңіліңіз көтеріңкі болсын!']:
@@ -39,4 +38,4 @@ for l in ['Пусть он принесёт в ваш дом','мир и дос�
 P(y+40,'С НОВЫМ ГОДОМ!',56,RED,'Bold')
 print('низ панели',y+62)
 T(1690,'Құрметпен,',50,WHITE,'BoldItalic',540); T(1765,'Қайрат Амантайұлы',60,GOLD,'BoldItalic',560)
-c.convert('RGB').save('output/zhumahan/kairat-qurmetpen-2027.jpg',quality=93)
+c.convert('RGB').save('output/zhumahan/kairat-qurmetpen-2027-sinyaya.jpg',quality=93)
