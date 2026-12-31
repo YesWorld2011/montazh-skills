@@ -124,17 +124,18 @@ class Motion(R.Video):
                     dr.polygon([(x+off,0),(x+off+wd,0),(x+off+wd-350,H),(x+off-350,H)],fill=col)
         return c.convert('RGB')
 
-os.makedirs(WORK,exist_ok=True)
-sheet=sys.argv[1:]==['sheet']
-v=Motion(S,WORK,with_voice=not sheet)
-if sheet:
-    n=len(v.durs); g=Image.new('RGB',(360*3,640*2))
-    for k in range(n): g.paste(v.frame(float(v.starts[k]+v.durs[k]*.8)).resize((360,640),Image.LANCZOS),((k%3)*360,(k//3)*640))
-    g.save(f'{WORK}/sheet.jpg'); sys.exit()
-print('длина',v.dur)
-if v.dur>30: sys.exit('длиннее 30 с')
-v.audio(f'{WORK}/mix.wav')
-out=os.path.join(ROOT,'output/zhumahan/saad-motion-3.mp4')
-rate=int(min(4000,14*8*1024/v.dur-160))
-R.encode(v,out,['-i',f'{WORK}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','22','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
-print(out,os.path.getsize(out)/1e6,'МБ')
+if __name__=='__main__':
+    os.makedirs(WORK,exist_ok=True)
+    sheet=sys.argv[1:]==['sheet']
+    v=Motion(S,WORK,with_voice=not sheet)
+    if sheet:
+        n=len(v.durs); g=Image.new('RGB',(360*3,640*2))
+        for k in range(n): g.paste(v.frame(float(v.starts[k]+v.durs[k]*.8)).resize((360,640),Image.LANCZOS),((k%3)*360,(k//3)*640))
+        g.save(f'{WORK}/sheet.jpg'); sys.exit()
+    print('длина',v.dur)
+    if v.dur>30: sys.exit('длиннее 30 с')
+    v.audio(f'{WORK}/mix.wav')
+    out=os.path.join(ROOT,'output/zhumahan/saad-motion-3.mp4')
+    rate=int(min(4000,14*8*1024/v.dur-160))
+    R.encode(v,out,['-i',f'{WORK}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','22','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
+    print(out,os.path.getsize(out)/1e6,'МБ')
