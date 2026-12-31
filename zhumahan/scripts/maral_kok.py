@@ -1,14 +1,18 @@
-# Фото-поздравление «Құрметпен, Марал» на тёмно-синем фоне. Из корня: python3 zhumahan/scripts/maral_kok.py
+# Фото-поздравление «Құрметпен, Марал» на зелёном фоне. Из корня: python3 zhumahan/scripts/maral_kok.py
 # Фон (нейросеть): work/zhumahan-otkrytka/bg_blue.jpg
 import math, numpy as np
 from PIL import Image,ImageDraw,ImageFont
 W,H=1152,2048
 WHITE,GOLD,LINE=(255,255,255),(255,214,110),(222,176,72)
 def F(s,n=''): return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed{'-'+n if n else ''}.ttf",s)
-c=Image.open('work/zhumahan-otkrytka/bg_blue.jpg').convert('RGBA'); D=ImageDraw.Draw(c)
+a=np.array(Image.open('work/zhumahan-otkrytka/bg_blue.jpg').convert('HSV'))
+h=a[...,0].astype(int); blue=(h>=120)&(h<=200)  # синий фон перекрашиваем в зелёный
+a[...,0][blue]=102
+a[...,2][blue]=np.minimum(a[...,2][blue].astype(float)*1.05,255).astype(np.uint8)
+c=Image.fromarray(a,'HSV').convert('RGBA'); D=ImageDraw.Draw(c)
 def T(y,t,size,fill=WHITE,style='',mw=800):
     while F(size,style).getlength(t)>mw: size-=2
-    D.text((W/2,y),t,font=F(size,style),fill=fill,anchor='mm',stroke_width=2,stroke_fill=(3,14,40))
+    D.text((W/2,y),t,font=F(size,style),fill=fill,anchor='mm',stroke_width=2,stroke_fill=(2,30,16))
 def rule(y):
     D.line((340,y,540,y),fill=LINE,width=3); D.line((612,y,812,y),fill=LINE,width=3)
     for k in range(6):
@@ -32,4 +36,4 @@ for lines,col,st in [
 rule(y); y+=90
 T(y,'Құрметпен,',52,WHITE,'BoldItalic',560); T(y+84,'Марал Серікқұлқызы',60,GOLD,'BoldItalic',600)
 print('низ',y+120)
-c.convert('RGB').save('output/zhumahan/maral-qurmetpen-2027-v2.jpg',quality=93)
+c.convert('RGB').save('output/zhumahan/maral-qurmetpen-2027-zelenaya.jpg',quality=93)
