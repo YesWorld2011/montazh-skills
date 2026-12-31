@@ -57,12 +57,12 @@ def put(c,im,cx,cy,ang=0,frame=True):
         f.alpha_composite(rounded(im,30),(7,7)); im=f
     if ang: im=im.rotate(ang,expand=True,resample=Image.BICUBIC)
     c.alpha_composite(im,(int(cx-im.width/2),int(cy-im.height/2)))
-def price(c,cx,cy,size,z):
+def price(c,cx,cy,size,z,value='6500'):
     if z<.05: return
-    f=F(size); tw=int(f.getlength('6500 ₸'))+int(size*.9); h=int(size*1.55)
+    f=F(size); tw=int(f.getlength(value+' ₸'))+int(size*.9); h=int(size*1.55)
     b=Image.new('RGBA',(tw,h),(0,0,0,0)); d=ImageDraw.Draw(b)
     d.rounded_rectangle((0,0,tw-1,h-1),h//2,fill=YEL,outline='white',width=6)
-    d.text((tw/2,h/2),'6500 ₸',font=f,fill=(20,30,20),anchor='mm')
+    d.text((tw/2,h/2),value+' ₸',font=f,fill=(20,30,20),anchor='mm')
     put(c,b.resize((max(1,int(tw*z)),max(1,int(h*z))),Image.BICUBIC),cx,cy,-4,False)
 def captions(c,ru,kz,t,y=1630):
     text(c,ru,y,82,YEL,a=ease(t/.4)); text(c,kz,y+105,46,w='SemiBold',a=ease((t-.15)/.4))
@@ -124,20 +124,19 @@ def frame(t):
     elif k==5:
         e=back(lt/.6); im=big.resize((940,int(940*big.height/big.width)),Image.LANCZOS)
         put(c,im,540+(1-e)*900,930+8*np.sin(t*1.5),(1-e)*-12)
-        x=back((lt-.6)/.5)
-        if x>.05:
-            b=Image.new('RGBA',(420,170),(0,0,0,0)); bd=ImageDraw.Draw(b)
-            bd.rounded_rectangle((0,0,419,169),85,fill=YEL,outline='white',width=6)
-            bd.text((210,85),'50 м',font=F(100),fill=(20,30,20),anchor='mm')
-            put(c,b.resize((int(420*x),int(170*x)),Image.BICUBIC),540,1450,-4,False)
-        captions(c,'Есть и 50 метров','50 метрлік түрі де бар',lt-.2)
+        price(c,540,1450,130,back((lt-.6)/.5),'11050')
+        captions(c,'Есть и 50 метров','50 метр · бағасы 11050 теңге',lt-.2)
     else:
         d.rounded_rectangle((90,540,990,1010),70,fill=(20,128,62),outline=GOLD,width=6)
         text(c,'СУПЕРМАРКЕТ',660,58,(255,230,170),'Bold',ease(lt/.4))
         text(c,'«ЖУМАХАН»',780,118,a=ease((lt-.1)/.4),mw=840)
         text(c,'«Жұмахан» супермаркеті',915,48,(255,230,170),'SemiBold',ease((lt-.3)/.4))
-        put(c,front.resize((360,381),Image.LANCZOS),300,1300,5)
-        price(c,760,1300,100,back((lt-.4)/.5))
+        put(c,front.resize((330,349),Image.LANCZOS),290,1225,4)
+        put(c,big.resize((390,int(390*big.height/big.width)),Image.LANCZOS),780,1225,-4)
+        price(c,290,1440,68,back((lt-.4)/.5))
+        price(c,780,1440,68,back((lt-.6)/.5),'11050')
+        d=ImageDraw.Draw(c)
+        for x,s_ in ((290,'25 м'),(780,'50 м')): d.text((x,1535),s_,font=F(46),fill='white',anchor='mm')
         captions(c,'Ждём вас!','Келіңіздер!',lt-.4)
     top_garland(c,t)
     d=ImageDraw.Draw(c)
