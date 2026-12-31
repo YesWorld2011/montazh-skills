@@ -185,7 +185,7 @@ class Video:
         self.captions(dr,sc['kz'],sc['ru'],(1-min(lt/.3,1))**3*40)
         return c.convert('RGB')
 
-    def audio(self,path):
+    def audio(self,path,music=.15):
         N=int(self.dur*SR); B=self.beat; rng=np.random.default_rng(2)
         v=np.zeros(N+SR); m=np.zeros(N+SR*2)
         for k,x in enumerate(self.voices):
@@ -213,7 +213,7 @@ class Video:
         for k in range(1,len(self.durs)): add(self.starts[k],pl(1568,.6),.2)
         m=m[:N]*np.minimum(1,(self.dur-np.arange(N)/SR)/1.3); m/=max(np.abs(m).max(),1e-9)
         v=v[:N]
-        if np.abs(v).max()>0: mix=v/np.abs(v).max()*.85+m*.15
+        if np.abs(v).max()>0: mix=v/np.abs(v).max()*.85+m*music
         else: mix=m*.85
         mix/=max(1,np.abs(mix).max()/.95)
         with wave.open(path,'wb') as w:

@@ -9,14 +9,21 @@ import saad_motion as M
 R=M.R; ROOT=M.ROOT; SR=R.SR; GOLD=M.GOLD
 IN=f'{ROOT}/input/saad-mailyq'; W_=f'{ROOT}/work/saad-mailyq'; os.makedirs(f'{W_}/fr',exist_ok=True)
 
-# куски озвучки: (файл, с, по)
-PARTS=[('v1',1.15,9.0),('v2',.7,5.93),('v2',5.93,9.86),('v2',9.86,13.95),('v3',0,5.4),('v3',5.5,10.6)]
-def voice(f,a,b):
-    raw=subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',f'{IN}/{f}.mp4','-vn','-af',
-        'highpass=f=80,afftdn=nf=-28,loudnorm=I=-16:TP=-2','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
-    x=np.frombuffer(raw,np.int16).astype(float)/32768
-    n=int(.02*SR); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n)
-    return x
+# куски озвучки: (файл, что оставить) — паузы и повтор фразы вырезаны
+PARTS=[('v1',[(1.45,7.36),(7.7,9.0)]),('v2',[(.75,5.93)]),('v2',[(5.93,9.86)]),('v2',[(9.86,13.9)]),
+       ('v3',[(2.05,5.4)]),('v3',[(6.02,8.36),(8.74,10.6)])]
+def clean(f):
+    # голос без шума магазина (ElevenLabs audio-isolation → isoN.mp3), потом выравнивание
+    raw=subprocess.run(['ffmpeg','-v','error','-i',f'{W_}/iso{f[1]}.mp3','-af',
+        'highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2.5,deesser,'
+        'acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=2,loudnorm=I=-16:TP=-2',
+        '-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+    return np.frombuffer(raw,np.int16).astype(float)/32768
+def voice(src,spans):
+    out=[]; n=int(.015*SR)
+    for a,b in spans:
+        x=src[int(a*SR):int(b*SR)].copy(); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); out.append(x)
+    return np.concatenate(out)
 # подписи: (кусок, начало в исходнике, крупно — как сказано, мелко по-казахски)
 CAPS=[(0,1.15,'Устали мыть и сушить кухонные тряпки?','Ас үй шүберегін жуып-кептіруден шаршадыңыз ба?'),
  (0,4.16,'С влажными салфетками уборка — дело одной минуты','Ылғалды майлықпен тазалау — бір минуттық іс'),
@@ -24,9 +31,9 @@ CAPS=[(0,1.15,'Устали мыть и сушить кухонные тряпк
  (1,2.26,'Для плиты, столешниц, микроволновки и стола','Пеш, үстел беті, микротолқынды пеш пен асүй үстеліне'),
  (2,5.93,'Экономичная упаковка — целых 80 салфеток','Үнемді қаптама — 80 майлық'),
  (3,9.86,'Удобный клапан защищает от высыхания','Ыңғайлы қақпақ кеуіп кетуден сақтайды'),
- (4,0,'Никаких лишних губок и спреев','Артық ысқыш пен спрей керек емес'),
+ (4,2.05,'Никаких лишних губок и спреев','Артық ысқыш пен спрей керек емес'),
  (4,3.9,'Протёрли и выбросили','Сүрттіңіз де, тастадыңыз'),
- (5,5.5,'Приходите в супермаркет «Жумахан»','«Жұмахан» супермаркетіне келіңіздер'),
+ (5,6.02,'Приходите в супермаркет «Жумахан»','«Жұмахан» супермаркетіне келіңіздер'),
  (5,7.56,'Успейте купить — 2100 тенге','Алып қалыңыз — 2100 теңге')]
 
 def icon(kind,size=200):
@@ -60,21 +67,32 @@ def pop(c,im,cx,cy,q):
 
 class V:
     def __init__(self):
-        self.voices=[voice(*p) for p in PARTS]
+        src={f:clean(f) for f in ('v1','v2','v3')}
+        self.voices=[voice(src[f],sp) for f,sp in PARTS]
         self.durs=[len(x)/SR for x in self.voices]; self.durs[-1]+=1.0
         self.starts=np.cumsum([0]+self.durs); self.dur=float(self.starts[-1])
         self.theme='calm'; self.beat=60/R.BPM['calm']
         if not glob.glob(f'{W_}/fr/*.jpg'):
-            subprocess.run(['ffmpeg','-v','error','-ss','1.15','-t',str(self.durs[0]+.2),'-i',f'{IN}/v1.mp4','-vf',
+            subprocess.run(['ffmpeg','-v','error','-ss','1.15','-t','8','-i',f'{IN}/v1.mp4','-vf',
                 'fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920','-q:v','3',f'{W_}/fr/%04d.jpg'],check=True)
         self.fr=sorted(glob.glob(f'{W_}/fr/*.jpg'))
     def at(self,k,src):   # время в исходнике -> время в ролике
-        return float(self.starts[k])+.12+src-PARTS[k][1]
+        out=0
+        for a,b in PARTS[k][1]:
+            if src<b: return float(self.starts[k])+.12+out+max(src-a,0)
+            out+=b-a
+        return float(self.starts[k])+.12+out
+    def src(self,k,lt):   # обратно: время внутри куска -> время в исходнике
+        x=max(lt-.12,0)
+        for a,b in PARTS[k][1]:
+            if x<b-a: return a+x
+            x-=b-a
+        return b+x
     def frame(self,t):
         k=max(i for i in range(6) if self.starts[i]<=t+1e-6)
-        src=PARTS[k][1]+t-self.starts[k]-.12; lt=t-self.starts[k]
+        lt=t-self.starts[k]; src=self.src(k,lt)
         if k==0:
-            a=Image.open(self.fr[min(int(t*30),len(self.fr)-1)]).convert('RGB')
+            a=Image.open(self.fr[min(max(int((src-1.15)*30),0),len(self.fr)-1)]).convert('RGB')
             z=1.09 if src>=4.16 and src<6.3 else 1.0
             if z>1: a=a.resize((1080,1920),Image.BICUBIC,box=(40,70,1040,1848))
             c=a.convert('RGBA'); sh=np.zeros((1920,1080,4),np.uint8); sh[...,:3]=(4,22,12)
@@ -105,7 +123,7 @@ class V:
                 M.pill(c,540,1400,'Впитывающая текстура',44,lt,2.0,fill=(255,255,255),ink=(10,92,46))
             if k==4:
                 put(1150,900,600); dr=ImageDraw.Draw(c)
-                for name,x,when in (('губка',330,.6),('спрей',750,1.6)):
+                for name,x,when in (('губка',330,3.0),('спрей',750,3.5)):
                     q=t-self.at(4,when); pop(c,ICONS[name].resize((300,300),Image.LANCZOS),x,520,q)
                     u=min(max((q-.55)/.25,0),1)
                     if u>0:
@@ -130,8 +148,8 @@ if sys.argv[1:]==['sheet']:
     g=Image.new('RGB',(1440,1280))
     for i,t in enumerate(ts): g.paste(v.frame(t).resize((360,640),Image.LANCZOS),((i%4)*360,(i//4)*640))
     g.save(f'{W_}/sheet.jpg'); sys.exit()
-R.Video.audio(v,f'{W_}/mix.wav')
-out=f'{ROOT}/output/zhumahan/saad-mailyq-video.mp4'
+R.Video.audio(v,f'{W_}/mix.wav',music=.08)
+out=f'{ROOT}/output/zhumahan/saad-mailyq-video-2.mp4'
 rate=int(min(3800,14*8*1024/v.dur-160))
 R.encode(v,out,['-i',f'{W_}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(out,round(v.dur,1),'с',round(os.path.getsize(out)/1e6,1),'МБ')
