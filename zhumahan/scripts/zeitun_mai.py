@@ -5,13 +5,15 @@ import os,sys,math
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 sys.path.insert(0,R+'/.claude/skills/zhumahan')
 from render import *
+import render
+render.VOICE='vY2S8PHajlkrBS0F2Mpt'   # Bauyrzhan, мужской спокойный
 WORK=R+'/work/zhumahan-zeitun-mai'
 ALL="pantheon aranta stella fioreli olimp-limited olimp-craft iferonii olimp-black".split()
 POM="fioreli iferonii olimp-craft olimp-limited stella".split()
 PRICED="pantheon fioreli aranta iferonii olimp-black".split()
 GOLD=(240,200,90); Y=(255,212,10)
 sc=lambda kz,ru,voice,price=None:{'kz':kz,'ru':ru,'voice':voice,'shots':[{'file':'zhumahan/scripts/zeitun_mai.py','price':price,'source':'ценник'}]}
-S={'name':'zeitun-mai-2','music':'calm','scenes':[
+S={'name':'zeitun-mai-3','music':'calm','scenes':[
  sc('Қайсысын аласыз?','Какое выбрать?','Зәйтүн майы! Қайсысын аласыз?'),
  sc('Қуыруға және грильге','Pomace — из жмыха оливок: для жарки и гриля','«Pomace» деп жазылған май қуыруға, гриль мен кәуапқа қолайлы.'),
  sc('Салатқа','Extra Virgin на этикетке — для салатов','Ал «Extra Virgin» деген жазуы барын салатқа қолданады.'),
@@ -105,7 +107,7 @@ def main():
         g.save(WORK+'/sheet.jpg'); return
     print('durs',v.durs)
     v.audio(WORK+'/mix.wav')
-    out=R+'/output/zhumahan/zeitun-mai-2.mp4'
+    out=R+'/output/zhumahan/zeitun-mai-3.mp4'
     encode(v,out,['-i',WORK+'/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate','3500k','-bufsize','7000k','-c:a','aac','-b:a','128k'])
     print(out,v.dur,os.path.getsize(out)/1e6)
 main()
