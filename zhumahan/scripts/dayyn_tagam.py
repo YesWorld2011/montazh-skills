@@ -151,8 +151,8 @@ class Ad(R.Video):
             self.chip(c,kz,300,1130,60,pop(jt,.2),ang=-5)
         elif k==2:
             self.put(c,'tomyam',540,700+bob(0),1000,-3+2*math.sin(t),.75+.25*pop(lt,0))
-            for i,(text,y,fill,ink) in enumerate((('24 АЙ САҚТАЛАДЫ · 24 МЕСЯЦА',1080,YEL,DARK),('КОНСЕРВАНТСЫЗ',1220,WHITE,DARK),('ТОҢАЗЫТҚЫШСЫЗ',1360,WHITE,DARK))):
-                self.chip(c,text,540,y,50,pop(lt,.4+i*.45),fill,ink,ang=(-2,2,-1)[i])
+            for i,(text,y,fill,ink) in enumerate((('24 АЙ САҚТАЛАДЫ · 24 МЕСЯЦА',1070,YEL,DARK),('121 °C СТЕРИЛИЗАЦИЯ',1180,YEL,DARK),('КОНСЕРВАНТСЫЗ',1290,WHITE,DARK),('ТОҢАЗЫТҚЫШСЫЗ',1400,WHITE,DARK))):
+                self.chip(c,text,540,y,50,pop(lt,.3+i*.4),fill,ink,ang=(-2,2,-1,2)[i])
         elif k==3:
             self.step(c,'1','Ыдысқа салып: микротолқынды пеш','Выложить в посуду: микроволновка 1–2 мин',370,lt,.2)
             self.step(c,'2','немесе плита: 3–5 минут','или на плите 3–5 минут',600,lt,1.2)
