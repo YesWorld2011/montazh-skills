@@ -10,7 +10,7 @@ R=M.R; ROOT=M.ROOT; SR=R.SR; GOLD=M.GOLD
 IN=f'{ROOT}/input/saad-mailyq'; W_=f'{ROOT}/work/saad-mailyq'; os.makedirs(f'{W_}/fr',exist_ok=True)
 
 # куски озвучки: (файл, что оставить) — паузы и повтор фразы вырезаны
-PARTS=[('v1',[(1.45,7.36),(7.7,9.0)]),('v2',[(.75,5.93)]),('v2',[(5.93,9.86)]),('v2',[(9.86,13.9)]),
+PARTS=[('v1',[(1.45,7.35),(7.81,9.0)]),('v2',[(.75,5.93)]),('v2',[(5.93,9.86)]),('v2',[(9.86,13.9)]),
        ('v3',[(2.05,5.4)]),('v3',[(6.02,8.36),(8.74,10.6)])]
 def clean(f):
     # готовый чистый голос eqN.wav: adeclip → ElevenLabs audio-isolation → выравнивание частот
@@ -91,7 +91,7 @@ class V:
         lt=t-self.starts[k]; src=self.src(k,lt)
         if k==0:
             a=Image.open(self.fr[min(max(int((src-1.15)*30),0),len(self.fr)-1)]).convert('RGB')
-            z=1.09 if src>=4.16 and src<6.3 else 1.0
+            z=1.09 if src>=7.6 else 1.0   # крупнее после склейки, чтобы прыжок не резал глаз
             if z>1: a=a.resize((1080,1920),Image.BICUBIC,box=(40,70,1040,1848))
             c=a.convert('RGBA'); sh=np.zeros((1920,1080,4),np.uint8); sh[...,:3]=(4,22,12)
             sh[...,3]=(np.clip((np.arange(1920)-1380)/360,0,1)*215)[:,None]; c.alpha_composite(Image.fromarray(sh))
@@ -147,7 +147,7 @@ if sys.argv[1:]==['sheet']:
     for i,t in enumerate(ts): g.paste(v.frame(t).resize((360,640),Image.LANCZOS),((i%4)*360,(i//4)*640))
     g.save(f'{W_}/sheet.jpg'); sys.exit()
 R.Video.audio(v,f'{W_}/mix.wav',music=0.0)
-out=f'{ROOT}/output/zhumahan/saad-mailyq-video-3.mp4'
+out=f'{ROOT}/output/zhumahan/saad-mailyq-video-4.mp4'
 rate=int(min(3800,14*8*1024/v.dur-160))
 R.encode(v,out,['-i',f'{W_}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(out,round(v.dur,1),'с',round(os.path.getsize(out)/1e6,1),'МБ')
