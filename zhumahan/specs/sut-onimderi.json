@@ -1,0 +1,68 @@
+{
+ "music": "calm",
+ "promo": false,
+ "scenes": [
+  {
+   "kz": "Сүт өнімдері",
+   "ru": "Молочные продукты",
+   "shots": [
+    {
+     "file": "input/sut/snezh.jpg",
+     "mode": "card",
+     "kz": "Снежок",
+     "ru": "Снежок сладкий",
+     "price": "690",
+     "source": "ценник"
+    },
+    {
+     "file": "input/sut/emil.jpg",
+     "mode": "card",
+     "kz": "Эмиль йогурты",
+     "ru": "Йогурты Эмиль"
+    },
+    {
+     "file": "input/sut/winter.jpg",
+     "mode": "card",
+     "kz": "Қысқы ертегі",
+     "ru": "Зимняя сказка, вишня"
+    },
+    {
+     "file": "input/sut/bio.jpg",
+     "mode": "card",
+     "kz": "Биойогурт",
+     "ru": "Биойогурт Эмиль"
+    },
+    {
+     "file": "input/sut/tok.jpg",
+     "mode": "card",
+     "kz": "Тоқтамыш",
+     "ru": "Токтамыш 2,5%"
+    },
+    {
+     "file": "input/sut/kefir.jpg",
+     "mode": "card",
+     "kz": "Кефир, йогурт",
+     "ru": "Кефир и йогурт Food Master"
+    },
+    {
+     "file": "input/sut/activia.jpg",
+     "mode": "card",
+     "kz": "Активиа",
+     "ru": "Активиа"
+    },
+    {
+     "file": "input/sut/nezh.jpg",
+     "mode": "card",
+     "kz": "Нежный",
+     "ru": "Нежный, клубника"
+    },
+    {
+     "file": "input/sut/krep.jpg",
+     "mode": "card",
+     "kz": "Крепыш, Био-С",
+     "ru": "Крепыш и Био-С"
+    }
+   ]
+  }
+ ]
+}
