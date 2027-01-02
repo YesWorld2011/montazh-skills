@@ -13,11 +13,11 @@ POM="fioreli iferonii olimp-craft olimp-limited stella".split()
 PRICED="pantheon fioreli aranta iferonii olimp-black".split()
 GOLD=(240,200,90); Y=(255,212,10)
 sc=lambda kz,ru,voice,price=None:{'kz':kz,'ru':ru,'voice':voice,'shots':[{'file':'zhumahan/scripts/zeitun_mai.py','price':price,'source':'ценник'}]}
-S={'name':'zeitun-mai-3','music':'calm','scenes':[
+S={'name':'zeitun-mai-4','music':'calm','scenes':[
  sc('Қайсысын аласыз?','Какое выбрать?','Зәйтүн майы! Қайсысын аласыз?'),
  sc('Қуыруға және грильге','Pomace — из жмыха оливок: для жарки и гриля','«Pomace» деп жазылған май қуыруға, гриль мен кәуапқа қолайлы.'),
  sc('Салатқа','Extra Virgin на этикетке — для салатов','Ал «Extra Virgin» деген жазуы барын салатқа қолданады.'),
- sc('Бәрі сөреде тұр','Всё уже на полке','Бағасы 2680 теңге. «Жұмахан» супермаркетінде!','2680')]}
+ sc('Бәрі сөреде тұр','Всё уже на полке','Бағасы 2680 теңге.','2680')]}
 ease=lambda x:1-(1-min(max(x,0),1))**3
 def back(x):
     x=min(max(x,0),1); return 1+2.7*(x-1)**3+1.7*(x-1)**2
@@ -107,7 +107,7 @@ def main():
         g.save(WORK+'/sheet.jpg'); return
     print('durs',v.durs)
     v.audio(WORK+'/mix.wav')
-    out=R+'/output/zhumahan/zeitun-mai-3.mp4'
+    out=R+'/output/zhumahan/zeitun-mai-4.mp4'
     encode(v,out,['-i',WORK+'/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate','3500k','-bufsize','7000k','-c:a','aac','-b:a','128k'])
     print(out,v.dur,os.path.getsize(out)/1e6)
 main()
