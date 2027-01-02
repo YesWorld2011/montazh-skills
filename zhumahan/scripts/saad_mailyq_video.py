@@ -58,6 +58,14 @@ def icon(kind,size=200):
     return a
 ICONS={k:icon(k) for k in 'плита стол столешница микроволновка губка спрей'.split()}
 
+def logo_card():
+    a=Image.new('RGBA',(190,176),(0,0,0,0)); d=ImageDraw.Draw(a)
+    d.rounded_rectangle((0,0,189,175),40,fill='white',outline=GOLD,width=4)
+    g=Image.open(f'{ROOT}/zhumahan/saad-logo.png'); k=min(160/g.width,156/g.height)
+    g=g.resize((int(g.width*k),int(g.height*k)),Image.LANCZOS); a.alpha_composite(g,((190-g.width)//2,(176-g.height)//2))
+    return a
+LOGO=logo_card()
+
 def pop(c,im,cx,cy,q):
     z=M.ease(q/.35)
     if q<=0 or z<.05: return
@@ -130,7 +138,8 @@ class V:
             if k==5:
                 put(820,940,640)
                 M.pill(c,540,1280,'2100 ₸',150,t-self.at(5,8.9),0,tilt=-5)
-                M.pill(c,540,370,'80 салфеток для кухни',50,lt,.2,fill=(255,255,255),ink=(10,92,46))
+                M.pill(c,540,370,'Влажные салфетки SAAD',54,lt,.2,fill=(255,255,255),ink=(10,92,46))
+        c.alpha_composite(LOGO,(34,47))   # логотип SAAD рядом с названием магазина
         dr=ImageDraw.Draw(c)
         dr.rounded_rectangle((250,50,830,220),60,fill=(20,128,62),outline=GOLD,width=4)
         dr.text((540,105),'«ЖҰМАХАН»',font=R.font('Black',62),fill='white',anchor='mm')
@@ -147,7 +156,7 @@ if sys.argv[1:]==['sheet']:
     for i,t in enumerate(ts): g.paste(v.frame(t).resize((360,640),Image.LANCZOS),((i%4)*360,(i//4)*640))
     g.save(f'{W_}/sheet.jpg'); sys.exit()
 R.Video.audio(v,f'{W_}/mix.wav',music=0.0)
-out=f'{ROOT}/output/zhumahan/saad-mailyq-video-4.mp4'
+out=f'{ROOT}/output/zhumahan/saad-mailyq-video-5.mp4'
 rate=int(min(3800,14*8*1024/v.dur-160))
 R.encode(v,out,['-i',f'{W_}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(out,round(v.dur,1),'с',round(os.path.getsize(out)/1e6,1),'МБ')
