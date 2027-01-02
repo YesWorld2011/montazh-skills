@@ -200,15 +200,16 @@ class Ad(R.Video):
             x=int(-400+lt/.28*1900); dr.polygon([(x,0),(x+260,0),(x+20,H),(x-240,H)],fill=YEL)
         return c.convert('RGB')
 
-os.makedirs(WORK,exist_ok=True)
-sheet='sheet' in sys.argv
-v=Ad(not sheet)
-if sheet:
-    n=len(v.durs); g=Image.new('RGB',(360*4,640*2))
-    for k in range(n): g.paste(v.frame(float(v.starts[k]+v.durs[k]*.92)).resize((360,640)),((k%4)*360,(k//4)*640))
-    g.save(f'{WORK}/sheet.jpg'); sys.exit()
-v.audio(f'{WORK}/mix.wav')
-out=os.path.join(ROOT,'output/zhumahan/dayyn-tagam-kazfood.mp4'); os.makedirs(os.path.dirname(out),exist_ok=True)
-rate=int(min(3500,14*8*1024/v.dur-160))
-R.encode(v,out,['-i',f'{WORK}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
-print(f'{out} {v.dur:.1f} с {os.path.getsize(out)/1e6:.1f} МБ')
+if __name__=='__main__':
+    os.makedirs(WORK,exist_ok=True)
+    sheet='sheet' in sys.argv
+    v=Ad(not sheet)
+    if sheet:
+        n=len(v.durs); g=Image.new('RGB',(360*4,640*2))
+        for k in range(n): g.paste(v.frame(float(v.starts[k]+v.durs[k]*.92)).resize((360,640)),((k%4)*360,(k//4)*640))
+        g.save(f'{WORK}/sheet.jpg'); sys.exit()
+    v.audio(f'{WORK}/mix.wav')
+    out=os.path.join(ROOT,'output/zhumahan/dayyn-tagam-kazfood.mp4'); os.makedirs(os.path.dirname(out),exist_ok=True)
+    rate=int(min(3500,14*8*1024/v.dur-160))
+    R.encode(v,out,['-i',f'{WORK}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
+    print(f'{out} {v.dur:.1f} с {os.path.getsize(out)/1e6:.1f} МБ')
