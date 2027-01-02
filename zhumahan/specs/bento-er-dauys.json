@@ -1,0 +1,15 @@
+{
+ "music": "calm",
+ "voice_id": "vY2S8PHajlkrBS0F2Mpt",
+ "scenes": [
+  {"kz": "Оған айтқың келе ме?", "ru": "Хочешь сказать что-то важное?",
+   "voice": "[softly] Оған бірдеңе айтқың келе ме?",
+   "shots": [{"file": "input/zhumahan-bento/c.mp4", "start": 0.6}]},
+  {"kz": "Кішкентай торт, үлкен сезім", "ru": "Маленький торт, большие чувства",
+   "voice": "[softly] Кішкентай торт, үлкен сезім.",
+   "shots": [{"file": "input/zhumahan-bento/c.mp4", "start": 3.0}]},
+  {"kz": "Шоколадты бенто-торт", "ru": "Шоколадный бенто-торт",
+   "voice": "[softly] Бағасы 3250 теңге. Қуантып қой.",
+   "shots": [{"file": "input/zhumahan-bento/c.mp4", "start": 4.6, "price": "3 250", "source": "ценник"}]}
+ ]
+}
