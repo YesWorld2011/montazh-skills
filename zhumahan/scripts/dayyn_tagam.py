@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Моушн-реклама готовых блюд KazFood и Hot Box. python3 ... [sheet]
-Фото лежат в input/kazfood/ (m_befstrog.jpg — фото блюда из карточки Magnum на Kaspi, как пример),
+Фото лежат в input/kazfood/, ролик производителя — в input/kazvideo/ (из Диска пользователя),
 видео в input/stock/ (Mixkit, только Free License), вырезки (png) делаются через rembg в work/."""
 import os,sys,math,glob,subprocess
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
@@ -20,7 +20,9 @@ SCENES=[
  ('Жолға, жұмысқа, вахтаға','В дорогу, на работу, на вахту. Берите у нас!','Жолға, жұмысқа таптырмас. «Жұмахан» супермаркетінен алыңыз!'),
 ]
 MIN=[2.8,5.2,3.0,5.2,3.0,5.2,4.4]
-CLIPS={'pan':('3806',1.0),'snow':('3384',0.5),'road':('50134',2.0),'truck':('44284',1.0),'camp':('43165',1.0)}
+KAZ='input/kazvideo/VID_20270102_141017_657.mp4'
+CUTS={'spoon':(20.7,3.7,706),'pour':(3.65,.8,600),'meat':(31.85,2.5,706),'trays':(44.1,2.9,706),'stacks':(16.9,1.5,690)}
+CLIPS={'snow':('3384',0.5),'road':('50134',2.0),'truck':('44284',1.0),'camp':('43165',1.0)}
 
 def clamp(x): return min(max(x,0),1)
 def pop(t,at,d=.35):
@@ -49,19 +51,18 @@ class Ad(R.Video):
         self.p['tomyam']=rounded(photo('tomyam',(20,465,1480,1545)))
         self.p['befstrog']=rounded(photo('befstrog',(0,350,1500,1550)))
         self.p['kazan']=rounded(photo('kazan',(40,470,1470,1695)))
-        from PIL import ImageEnhance
-        self.dish={'befstrog':Image.open(f'{PH}/m_befstrog.jpg').convert('RGB')}
-        for n in ('tomyam','rassolnik','sorpa'):
-            x=Image.open(f'{WORK}/bowl_{n}.png').convert('RGBA'); self.dish[n]=Image.new('RGB',x.size,WHITE); self.dish[n].paste(x,(0,0),x)
-        for n,a in self.dish.items():
-            w=920; a=a.resize((w,int(a.height*w/a.width)),Image.LANCZOS)
-            self.dish[n]=ImageEnhance.Color(a.filter(ImageFilter.UnsharpMask(2,60))).enhance(1.12)
         self.clips={}
         for n,(i,ss) in CLIPS.items():
             d=f'{WORK}/clip_{n}'; os.makedirs(d,exist_ok=True)
             if not glob.glob(d+'/*.jpg'):
                 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-t','8','-i',f'{ROOT}/input/stock/{i}.mp4',
                     '-vf','fps=30,scale=-2:1920,crop=1080:1920','-q:v','3',d+'/%04d.jpg'],check=True)
+            self.clips[n]=sorted(glob.glob(d+'/*.jpg'))
+        for n,(ss,ln,h) in CUTS.items():
+            d=f'{WORK}/cut_{n}'; os.makedirs(d,exist_ok=True)
+            if not glob.glob(d+'/*.jpg'):
+                subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-t',str(ln),'-i',f'{ROOT}/{KAZ}',
+                    '-vf',f'fps=30,crop=576:{h}:0:0,scale=980:-2:flags=lanczos,unsharp=5:5:0.6','-q:v','2',d+'/%04d.jpg'],check=True)
             self.clips[n]=sorted(glob.glob(d+'/*.jpg'))
         # фон: зелёный с лучами
         yy,xx=np.mgrid[0:H*1//4,0:W//4]*4
@@ -76,15 +77,20 @@ class Ad(R.Video):
         if dim: c=Image.blend(c,Image.new('RGB',c.size,(5,45,25)),dim)
         return c.convert('RGBA')
 
-    def dishcard(self,c,n,lt,at):
-        e=ease(lt,at,.3)
-        if e<=0: return
-        a=self.dish[n]; box=Image.new('RGBA',(980,780),(0,0,0,0)); d=ImageDraw.Draw(box)
-        d.rounded_rectangle((0,0,979,779),60,fill=WHITE,outline=GOLD,width=8)
-        a=ImageOps.contain(a,(930,700),Image.LANCZOS)
-        box.paste(a,((980-a.width)//2,(740-a.height)//2),rounded(a,40))
-        d.text((490,744),'сурет — үлгі · фото для примера',font=R.font('SemiBold',30),fill=(120,130,122),anchor='mm')
-        c.alpha_composite(box,(int(50+(1-e)*1100),320))
+    def cut(self,n,lt):
+        f=self.clips[n]; return Image.open(f[min(int(lt*30),len(f)-1)]).convert('RGB')
+
+    def window(self,c,n,lt,zoom=.05):
+        a=ImageOps.fit(self.cut(n,lt),(980,1150),Image.BILINEAR)
+        if zoom:
+            z=1+zoom*min(lt/2,1); w,h=980/z,1150/z
+            a=a.resize((980,1150),Image.BICUBIC,box=((980-w)/2,(1150-h)/2,(980+w)/2,(1150+h)/2))
+        d=ImageDraw.Draw(c); d.rounded_rectangle((42,262,1038,1428),58,fill=GOLD)
+        c.paste(a,(50,270),rounded(a,52))
+
+    def dimmed(self,n,lt,dim):
+        a=ImageOps.fit(self.cut(n,lt),(W,H),Image.BILINEAR)
+        return Image.blend(a,Image.new('RGB',(W,H),(5,45,25)),dim).convert('RGBA')
 
     def back(self,t):
         c=self.bg.copy()
@@ -133,22 +139,23 @@ class Ad(R.Video):
     def frame(self,t):
         k=max(i for i in range(len(self.durs)) if self.starts[i]<=t+1e-6)
         lt=t-self.starts[k]; L=self.durs[k]; bob=lambda i:12*math.sin(t*2.4+i*1.7)
-        c={0:lambda:self.video('pan',lt),1:lambda:self.back(t),2:lambda:self.video('pan',lt+3,.65),
-           3:lambda:self.video('pan',lt,.72),4:lambda:self.video('snow',lt,.15),5:lambda:self.video('snow',lt+2,.65),
+        c={0:lambda:self.back(t),1:lambda:self.back(t),2:lambda:self.dimmed('trays',lt,.68),
+           3:lambda:self.dimmed('meat',lt%2.6,.74),4:lambda:self.video('snow',lt,.15),5:lambda:self.video('snow',lt+2,.65),
            6:lambda:self.back(t)}[k]()
         if k==6:
             part=L*.6/3
             if lt<part*3: j=int(lt/part); c=self.video(('road','truck','camp')[j],lt-j*part)
         if k==0:
-            self.chip(c,'ДАЙЫН ТАҒАМ!',540,420,92,.7+.3*pop(lt,0),ang=-4)
-            for i,(n,x,w,a) in enumerate((('tomyam',290,520,-7),('kazan',790,420,7))):
-                self.put(c,n,x,1240+bob(i),w,a,pop(lt,.5+i*.3))
+            self.window(c,'spoon',lt)
+            self.chip(c,'ДАЙЫН ТАҒАМ!',540,380,92,.7+.3*pop(lt,0),ang=-4)
+            for i,(n,x,w,a) in enumerate((('tomyam',270,420,-7),('kazan',830,330,7))):
+                self.put(c,n,x,1350+bob(i),w,a,pop(lt,.5+i*.3))
         elif k==1:
-            part=L/4; j=min(int(lt/part),3); jt=lt-j*part
-            n,kz=(('befstrog','Бефстроганов'),('tomyam','Том ям'),('rassolnik','Рассольник'),('sorpa','Күріш сорпасы'))[j]
-            self.dishcard(c,n,jt,0)
-            self.put(c,n,670,1335+bob(j),600,3,pop(jt,.12),mh=370)
-            self.chip(c,kz,300,1130,60,pop(jt,.2),ang=-5)
+            # суп наливают → соус крупно → полка с лотками → ассортимент
+            marks=(0,.8,2.6,4.0,L); j=max(i for i in range(4) if marks[i]<=lt); jt=lt-marks[j]
+            n,kz=(('pour','Сорпа'),('meat','Екінші тағам'),('trays','Түрлері көп'),('stacks','KazFood, 350 г'))[j]
+            self.window(c,n,jt)
+            self.chip(c,kz,540,1370,60,pop(jt,.08),ang=-3)
         elif k==2:
             self.put(c,'tomyam',540,700+bob(0),1000,-3+2*math.sin(t),.75+.25*pop(lt,0))
             for i,(text,y,fill,ink) in enumerate((('24 АЙ САҚТАЛАДЫ · 24 МЕСЯЦА',1070,YEL,DARK),('121 °C СТЕРИЛИЗАЦИЯ',1180,YEL,DARK),('КОНСЕРВАНТСЫЗ',1290,WHITE,DARK),('ТОҢАЗЫТҚЫШСЫЗ',1400,WHITE,DARK))):
