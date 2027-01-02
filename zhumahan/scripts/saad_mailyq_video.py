@@ -156,7 +156,7 @@ if sys.argv[1:]==['sheet']:
     for i,t in enumerate(ts): g.paste(v.frame(t).resize((360,640),Image.LANCZOS),((i%4)*360,(i//4)*640))
     g.save(f'{W_}/sheet.jpg'); sys.exit()
 R.Video.audio(v,f'{W_}/mix.wav',music=0.0)
-out=f'{ROOT}/output/zhumahan/saad-mailyq-video-5.mp4'
+out=f'{ROOT}/output/zhumahan/saad-mailyq-video-6.mp4'
 rate=int(min(3800,14*8*1024/v.dur-160))
 R.encode(v,out,['-i',f'{W_}/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate',f'{rate}k','-bufsize',f'{rate*2}k','-c:a','aac','-b:a','128k'])
 print(out,round(v.dur,1),'с',round(os.path.getsize(out)/1e6,1),'МБ')
