@@ -13,12 +13,12 @@
    ]
   },
   {
-   "kz": "Жеміс-жидек",
-   "ru": "Фрукты",
+   "kz": "Көкөністер",
+   "ru": "Овощи",
    "shots": [
     {
-     "file": "input/zhumahan-2/20261224_162204.mp4",
-     "start": 0.4
+     "file": "input/zhumahan-2/20261224_083711.jpg",
+     "mode": "card"
     }
    ]
   },
@@ -29,16 +29,6 @@
     {
      "file": "input/zhumahan-2/20261224_105317.mp4",
      "start": 0.2
-    }
-   ]
-  },
-  {
-   "kz": "Көкөністер",
-   "ru": "Овощи",
-   "shots": [
-    {
-     "file": "input/zhumahan-2/20261224_083730.jpg",
-     "mode": "card"
     }
    ]
   },
@@ -57,8 +47,8 @@
    "ru": "Ждём вас за покупками",
    "shots": [
     {
-     "file": "input/zhumahan-2/20261224_162204.mp4",
-     "start": 2.0
+     "file": "input/zhumahan-2/20261225_084122.mp4",
+     "start": 0.3
     }
    ]
   }
