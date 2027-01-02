@@ -6,18 +6,18 @@ R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 sys.path.insert(0,R+'/.claude/skills/zhumahan')
 from render import *
 import render
-render.VOICE='vY2S8PHajlkrBS0F2Mpt'   # Bauyrzhan, мужской спокойный
+render.VOICE='gJEfHTTiifXEDmO687lC'   # Prince Nur, мужской, русский
 WORK=R+'/work/zhumahan-zeitun-mai'
 ALL="pantheon aranta stella fioreli olimp-limited olimp-craft iferonii olimp-black".split()
 POM="fioreli iferonii olimp-craft olimp-limited stella".split()
 PRICED="pantheon fioreli aranta iferonii olimp-black".split()
 GOLD=(240,200,90); Y=(255,212,10)
 sc=lambda kz,ru,voice,price=None:{'kz':kz,'ru':ru,'voice':voice,'shots':[{'file':'zhumahan/scripts/zeitun_mai.py','price':price,'source':'ценник'}]}
-S={'name':'zeitun-mai-4','music':'calm','scenes':[
- sc('Қайсысын аласыз?','Какое выбрать?','Зәйтүн майы! Қайсысын аласыз?'),
- sc('Қуыруға және грильге','Pomace — из жмыха оливок: для жарки и гриля','«Pomace» деп жазылған май қуыруға, гриль мен кәуапқа қолайлы.'),
- sc('Салатқа','Extra Virgin на этикетке — для салатов','Ал «Extra Virgin» деген жазуы барын салатқа қолданады.'),
- sc('Бәрі сөреде тұр','Всё уже на полке','Бағасы 2680 теңге.','2680')]}
+S={'name':'zeitun-mai-5','music':'calm','scenes':[
+ sc('Қайсысын аласыз?','Какое выбрать?','Оливковое масло в жестяных банках. Какое выбрать?'),
+ sc('Қуыруға және грильге','Pomace — из жмыха оливок: для жарки и гриля','Масло с надписью «Помас» подходит для жарки, гриля и шашлыка.'),
+ sc('Салатқа','Extra Virgin на этикетке — для салатов','А с надписью «Экстра вирджин» берут для салатов.'),
+ sc('Қаңылтыр банкада, 1 литр','Жестяная банка, 1 литр','Объём один литр. Цена 2680 тенге.','2680')]}
 ease=lambda x:1-(1-min(max(x,0),1))**3
 def back(x):
     x=min(max(x,0),1); return 1+2.7*(x-1)**3+1.7*(x-1)**2
@@ -107,7 +107,7 @@ def main():
         g.save(WORK+'/sheet.jpg'); return
     print('durs',v.durs)
     v.audio(WORK+'/mix.wav')
-    out=R+'/output/zhumahan/zeitun-mai-4.mp4'
+    out=R+'/output/zhumahan/zeitun-mai-5.mp4'
     encode(v,out,['-i',WORK+'/mix.wav'],['-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-crf','23','-maxrate','3500k','-bufsize','7000k','-c:a','aac','-b:a','128k'])
     print(out,v.dur,os.path.getsize(out)/1e6)
 main()
